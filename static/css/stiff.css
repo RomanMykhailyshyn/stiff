@@ -100,10 +100,13 @@ img.fig { cursor: zoom-in; }
 .stat-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1rem 0 1.5rem; }
 .stat {
   background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); padding: 1.1rem 1rem 1rem; flex: 1 1 200px; max-width: 240px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); padding: 1.1rem 0.9rem 1rem; flex: 1 1 160px; max-width: 200px;
 }
 .stat .num { font-size: 2rem; font-weight: bold; font-family: 'Google Sans', sans-serif; color: var(--accent-ink); line-height: 1.2; }
 .stat .lbl { font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; }
+.stat-pending { border: 2px dashed #c4c4c4; box-shadow: none; background: #fbfbfb; }
+.stat-pending .num { color: #a0a0a0; }
+.affiliations { color: #555; line-height: 1.5; margin-top: 0.4rem; }
 .quote {
   border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0;
   padding: 0.9rem 1.1rem; margin: 0.8rem 0; font-style: italic; text-align: left;
