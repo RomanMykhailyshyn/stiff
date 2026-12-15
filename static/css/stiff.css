@@ -164,3 +164,6 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
   .data-table th, .data-table td { font-size: 14px; padding: 6px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Acknowledgment logos */
+.logo-row img { width: 100%; max-height: 64px; object-fit: contain; }
