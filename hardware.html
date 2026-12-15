@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STIFF hardware: CAD files, materials, print settings and assembly instructions for the sectional Fin-Ray fingers.">
+  <title>STIFF Hardware: CAD Files and Assembly Instructions</title>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link rel="apple-touch-icon" href="static/images/stiff_logo.png">
+
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/stiff.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body>
+
+  <ul class="nav">
+    <li><a href="index.html" class="w3-bar-item w3-button">Main Page</a></li>
+    <li><a href="#cad" class="w3-bar-item w3-button">CAD Files</a></li>
+    <li><a href="#materials" class="w3-bar-item w3-button">Materials</a></li>
+    <li><a href="#parts" class="w3-bar-item w3-button">Parts List</a></li>
+    <li><a href="#assembly" class="w3-bar-item w3-button">Assembly</a></li>
+    <li><a href="#gripper" class="w3-bar-item w3-button">ALOHA Gripper</a></li>
+  </ul>
+
+  <!-- ===================== Title ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title title-with-logo">
+              <img src="./static/images/stiff_logo.png" alt="STIFF logo" class="title-logo">STIFF Hardware
+            </h1>
+            <h2 class="title is-4 publication-title">CAD files, materials, and assembly instructions for the sectional Fin-Ray fingers</h2>
+
+            <!-- TODO: replace href="#" and remove "disabled" once each resource exists. -->
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="index.html" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-home"></i></span><span>Main Page</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#cad" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-archive"></i></span><span>CAD Files</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#assembly" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-tools"></i></span><span>Assembly Guide</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-book"></i></span><span>Documentation (soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Overview ===================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">What You Build</h2>
+          <div class="columns is-vcentered">
+            <div class="column is-6">
+              <img class="fig" src="./static/images/stiff/compare/wide_six.jpg" alt="Six-section STIFF finger with back-wall holder deforming against an object at 50 degrees">
+            </div>
+            <div class="column is-6">
+              <p class="desc">The six-section STIFF finger (fastener configuration 101010) with a back-wall holder, as used in the gripping, teleoperation and learning experiments. Each section is a 3 mm wide TPU-95A Fin-Ray, and the six sections are joined with 1 mm gaps. The overall finger is 23 mm wide.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+                  <tbody>
+                    <tr><td>Sections</td><td>6</td></tr>
+                    <tr><td>Section width \(h\)</td><td>3 mm</td></tr>
+                    <tr><td>Gap between sections \(h_1\)</td><td>1 mm</td></tr>
+                    <tr><td>Overall width</td><td>23 mm</td></tr>
+                    <tr><td>Front (active) wall \(w_3\)</td><td>1 mm</td></tr>
+                    <tr><td>Back wall at the base \(w_1\)</td><td>3 mm</td></tr>
+                    <tr><td>Extended back wall \(w_2\)</td><td>2 mm</td></tr>
+                    <tr><td>Base thickness</td><td>8 mm</td></tr>
+                    <tr><td>Ribs</td><td>3, inclined at 30&deg;</td></tr>
+                    <tr><td>Fastener configuration</td><td>101010 + back-wall holder</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAD ===================== -->
+  <section class="section" id="cad">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">CAD Files</h3>
+          <p class="desc" style="text-align: center;">3D models (STEP) and printable meshes (STL) for every printed part. Download them one by one or as a single archive.</p>
+          <!-- TODO: put the archive at static/CAD/STIFF_CAD.zip, then set href and remove "disabled". -->
+          <a href="#" disabled title="Coming soon" class="button is-dark is-rounded is-medium">
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download all CAD files (soon)</span>
+          </a>
+
+          <div class="columns is-multiline" style="margin-top: 1.5rem;">
+            <!-- TODO: for each part replace the placeholder with <img class="fig" src="./static/images/CAD/....jpg"> and set the STL/STEP links -->
+            <div class="column is-6-tablet is-3-desktop">
+              <div class="card part-card">
+                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
+                <div class="card-content">
+                  <p class="title is-6">Finger section</p>
+                  <p>3 mm Fin-Ray section with T-shaped base. Print 6 per finger.</p>
+                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-6-tablet is-3-desktop">
+              <div class="card part-card">
+                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
+                <div class="card-content">
+                  <p class="title is-6">Section fastener</p>
+                  <p>Connector that joins the sections, with a bolt at each end. Placed only at positions away from the ribs.</p>
+                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-6-tablet is-3-desktop">
+              <div class="card part-card">
+                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
+                <div class="card-content">
+                  <p class="title is-6">Back-wall holder</p>
+                  <p>Fixes the full finger to the base and holds the back wall.</p>
+                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-6-tablet is-3-desktop">
+              <div class="card part-card">
+                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
+                <div class="card-content">
+                  <p class="title is-6">ALOHA finger mount</p>
+                  <p>Unified mounting interface for quick finger exchange on the ALOHA gripper.</p>
+                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="title is-5 subhead">Geometry</h5>
+          <div class="columns is-vcentered">
+            <div class="column is-7"><img class="fig" src="./static/images/stiff/design/design.jpg" alt="Schematic of the sectional Fin-Ray finger with dimensions"></div>
+            <div class="column is-5">
+              <ol class="design-list desc">
+                <li>Double T-shaped fixation</li>
+                <li>Base thickness (8 mm)</li>
+                <li>2 mm radius thinning for controlled deformation</li>
+                <li>Rib angle (30&deg;)</li>
+                <li>Asymmetric rib joints</li>
+                <li>Back-wall thickness at the base \(w_1\)</li>
+                <li>Friction surface</li>
+                <li>Back-wall holder</li>
+              </ol>
+            </div>
+          </div>
+
+          <h5 class="title is-5 subhead">Drawings</h5>
+          <!-- TODO: link PDF drawings -->
+          <div class="placeholder"><span class="icon"><i class="fas fa-drafting-compass"></i></span><strong>Dimensioned drawings (PDF) coming soon</strong></div>
+
+          <h5 class="title is-5 subhead">Comparison fingers (optional)</h5>
+          <p class="desc" style="text-align: center;">The classic and solid Fin-Ray fingers (9, 18 and 23 mm) used as baselines in the paper. <span class="todo">Files to be added if they will be published.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Materials ===================== -->
+  <section class="section" id="materials">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Materials and Printing</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Specification</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Finger sections</td><td>TPU-95A filament</td><td>Printed on Bambu Lab printers with the factory TPU settings. 1 mm is the thinnest active wall that prints without delamination.</td></tr>
+                <tr><td>Friction surface</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M Gripping Material TB641</a></td><td>Glued to the active wall. No visible wear after repeated tests, unlike the alternative tape tested.</td></tr>
+                <tr><td>Fasteners and holder</td><td class="todo">material to be added</td><td class="todo">print settings to be added</td></tr>
+                <tr><td>Bolts and nuts</td><td class="todo">size and length to be added</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="columns is-centered is-vcentered" style="margin-top: 1rem;">
+            <div class="column is-2"><img class="fig" src="./static/images/stiff/params/friction_tape.jpg" alt="Friction tapes No.1 (3M TB641) and No.2 after 10 test cycles"></div>
+            <div class="column is-6"><p class="desc">Tape No. 1 (3M TB641, left) compared with an alternative tape (right) after 10 loading cycles at 30&deg;. The alternative tape is damaged at the edge where contact starts.</p></div>
+          </div>
+          <!-- TODO: slicer profile (.3mf) download, print orientation photos -->
+          <div class="placeholder"><span class="icon"><i class="fas fa-print"></i></span><strong>Slicer profile and print orientation coming soon</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Parts list ===================== -->
+  <section class="section" id="parts">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Parts List</h3>
+          <p class="desc" style="text-align: center;">Quantities for one finger. A parallel gripper needs two.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Part</th><th>Qty</th><th>Source</th><th>Link</th></tr></thead>
+              <tbody>
+                <tr><td>Finger section (TPU-95A)</td><td>6</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Section fastener</td><td class="todo">to be added</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Back-wall holder</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>ALOHA finger mount</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>3M Gripping Material TB641</td><td>6 strips</td><td>Purchased</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M</a></td></tr>
+                <tr><td>Bolts / nuts</td><td class="todo">to be added</td><td>Purchased</td><td class="todo">to be added</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Assembly ===================== -->
+  <section class="section" id="assembly">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Assembly Instructions</h3>
+          <p class="desc" style="text-align: center;"><span class="todo">Draft outline: confirm the order and add a photo for each step.</span></p>
+
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <p class="title is-5">Print the parts</p>
+              <p>Print six finger sections in TPU-95A, plus the fasteners, back-wall holder and mount.</p>
+              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <p class="title is-5">Apply the friction surface</p>
+              <p>Glue a strip of 3M TB641 onto the active wall of each section. Keep the strip within the section width so neighboring sections and tape edges do not rub.</p>
+              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <p class="title is-5">Join the sections</p>
+              <p>Line up the six sections with 1 mm gaps and connect them with fasteners in configuration 101010 (1 = fastener present at that position). Do not place fasteners on the ribs; that makes the finger behave like a solid one.</p>
+              <div class="columns is-centered"><div class="column is-6"><img class="fig" src="./static/images/stiff/params/fasteners_setup.jpg" alt="Fastener position markings on the sectional finger"></div></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <p class="title is-5">Attach the back-wall holder</p>
+              <p>Fix the holder to the base (full-finger connection) and to the back wall (back-wall connection).</p>
+              <div class="columns is-centered"><div class="column is-8"><img class="fig" src="./static/images/stiff/design/holder.jpg" alt="Back-wall holder with full-finger and back-wall connections"></div></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <p class="title is-5">Mount the finger on the gripper</p>
+              <p>Slide the T-shaped base into the finger mount and fix it to the gripper carriage.</p>
+              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+            </div>
+          </div>
+
+          <!-- TODO: assembly video -->
+          <div class="placeholder video"><span class="icon"><i class="fab fa-youtube"></i></span><strong>Assembly video coming soon</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ALOHA gripper ===================== -->
+  <section class="section" id="gripper">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">ALOHA Gripper Modifications</h3>
+          <div class="columns is-vcentered">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/grasp/step_3.jpg" alt="Modified ALOHA gripper with STIFF fingers"></div>
+            <div class="column is-6">
+              <p class="desc">For the experiments, the original aluminum linear guides of the ALOHA gripper were replaced with steel guides and carriages. This reduces friction during finger motion and increases the force the gripper can transmit to the object. A unified finger mount allows quick exchange between finger designs.</p>
+              <ul class="plain-list desc">
+                <li>Steel linear guides and carriages: <span class="todo">model to be added</span></li>
+                <li>Unified finger mount: <span class="todo">files to be added</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Footer ===================== -->
+  <section class="section">
+    <div class="container has-text-centered">
+      <a href="index.html" class="button is-dark is-rounded">
+        <span class="icon"><i class="fas fa-arrow-left"></i></span><span>Back to the main page</span>
+      </a>
+      <p class="caption" style="margin-top: 1rem;">If you build STIFF fingers, please cite the paper (see the <a href="index.html#BibTeX">BibTeX</a> on the main page).</p>
+    </div>
+  </section>
+
+  <script>
+    // Disabled "coming soon" links should not jump to the top of the page.
+    document.querySelectorAll('a[disabled]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  </script>
+
+</body>
+</html>
