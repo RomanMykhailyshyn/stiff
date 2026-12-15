@@ -22,7 +22,8 @@ FIG = os.path.join(PAPER, "Fig")
 ANGLES = [0, 10, 20, 30, 40, 50]
 
 
-def photo(src, dst, max_w=1600, quality=85):
+def photo(src, dst, max_w=1600, quality=85, crop=None, size=None):
+    """crop: (left, top, right, bottom) as fractions of the image; size: exact output (w, h)."""
     im = Image.open(os.path.join(FIG, src))
     im = ImageOps.exif_transpose(im)
     if im.mode in ("RGBA", "LA", "P"):
@@ -32,7 +33,12 @@ def photo(src, dst, max_w=1600, quality=85):
         im = bg
     else:
         im = im.convert("RGB")
-    if im.width > max_w:
+    if crop:
+        l, t, r, b = crop
+        im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
+    if size:
+        im = im.resize(size, Image.LANCZOS)
+    elif im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     path = os.path.join(OUT, dst)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -90,8 +96,14 @@ def main():
         ("solid", "20d_OG.jpg", "Fig_dif_fing_O.jpg"),
         ("sectional", "20d_OG_sect.jpg", "Fig_dif_fing_S.jpg"),
     ]:
-        photo(a20, f"compare/{key}_20.jpg", 700)
         photo(a50, f"compare/{key}_50.jpg", 700)
+        # The 20 deg photos are taller and have white strips at the sides: frame the finger
+        # with the same aspect ratio as the 50 deg photo so both tabs show equal-size images.
+        w50, h50 = Image.open(os.path.join(OUT, f"compare/{key}_50.jpg")).size
+        W, H = ImageOps.exif_transpose(Image.open(os.path.join(FIG, a20))).size
+        x0, x1, y0 = 0.14, 0.90, 0.165   # inside the white strips; fingers span about y = 0.22-0.72
+        hf = (x1 - x0) * W * h50 / w50 / H
+        photo(a20, f"compare/{key}_20.jpg", crop=(x0, y0, x1, y0 + hf), size=(w50, h50))
     for key, src in [("classic23", "Edit_all_c.jpg"), ("solid23", "Edit_all_our_s.jpg"), ("six", "Edit_all_our6.jpg")]:
         photo(os.path.join("Fingers", src), f"compare/wide_{key}.jpg", 1000)
 
