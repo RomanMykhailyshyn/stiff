@@ -85,7 +85,7 @@
           <h2 class="title is-3">What You Build</h2>
           <div class="columns is-vcentered">
             <div class="column is-6">
-              <img class="fig" src="./static/images/stiff/compare/wide_six.jpg" alt="Six-section STIFF finger with back-wall holder deforming against an object at 50 degrees">
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/compare/wide_six.jpg" alt="Six-section STIFF finger with back-wall holder deforming against an object at 50 degrees">
             </div>
             <div class="column is-6">
               <p class="desc">The six-section STIFF finger (fastener configuration 101010) with a back-wall holder, as used in the gripping, teleoperation and learning experiments. Each section is a 3 mm wide TPU-95A Fin-Ray, and the six sections are joined with 1 mm gaps. The overall finger is 23 mm wide.</p>
@@ -126,7 +126,7 @@
           </a>
 
           <div class="columns is-multiline" style="margin-top: 1.5rem;">
-            <!-- TODO: for each part replace the placeholder with <img class="fig" src="./static/images/CAD/....jpg"> and set the STL/STEP links -->
+            <!-- TODO: for each part replace the placeholder with <img loading="lazy" decoding="async" class="fig" src="./static/images/CAD/....jpg"> and set the STL/STEP links -->
             <div class="column is-6-tablet is-3-desktop">
               <div class="card part-card">
                 <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
@@ -171,7 +171,7 @@
 
           <h5 class="title is-5 subhead">Geometry</h5>
           <div class="columns is-vcentered">
-            <div class="column is-7"><img class="fig" src="./static/images/stiff/design/design.jpg" alt="Schematic of the sectional Fin-Ray finger with dimensions"></div>
+            <div class="column is-7"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/design/design.jpg" alt="Schematic of the sectional Fin-Ray finger with dimensions"></div>
             <div class="column is-5">
               <ol class="design-list desc">
                 <li>Double T-shaped fixation</li>
@@ -198,7 +198,7 @@
   </section>
 
   <!-- ===================== Materials ===================== -->
-  <section class="section" id="materials">
+  <section class="section band" id="materials">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -215,7 +215,7 @@
             </table>
           </div>
           <div class="columns is-centered is-vcentered" style="margin-top: 1rem;">
-            <div class="column is-2"><img class="fig" src="./static/images/stiff/params/friction_tape.jpg" alt="Friction tapes No.1 (3M TB641) and No.2 after 10 test cycles"></div>
+            <div class="column is-2"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/params/friction_tape.jpg" alt="Friction tapes No.1 (3M TB641) and No.2 after 10 test cycles"></div>
             <div class="column is-6"><p class="desc">Tape No. 1 (3M TB641, left) compared with an alternative tape (right) after 10 loading cycles at 30&deg;. The alternative tape is damaged at the edge where contact starts.</p></div>
           </div>
           <!-- TODO: slicer profile (.3mf) download, print orientation photos -->
@@ -251,7 +251,7 @@
   </section>
 
   <!-- ===================== Assembly ===================== -->
-  <section class="section" id="assembly">
+  <section class="section band" id="assembly">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -279,7 +279,7 @@
             <div class="step-body">
               <p class="title is-5">Join the sections</p>
               <p>Line up the six sections with 1 mm gaps and connect them with fasteners in configuration 101010 (1 = fastener present at that position). Do not place fasteners on the ribs; that makes the finger behave like a solid one.</p>
-              <div class="columns is-centered"><div class="column is-6"><img class="fig" src="./static/images/stiff/params/fasteners_setup.jpg" alt="Fastener position markings on the sectional finger"></div></div>
+              <div class="columns is-centered"><div class="column is-6"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/params/fasteners_setup.jpg" alt="Fastener position markings on the sectional finger"></div></div>
             </div>
           </div>
           <div class="step">
@@ -287,7 +287,7 @@
             <div class="step-body">
               <p class="title is-5">Attach the back-wall holder</p>
               <p>Fix the holder to the base (full-finger connection) and to the back wall (back-wall connection).</p>
-              <div class="columns is-centered"><div class="column is-8"><img class="fig" src="./static/images/stiff/design/holder.jpg" alt="Back-wall holder with full-finger and back-wall connections"></div></div>
+              <div class="columns is-centered"><div class="column is-8"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/design/holder.jpg" alt="Back-wall holder with full-finger and back-wall connections"></div></div>
             </div>
           </div>
           <div class="step">
@@ -313,7 +313,7 @@
         <div class="column is-four-fifths">
           <h3 class="title is-3">ALOHA Gripper Modifications</h3>
           <div class="columns is-vcentered">
-            <div class="column is-6"><img class="fig" src="./static/images/stiff/grasp/step_3.jpg" alt="Modified ALOHA gripper with STIFF fingers"></div>
+            <div class="column is-6"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/grasp/step_3.jpg" alt="Modified ALOHA gripper with STIFF fingers"></div>
             <div class="column is-6">
               <p class="desc">For the experiments, the original aluminum linear guides of the ALOHA gripper were replaced with steel guides and carriages. This reduces friction during finger motion and increases the force the gripper can transmit to the object. A unified finger mount allows quick exchange between finger designs.</p>
               <ul class="plain-list desc">
@@ -337,10 +337,13 @@
     </div>
   </section>
 
-  <script>
-    // Disabled "coming soon" links should not jump to the top of the page.
-    document.querySelectorAll('a[disabled]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-  </script>
+  <footer class="site-footer">
+    <div class="container has-text-centered">
+      <p>&copy; 2026 the STIFF authors. Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <script src="static/js/stiff.js"></script>
 
 </body>
 </html>
