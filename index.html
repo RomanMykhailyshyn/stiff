@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers for grasping under orientation errors, teleoperation, and robot learning.">
+  <meta name="keywords" content="Robotics, Grasping, Manipulation, Soft Finger, Robot Learning, Fin-Ray, Teleoperation, Human-Robot Interaction, ALOHA">
+  <meta property="og:title" content="STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers">
+  <meta property="og:description" content="Sectional Fin-Ray fingers that keep holding force under orientation errors while reducing torque on the object.">
+  <meta property="og:url" content="https://romanmykhailyshyn.github.io/stiff/">
+  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/orange.jpg">
+
+  <title>STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Learning in Robotics</title>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link rel="apple-touch-icon" href="static/images/stiff_logo.png">
+
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <link rel="stylesheet" href="static/css/stiff.css">
+</head>
+
+<body>
+
+  <ul class="nav">
+    <li><a href="#top" class="w3-bar-item w3-button">Main</a></li>
+    <li><a href="#design" class="w3-bar-item w3-button">Design</a></li>
+    <li><a href="#evaluation" class="w3-bar-item w3-button">Evaluation</a></li>
+    <li><a href="#grasping" class="w3-bar-item w3-button">Grasping</a></li>
+    <li><a href="#human-study" class="w3-bar-item w3-button">Human Study</a></li>
+    <li><a href="#learning" class="w3-bar-item w3-button">Learning</a></li>
+    <li><a href="hardware.html" class="w3-bar-item w3-button">Hardware</a></li>
+    <li><a href="#BibTeX" class="w3-bar-item w3-button">Cite</a></li>
+  </ul>
+
+  <!-- ===================== Title ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title title-with-logo">
+              <img src="./static/images/stiff_logo.png" alt="STIFF logo" class="title-logo">STIFF:
+            </h1>
+            <h2 class="title is-4 publication-title">Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Learning in Robotics</h2>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://romanmykhailyshyn.github.io/" target="_blank">Roman Mykhailyshyn</a><sup>1</sup>,</span>
+              <span class="author-block">Putra Refaldi<sup>1</sup>,</span>
+              <span class="author-block">Floris Erich<sup>1</sup>,</span>
+              <span class="author-block"><a href="https://www.roboticmanipulation.org/members2/kensuke-harada/" target="_blank">Kensuke Harada</a><sup>2,1</sup>,</span>
+              <span class="author-block"><a href="https://researchmap.jp/yukiyasu-domae" target="_blank">Yukiyasu Domae</a><sup>1</sup></span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Embodied AI Research Team, National Institute of Advanced Industrial Science and Technology (AIST), Japan<br><sup>2</sup>Graduate School of Engineering Science, The University of Osaka, Japan</span>
+            </div>
+
+            <!-- TODO: replace href="#" and remove "disabled" once each resource exists. -->
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv (soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="hardware.html" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-tools"></i></span><span>Hardware &amp; CAD</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Teaser ===================== -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="columns is-centered is-mobile">
+          <div class="column is-6"><img class="fig" src="./static/images/stiff/teaser/orange.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around an orange"></div>
+          <div class="column is-6"><img class="fig" src="./static/images/stiff/teaser/pear.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around a pear"></div>
+        </div>
+        <p class="caption">Each section of the finger deforms on its own, so the fingers wrap around an orange and a pear even when the grasp is off-center or misaligned.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Abstract ===================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p style="font-size: 1.1rem;">
+              When deploying robot learning models, we often encounter errors in the positioning and orientation of the end-effector. This can reduce the holding force during grasping/manipulation and also increase the torque applied to the object, which, in turn, leads to unstable holding. We introduce <em>Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF)</em>, which incorporate interconnected sections and provide comprehensive deformation, adapting to errors in the orientation of the object. We evaluate the effects of finger geometry and back-wall support through force-displacement measurements, six-axis contact-wrench modeling, and gripping and holding tests. The applied quasi-static model of the sectional finger predicts the contact forces across a wide range of orientations. With a slight change in orientation, the six-section finger with a back-wall holder achieved nearly the same mean holding force as the modified Fin-Ray finger while reducing the mean torque causing object rotation by 13.9%. As the object's orientation error increased, it produced the highest holding force and the lowest torque among all the fingers tested. In a teleoperated pick-and-place study with human subjects, the sectional fingers reduced the mean peak force with differently shaped objects (YCB benchmark) by 37.7% relative to rigid fingers across the objects evaluated with both designs. These results show that the sectional design preserves holding capacity under angular error and enables operators to handle objects with lower peak loads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Video ===================== -->
+  <section class="hero is-small is-light" id="video">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <!-- TODO: replace with <div class="publication-video"><iframe src="https://youtube.com/embed/VIDEO_ID" ...></iframe></div> -->
+            <div class="placeholder video">
+              <span class="icon"><i class="fab fa-youtube"></i></span>
+              <strong>Project video coming soon</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Key results ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h3 class="title is-3">Key Results</h3>
+      <div class="stat-row">
+        <div class="stat"><div class="num">&minus;13.9%</div><div class="lbl">mean torque on the object at 10&ndash;30&deg; with the same holding force (59.2 N)</div></div>
+        <div class="stat"><div class="num">50&deg;</div><div class="lbl">highest holding force and lowest torque of all fingers at 40&ndash;50&deg;</div></div>
+        <div class="stat"><div class="num">&minus;37.7%</div><div class="lbl">mean peak force on objects vs. rigid fingers (teleoperation, 24 participants)</div></div>
+        <div class="stat"><div class="num">96%</div><div class="lbl">trials with no drop or re-grasp (rigid: 79%, classic Fin Ray: 92%)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Motivation ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Why Sectional Fin-Ray Fingers?</h3>
+          <p class="desc">When a parallel-jaw gripper closes on an inclined surface, one edge of a finger can touch the object before the rest of the finger face, and further closure can rotate the object. This matters for objects such as pears and bananas, whose surface orientation changes with the grasp location. Classic Fin-Ray fingers adapt well when they bend along their length (2D adaptation), but robot learning interfaces such as ALOHA or UMI mostly use rigid or standard Fin-Ray fingers that do not adapt across their width. STIFF divides the finger across its width into adjacent Fin-Ray sections. Each section bends independently, while connectors and a back-wall holder control how strongly the sections are coupled.</p>
+          <h5 class="title is-5">Research questions</h5>
+          <ul class="plain-list desc">
+            <li>Which design of Fin-Ray finger sections performs best when grasping misaligned objects?</li>
+            <li>How does holding force change under orientation misalignment, and how does this affect adaptability and the torque that rotates the object?</li>
+            <li>How does the finger design affect pick-and-place performance when teleoperating objects of different shapes?</li>
+            <li>Is the reduction in force applied to objects also observed when deploying learned robot behaviors?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Design ===================== -->
+  <section class="section" id="design">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Finger Design</h3>
+          <p class="desc">STIFF is built from 3 mm wide TPU-95A Fin-Ray sections that are 3D printed and combined into a finger of any width. Building on previous Fin-Ray designs, the section geometry adds several changes:</p>
+          <div class="columns is-vcentered">
+            <div class="column is-6">
+              <img class="fig" src="./static/images/stiff/design/design.jpg" alt="Schematic of the sectional Fin-Ray finger with numbered design features">
+            </div>
+            <div class="column is-6">
+              <ol class="design-list desc">
+                <li>A T-shaped connection for easy assembly that also lets the upper corner of the finger bend.</li>
+                <li>The finger base is thickened to 8 mm to prevent deformation at the T-shaped base.</li>
+                <li>A 2 mm radius thinning at the upper corner for controlled deformation and lower stress.</li>
+                <li>3 ribs instead of 5, for greater adaptability and better wrapping around objects.</li>
+                <li>Asymmetric rib joints with the rib angle increased from 0&deg; to 30&deg;.</li>
+                <li>The back wall at the base (\(w_1\)) is thickened to 3 mm, with a back-wall holder (8).</li>
+                <li>A thin friction surface (3M TB641) on the active wall.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="caption">\(w_2\) = 2 mm extended back wall, \(w_3\) = 1 mm front wall, \(h\) = 3 mm section width, \(h_1\) = 1 mm gap between sections.</p>
+
+          <h5 class="title is-5 subhead">Classic vs. proposed Fin-Ray geometry</h5>
+          <img class="fig" src="./static/images/stiff/design/geometry_params.jpg" alt="Comparison of 3D-printed TPU Fin-Ray fingers highlighting seven geometric parameters">
+          <p class="caption">(1) Fixation method; (2) base thickness; (3) local thinning for controlled deformation; (4) rib angle; (5) rib joining method; (6) back-wall thickness at the base; (7) friction material on the active surface.</p>
+
+          <h5 class="title is-5 subhead">Back-wall holder</h5>
+          <div class="columns is-centered">
+            <div class="column is-8">
+              <img class="fig" src="./static/images/stiff/design/holder.jpg" alt="Back-wall holder with full-finger connection and back-wall connection">
+            </div>
+          </div>
+          <p class="caption">The holder fixes the sectional finger to the base and to the back wall. It makes deformation more stable, which helps robot learning, and raises the peak force by about 50%.</p>
+
+          <h5 class="title is-5 subhead">3D models and drawings</h5>
+          <p class="desc" style="text-align: center;">CAD files, print settings, a parts list and assembly instructions are collected on the hardware page.</p>
+          <a href="hardware.html" class="button is-dark is-rounded">
+            <span class="icon"><i class="fas fa-tools"></i></span><span>Go to Hardware &amp; CAD</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Methodology: setup ===================== -->
+  <section class="section" id="evaluation">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Force-Deformation Study</h3>
+          <div class="columns is-vcentered">
+            <div class="column is-6">
+              <img class="fig" src="./static/images/stiff/setup/setup.jpg" alt="Experimental setup with linear actuator, 6-DoF force sensor, inclined contact surface, finger holder and depth camera">
+            </div>
+            <div class="column is-6">
+              <p class="desc">A stepper-driven linear actuator presses a contact surface onto the finger and releases it. The surface can be inclined from 0&deg; to 50&deg; to simulate orientation errors. An IMADA ZTA-100N and a Resense HEX-32 6-DoF force/torque sensor record forces every 0.01 mm of displacement, and an Intel RealSense D435i tracks a red marker on the fingertip using a Kalman filter. Each configuration is tested 10 times in a loading and unloading cycle.</p>
+              <p class="desc">Fastener configurations are written as six binary digits for the six possible connector positions between sections (1 = fastener present, 0 = absent).</p>
+            </div>
+          </div>
+
+          <h5 class="title is-5 subhead">Evaluation criteria</h5>
+          <img class="fig" src="./static/images/stiff/setup/criteria.jpg" alt="Mechanical quantities used to evaluate the Fin-Ray fingers">
+          <p class="caption">(a) \(\Delta F_x\): change in wrapping force with orientation (higher is better); (b) \(\Delta F_y\), \(\Delta\tau_x\): parasitic lateral force and torque (lower is better); (c) \(F_z^{\max}\): load capacity (higher is better) and \(R_{\mathrm{AUC}}\): normalized loading-curve area (lower is better, meaning a progressive response).</p>
+          <p class="desc">Together with the area-based hysteresis \(H\), the six criteria are averaged over the six orientations and combined into a composite score \(S_f = \sum_j w_j s_{fj}\). The weights \(w_j\) multiply engineering-based importance by objective CRITIC weights: \(w_R = 0.300\), \(w_{F_z} = 0.407\), \(w_H = 0.110\), \(w_{\Delta F_x} = 0.097\), \(w_{\Delta F_y} = 0.047\), \(w_{\Delta\tau_x} = 0.040\).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Parameter study ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Choosing the Section Parameters</h3>
+
+          <h5 class="title is-5 subhead">Friction surface</h5>
+          <div class="columns is-vcentered">
+            <div class="column is-7"><img class="fig" src="./static/images/stiff/params/friction_h9.png" alt="Force-displacement of classic and proposed geometry with two friction tapes at 30 degrees"></div>
+            <div class="column is-2"><img class="fig" src="./static/images/stiff/params/friction_tape.jpg" alt="Friction tapes No.1 and No.2 after 10 applications"></div>
+            <div class="column is-3"><p class="desc">Both tapes give practically the same force response, but tape No. 2 is damaged after 10 cycles at 30&deg;. The classic geometry's force rises almost linearly, while the proposed geometry's response is progressive.</p></div>
+          </div>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/friction_h3_force.png" alt="Force-displacement for friction tapes, 3 mm section"></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/friction_h3_traj.png" alt="Fingertip trajectory for friction tapes, 3 mm section"></div>
+          </div>
+          <p class="caption">For a 3 mm section, tape No. 1 (3M TB641) gives a larger fingertip trajectory with only about 1 N less force. It is used in all later experiments.</p>
+
+          <h5 class="title is-5 subhead">Active wall thickness \(w_3\)</h5>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/wall_force.png" alt="Force-displacement for wall thickness 1 to 2 mm"></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/wall_traj.png" alt="Fingertip trajectory for wall thickness 1 to 2 mm"></div>
+          </div>
+          <p class="caption">\(w_3 = 1\) mm (the thinnest wall that prints without delamination) gives the best deformation response, so it is used for all sections.</p>
+
+          <h5 class="title is-5 subhead">Section width \(h\)</h5>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/width_force.png" alt="Force-displacement for section widths 3, 4 and 5 mm"></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/width_traj.png" alt="Fingertip trajectory for section widths 3, 4 and 5 mm"></div>
+          </div>
+          <p class="caption">\(h = 3\) mm gives the best adaptability and the finest 3D resolution. Sections narrower than 3 mm deform unpredictably sideways.</p>
+
+          <h5 class="title is-5 subhead">Gap between sections \(h_1\)</h5>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/gap_0deg.png" alt="Influence of section gap at 0 degrees"><p class="caption">\(\theta = 0^\circ\)</p></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/params/gap_30deg.png" alt="Influence of section gap at 30 degrees"><p class="caption">\(\theta = 30^\circ\)</p></div>
+          </div>
+          <p class="caption">\(h_1 = 1\) mm gives higher force at maximum displacement and less variation over 0&ndash;15 mm. Smaller gaps make the sections and the tape edges rub against each other.</p>
+
+          <h5 class="title is-5 subhead">Fastener configuration</h5>
+          <div class="columns is-vcentered">
+            <div class="column is-7"><img class="fig" src="./static/images/stiff/params/fasteners_force.png" alt="Force-displacement for seven fastener configurations at 30 degrees"></div>
+            <div class="column is-5"><img class="fig" src="./static/images/stiff/params/fasteners_setup.jpg" alt="Classic, sectional and solid fingers and fastener markings"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Finger (3 sections, \(\theta = 30^\circ\))</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H_{\mathrm{area}}\) (%) &darr;</th></tr></thead>
+              <tbody>
+                <tr><td>000010</td><td>0.344 &plusmn; 0.018</td><td>4.088 &plusmn; 0.126</td><td>34.66 &plusmn; 1.41</td></tr>
+                <tr><td>001000</td><td>0.350 &plusmn; 0.017</td><td>3.348 &plusmn; 0.079</td><td>32.44 &plusmn; 1.15</td></tr>
+                <tr><td>001010</td><td>0.343 &plusmn; 0.016</td><td>4.198 &plusmn; 0.177</td><td>31.47 &plusmn; 1.53</td></tr>
+                <tr><td>100000</td><td>0.366 &plusmn; 0.012</td><td>3.368 &plusmn; 0.250</td><td>39.76 &plusmn; 0.74</td></tr>
+                <tr><td>100010</td><td>0.357 &plusmn; 0.017</td><td>3.678 &plusmn; 0.135</td><td><strong>31.30 &plusmn; 1.42</strong></td></tr>
+                <tr><td>101000</td><td>0.344 &plusmn; 0.013</td><td>3.678 &plusmn; 0.158</td><td>33.35 &plusmn; 0.74</td></tr>
+                <tr class="ours"><td>101010 (selected)</td><td><strong>0.337 &plusmn; 0.018</strong></td><td><strong>4.295 &plusmn; 0.081</strong></td><td>31.46 &plusmn; 1.29</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Fasteners on the ribs made the finger behave like a solid one, so only rib-free positions were compared. Configuration 101010 has the lowest \(R_{\mathrm{AUC}}\) and the highest peak force, with near-minimal hysteresis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Finger evaluation ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Finger Evaluation Under Orientation Error</h3>
+
+          <h5 class="title is-5">How the fingers deform</h5>
+          <div class="tabs is-toggle is-centered is-small" id="compare-angle">
+            <ul>
+              <li data-angle="20"><a>Object at 20&deg;</a></li>
+              <li data-angle="50" class="is-active"><a>Object at 50&deg;</a></li>
+            </ul>
+          </div>
+          <div class="columns is-mobile is-multiline">
+            <div class="column is-3-desktop is-6-mobile"><img class="fig compare-img" data-key="festo" src="./static/images/stiff/compare/festo_50.jpg" alt="Festo finger"><p class="caption">Festo</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig compare-img" data-key="classic" src="./static/images/stiff/compare/classic_50.jpg" alt="Classic geometry finger, 9 mm"><p class="caption">Classic, 9 mm</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig compare-img" data-key="solid" src="./static/images/stiff/compare/solid_50.jpg" alt="Our solid geometry finger, 9 mm"><p class="caption">Our solid, 9 mm</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig compare-img" data-key="sectional" src="./static/images/stiff/compare/sectional_50.jpg" alt="Our three-section finger with holder"><p class="caption"><strong>STIFF, 3 sections + holder</strong></p></div>
+          </div>
+
+          <h5 class="title is-5 subhead">Multi-criteria comparison (3 sections, 9 mm)</h5>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;m) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
+              <tbody>
+                <tr><td>Festo</td><td>0.474</td><td>14.74</td><td>34.83</td><td>2.927</td><td>4.950</td><td>602.95</td><td>0.140</td></tr>
+                <tr><td>Classic 9 mm</td><td>0.407</td><td>16.59</td><td>36.06</td><td>3.436</td><td>3.142</td><td>372.81</td><td>0.452</td></tr>
+                <tr><td>Our Solid 9 mm</td><td>0.339</td><td>10.19</td><td>30.95</td><td>2.797</td><td>0.758</td><td>182.45</td><td>0.391</td></tr>
+                <tr class="ours"><td>Our 3 Sect. Holder (101010)</td><td><strong>0.278</strong></td><td>14.92</td><td>38.86</td><td>3.055</td><td>1.083</td><td>294.67</td><td><strong>0.628</strong></td></tr>
+                <tr><td>Our 3 Section (101010)</td><td>0.321</td><td>9.92</td><td>30.35</td><td>3.287</td><td>0.380</td><td>135.15</td><td>0.506</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Compared with the classic 9 mm finger, the sectional finger with holder reduces \(R_{\mathrm{AUC}}\) by 31.6%, \(\Delta F_y\) by 65.5% and \(\Delta\tau_x\) by 21.0%, at the cost of 10.1% lower \(F_z^{\max}\). Scores \(S\) are normalized within each table.</p>
+
+          <h5 class="title is-5 subhead">Wide fingers for robot integration (18 and 23 mm)</h5>
+          <div class="columns">
+            <div class="column is-4"><img class="fig" src="./static/images/stiff/compare/wide_classic23.jpg" alt="Classic 23 mm finger at 50 degrees"><p class="caption">Classic, 23 mm</p></div>
+            <div class="column is-4"><img class="fig" src="./static/images/stiff/compare/wide_solid23.jpg" alt="Our solid 23 mm finger at 50 degrees"><p class="caption">Our solid, 23 mm</p></div>
+            <div class="column is-4"><img class="fig" src="./static/images/stiff/compare/wide_six.jpg" alt="Six-section STIFF finger with holder at 50 degrees"><p class="caption"><strong>STIFF, 6 sections + holder</strong></p></div>
+          </div>
+          <p class="caption">Deformation at 20 mm displacement with the object at 50&deg;. 18 mm equals the total material width of the six 3 mm sections; 23 mm equals the overall width including the five 1 mm gaps.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;m) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
+              <tbody>
+                <tr><td>Classic 18 mm</td><td>0.381</td><td>16.46</td><td>40.19</td><td>3.776</td><td>3.270</td><td>569.78</td><td>0.276</td></tr>
+                <tr><td>Our Solid 18 mm</td><td>0.318</td><td>10.33</td><td>38.46</td><td>1.952</td><td>1.353</td><td>275.53</td><td>0.413</td></tr>
+                <tr><td>Classic 23 mm</td><td>0.377</td><td><strong>20.04</strong></td><td>40.36</td><td><strong>4.296</strong></td><td>4.932</td><td>740.86</td><td>0.498</td></tr>
+                <tr><td>Our Solid 23 mm</td><td>0.330</td><td>14.87</td><td>37.60</td><td>2.408</td><td>2.490</td><td>467.23</td><td>0.431</td></tr>
+                <tr class="ours"><td>Our 6 Sect. Holder (101010)</td><td><strong>0.308</strong></td><td>13.38</td><td><strong>36.05</strong></td><td>3.857</td><td><strong>0.764</strong></td><td><strong>243.66</strong></td><td><strong>0.548</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Compared with the classic 23 mm finger, the six-section finger reduces \(\Delta F_y\) by 84.5% and \(\Delta\tau_x\) by 67.1%. Making a solid finger wider raises its load capacity but also raises the parasitic force and torque.</p>
+
+          <!-- Interactive: appendix deformation photos -->
+          <h5 class="title is-5 subhead">Explore: deformation at every orientation</h5>
+          <div class="tabs is-toggle is-centered is-small" id="deform-finger">
+            <ul>
+              <li data-key="festo"><a>Festo</a></li>
+              <li data-key="classic"><a>Classic 23 mm</a></li>
+              <li data-key="solid"><a>Our solid 23 mm</a></li>
+              <li data-key="sectional" class="is-active"><a>STIFF 6 sections</a></li>
+            </ul>
+          </div>
+          <div class="angle-row">
+            <span>0&deg;</span>
+            <input type="range" id="deform-angle" min="0" max="50" step="10" value="30" aria-label="Object orientation angle">
+            <span>50&deg;</span>
+            <span class="angle-label" id="deform-angle-label">30&deg;</span>
+          </div>
+          <img class="fig" id="deform-img" src="./static/images/stiff/deform/sectional_30.jpg" alt="Finger deformation at 20 mm displacement">
+          <p class="caption">Front view (left) and side view (right) at 20 mm displacement.</p>
+
+          <!-- Interactive: 6-DoF force curves -->
+          <h5 class="title is-5 subhead">Explore: force-displacement curves (6-DoF sensor)</h5>
+          <div class="tabs is-toggle is-centered is-small" id="force-group">
+            <ul>
+              <li data-key="sectional"><a>Holder configurations</a></li>
+              <li data-key="compare"><a>vs. Festo / classic / solid (9 mm)</a></li>
+              <li data-key="wide" class="is-active"><a>Wide fingers (18 / 23 mm)</a></li>
+            </ul>
+          </div>
+          <div class="tabs is-toggle is-centered is-small" id="force-comp">
+            <ul>
+              <li data-key="x"><a>F<sub>x</sub></a></li>
+              <li data-key="y"><a>F<sub>y</sub></a></li>
+              <li data-key="z" class="is-active"><a>F<sub>z</sub></a></li>
+              <li data-key="t"><a>F<sub>t</sub></a></li>
+            </ul>
+          </div>
+          <div class="force-grid" id="force-grid"></div>
+          <p class="caption">Solid lines show loading and dashed lines show unloading. Shaded bands show the spread over 10 trials.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Model ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Quasi-Static Contact-Wrench Model</h3>
+          <p class="desc">The six-axis wrench of the six-section finger is transformed into a contact frame (normal \(F_n\), tangential \(F_t\), out-of-plane \(F_o\), and the matching moments). For each tested angle, separate loading (L) and unloading (U) branches are fit with a quadratic no-intercept model. The coefficients are then interpolated over the angle with shape-preserving PCHIP:</p>
+          <p style="font-size: 1.15rem;">\[ \mathbf{Y}_s(x,\theta) = \mathbf{A}^{\mathrm{int}}_{1,s}(\theta)\,x + \mathbf{A}^{\mathrm{int}}_{2,s}(\theta)\,x^2, \qquad s \in \{L, U\} \]</p>
+
+          <div class="tabs is-toggle is-centered is-small" id="model-comp">
+            <ul>
+              <li data-key="Fn_N" class="is-active"><a>Normal force F<sub>n</sub></a></li>
+              <li data-key="Ft_N"><a>Tangential force F<sub>t</sub></a></li>
+              <li data-key="Mt_mNm"><a>Tangential-axis moment M<sub>t</sub></a></li>
+            </ul>
+          </div>
+          <img class="fig" id="model-fit" src="./static/images/stiff/model/fit_Fn_N.jpg" alt="Direct quadratic fit at the tested angles">
+          <p class="caption">Direct quadratic fit at the tested interaction angles.</p>
+          <img class="fig" id="model-pchip" src="./static/images/stiff/model/pchip_Fn_N.jpg" alt="PCHIP-interpolated coefficients">
+          <p class="caption">PCHIP-interpolated coefficients. Markers are identified values and curves are the interpolation.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th rowspan="2">Output</th><th rowspan="2">Branch</th><th colspan="2">Direct fit</th><th colspan="2">Leave-one-angle-out</th></tr>
+                <tr><th>Mean \(R^2\)</th><th>Mean NRMSE (%)</th><th>Mean \(R^2\)</th><th>Mean NRMSE (%)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>\(F_n\)</td><td>L</td><td>0.991</td><td>2.64</td><td>0.987</td><td>3.12</td></tr>
+                <tr><td>\(F_n\)</td><td>U</td><td>0.873</td><td>7.81</td><td>0.871</td><td>7.92</td></tr>
+                <tr><td>\(F_t\)</td><td>L</td><td>0.956</td><td>4.23</td><td>0.909</td><td>6.85</td></tr>
+                <tr><td>\(F_t\)</td><td>U</td><td>0.892</td><td>7.33</td><td>0.866</td><td>8.61</td></tr>
+                <tr><td>\(M_t\)</td><td>L</td><td>0.913</td><td>6.98</td><td>0.935</td><td>6.05</td></tr>
+                <tr><td>\(M_t\)</td><td>U</td><td>0.918</td><td>6.54</td><td>0.948</td><td>5.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">The model predicts normal force at held-out angles (10&ndash;40&deg;) with \(R^2 = 0.987\) during loading. The full 6-DoF model also identifies \(F_o\), \(M_n\) and \(M_o\), but those are used only for diagnostics. Normal-force hysteresis grows from 34.9% at 0&deg; to 74.3% at 50&deg;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Grasping ===================== -->
+  <section class="section" id="grasping">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Gripping and Holding on ALOHA</h3>
+          <div class="columns is-vcentered">
+            <div class="column is-7"><img class="fig" src="./static/images/stiff/grasp/setup.jpg" alt="Modified ALOHA gripper with two 6-DoF force/torque sensors"></div>
+            <div class="column is-5">
+              <p class="desc">The ALOHA gripper was modified with steel guides and a unified finger mount. One HEX-32 sensor in the measurement platform measures the <em>holding force</em> \(F_{\mathrm{hold}}\) and the torque \(M_z\) while the robot pulls the object out. A second sensor inside the cylindrical object measures the <em>gripping force</em> \(F_{\mathrm{grip}}\). Six fingers were tested at 0&ndash;50&deg;, with 10 trials each.</p>
+            </div>
+          </div>
+          <div class="columns is-mobile is-multiline">
+            <div class="column is-3-desktop is-6-mobile"><img class="fig" src="./static/images/stiff/grasp/step_1.jpg" alt="Positioning the gripper"><p class="caption">(a) Position</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig" src="./static/images/stiff/grasp/step_2.jpg" alt="Reorienting the gripper to 20 degrees"><p class="caption">(b) Reorient (20&deg;)</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig" src="./static/images/stiff/grasp/step_3.jpg" alt="Closing the gripper"><p class="caption">(c) Grasp</p></div>
+            <div class="column is-3-desktop is-6-mobile"><img class="fig" src="./static/images/stiff/grasp/step_4.jpg" alt="Pulling the object"><p class="caption">(d) Pull</p></div>
+          </div>
+
+          <div class="columns is-centered">
+            <div class="column is-9">
+              <img class="fig" src="./static/images/stiff/grasp/forces_time.jpg" alt="Holding and gripping forces over time for the six-section finger">
+              <p class="caption">Holding and gripping force of the six-section finger with holder at each orientation. The force drops sharply when the object slips.</p>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/grasp/holding_angle.png" alt="Holding force versus orientation angle"><p class="caption">Holding force (higher is better)</p></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/grasp/torque_angle.png" alt="Torque about z versus orientation angle"><p class="caption">Torque about the z-axis (lower is better)</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th rowspan="2">Finger</th><th colspan="3">Common range 10&ndash;30&deg;</th><th colspan="3">High misalignment 40&ndash;50&deg;</th></tr>
+                <tr><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (&mu;N&middot;m) &darr;</th><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (&mu;N&middot;m) &darr;</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Classic 18 mm</td><td>38.38</td><td>32.19</td><td>304.08</td><td>15.47</td><td>13.92</td><td>606.18</td></tr>
+                <tr><td>Our Solid 18 mm</td><td><strong>59.24</strong></td><td>45.49</td><td>295.65</td><td>24.98</td><td>22.54</td><td>539.56</td></tr>
+                <tr><td>Classic 23 mm</td><td>40.48</td><td>33.68</td><td>369.42</td><td>18.65</td><td>16.48</td><td>767.46</td></tr>
+                <tr><td>Our Solid 23 mm</td><td>58.52</td><td>43.21</td><td>405.64</td><td>23.99</td><td>19.72</td><td>652.96</td></tr>
+                <tr class="ours"><td>Our 6 Sect. Holder (101010)</td><td>59.23</td><td>46.12</td><td><strong>254.50</strong></td><td><strong>26.55</strong></td><td>20.04</td><td><strong>492.99</strong></td></tr>
+                <tr><td>ALOHA Rigid</td><td>22.39</td><td>26.70</td><td>700.78</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">At 10&ndash;30&deg; STIFF matches the best holding force with 13.9% less torque. At 40&ndash;50&deg; it has both the highest holding force and the lowest torque. The rigid ALOHA finger cannot reach orientations above 30&deg;.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Human-subject study ===================== -->
+  <section class="section" id="human-study">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Human-Subject Teleoperation Study</h3>
+          <p class="desc">In a within-subject study, 24 participants teleoperated ALOHA to pick and place five YCB objects (banana, box, can, orange, pear) with rigid, classic Fin-Ray (23 mm) and STIFF fingers. Finger order was counterbalanced, and each participant completed 10 repetitions per finger&ndash;object pair, for 3,360 trials in total. A 6-DoF force/torque sensor inside each object recorded the load at 100 Hz. The rigid fingers cannot grasp the orange because of their conical shape. The study was approved by the AIST Institutional Review Board (No. 2025-1575).</p>
+          <img class="fig" src="./static/images/stiff/hri/objects.jpg" alt="Sensorized box assembly and the five YCB objects">
+          <p class="caption">Sandwich assembly of the sensorized box (left) and the five objects (right).</p>
+          <img class="fig" src="./static/images/stiff/hri/sequence.jpg" alt="Pick-and-place sequence for a banana">
+          <p class="caption">Task sequence with rigid fingers: (1) start; (2) reach; (3) grasp; (4&ndash;7) transport; (8) release; (9) end.</p>
+
+          <div class="columns">
+            <div class="column is-6">
+              <!-- TODO: teleoperation video, e.g. a looping muted <video> from static/videos/ -->
+              <div class="placeholder video"><span class="icon"><i class="fas fa-video"></i></span><strong>Teleoperation video: STIFF fingers (coming soon)</strong></div>
+            </div>
+            <div class="column is-6">
+              <div class="placeholder video"><span class="icon"><i class="fas fa-video"></i></span><strong>Teleoperation video: rigid vs. classic vs. STIFF (coming soon)</strong></div>
+            </div>
+          </div>
+
+          <h5 class="title is-5 subhead">Applied force and task duration</h5>
+          <img class="fig" src="./static/images/stiff/hri/force_box.png" alt="Box plots of peak resultant sensor force by finger and object">
+          <p class="caption">Participant-level mean peak resultant force on the object, overall and by object.</p>
+          <img class="fig" src="./static/images/stiff/hri/time_box.png" alt="Box plots of task duration by finger and object">
+          <p class="caption">Participant-level mean task duration.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Four common objects (n = 24)</th><th>Rigid</th><th>Classic</th><th>STIFF</th></tr></thead>
+              <tbody>
+                <tr><td>Peak force (N) &darr;</td><td>15.97 &plusmn; 3.65</td><td>11.93 &plusmn; 3.41</td><td><strong>9.96 &plusmn; 2.82</strong></td></tr>
+                <tr><td>Duration (s) &darr;</td><td>19.68 &plusmn; 5.83</td><td>12.99 &plusmn; 3.51</td><td><strong>12.32 &plusmn; 2.55</strong></td></tr>
+                <tr><td>Drop rate (%) &darr;</td><td>9.48 &plusmn; 4.94</td><td>2.29 &plusmn; 3.37</td><td><strong>1.35 &plusmn; 2.08</strong></td></tr>
+                <tr><td>Re-grasp rate (%) &darr;</td><td>15.21 &plusmn; 6.21</td><td>5.52 &plusmn; 6.17</td><td><strong>2.71 &plusmn; 2.75</strong></td></tr>
+                <tr><td>Event-free trials (%) &uarr;</td><td>78.54 &plusmn; 7.44</td><td>92.40 &plusmn; 7.24</td><td><strong>96.04 &plusmn; 4.23</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">STIFF reduced peak force by 37.7% vs. rigid (\(p &lt; 0.001\)) and by 16.5% vs. classic, and task time by 37.4% vs. rigid (\(p = 0.003\)). For the orange, peak force fell by 22.7% vs. classic (\(p = 0.028\)).</p>
+
+          <h5 class="title is-5 subhead">Visible deformation as a force cue</h5>
+          <div class="columns">
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/hri/orange_force.jpg" alt="Finger deformation on an orange at 5, 10 and 15 N"><p class="caption">Orange</p></div>
+            <div class="column is-6"><img class="fig" src="./static/images/stiff/hri/pear_force.jpg" alt="Finger deformation on a pear at 5, 10 and 15 N"><p class="caption">Pear</p></div>
+          </div>
+          <p class="caption">STIFF (top) vs. classic Fin-Ray 23 mm (bottom) at 5, 10 and 15 N. The sections deform visibly across the 5&ndash;15 N range that participants applied. With the classic finger, deformation is hard to see above 10 N.</p>
+
+          <h5 class="title is-5 subhead">Workload and usability</h5>
+          <div class="columns is-vcentered">
+            <div class="column is-5"><img class="fig" src="./static/images/stiff/hri/nasa_tlx.png" alt="NASA-TLX radar chart for the three fingers"></div>
+            <div class="column is-7">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Criteria</th><th>Rigid</th><th>Classic</th><th>STIFF</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mental demand &darr;</td><td>60.83</td><td>32.92</td><td><strong>29.17</strong></td></tr>
+                    <tr><td>Physical demand &darr;</td><td>64.17</td><td>35.42</td><td><strong>31.67</strong></td></tr>
+                    <tr><td>Temporal demand &darr;</td><td>44.17</td><td>27.50</td><td><strong>25.63</strong></td></tr>
+                    <tr><td>Perceived performance &uarr;</td><td>57.92</td><td>73.33</td><td><strong>80.63</strong></td></tr>
+                    <tr><td>Effort &darr;</td><td>70.63</td><td><strong>24.58</strong></td><td>36.88</td></tr>
+                    <tr><td>Frustration &darr;</td><td>55.00</td><td>19.38</td><td><strong>19.17</strong></td></tr>
+                    <tr><td>Adapted SUS &uarr;</td><td>49.69</td><td><strong>87.40</strong></td><td>82.60</td></tr>
+                    <tr><td>Grasp reliability &uarr;</td><td>5.33</td><td>8.63</td><td><strong>8.79</strong></td></tr>
+                    <tr><td>Placement confidence &uarr;</td><td>5.63</td><td>8.25</td><td><strong>8.92</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Perceived performance was significantly higher with STIFF than with the classic finger (\(p = 0.007\)). Other differences between the two soft fingers were not significant after Holm correction.</p>
+          <div class="quote">&ldquo;The sectional fingers made it possible to hold onto objects even when it seemed they were about to fall or required re-grasping.&rdquo; &mdash; study participant</div>
+          <div class="quote">&ldquo;Sometimes, it seemed that the object had already been released, but it turned out that it was still being held by the fingers as the gripper was lifted.&rdquo; &mdash; study participant</div>
+
+          <h5 class="title is-5 subhead">New ways to grasp</h5>
+          <img class="fig" src="./static/images/stiff/hri/banana_sequence.jpg" alt="Grasping a banana by pressing the fingertips against the table">
+          <p class="caption">Banana grasp using the middle of the finger: (1) the fingertip touches the table; (2&ndash;3) the finger is pushed toward the table; (4) grip; (5&ndash;6) lift. The same compliance damps accidental collisions during policy deployment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Learning ===================== -->
+  <section class="section" id="learning">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Robot Learning with STIFF</h3>
+          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on camera observations and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
+          <!-- TODO: learning results (success rates, force analysis, rollout videos) -->
+          <div class="columns">
+            <div class="column is-6">
+              <div class="placeholder video"><span class="icon"><i class="fas fa-robot"></i></span><strong>Autonomous pick-and-place rollouts (coming soon)</strong></div>
+            </div>
+            <div class="column is-6">
+              <div class="placeholder video"><span class="icon"><i class="fas fa-chart-bar"></i></span><strong>Success rate and applied-force results (coming soon)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Acknowledgment ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Acknowledgment</h3>
+          <p class="desc" style="text-align: center;">This work was supported in part by the National Institute of Advanced Industrial Science and Technology (AIST) Policy Budget Project &ldquo;Research and Development of Foundation Models for Generative AI in the Physical Domain&rdquo;, and is based on results obtained from project JPNP26013, commissioned by the New Energy and Industrial Technology Development Organization (NEDO).</p>
+          <div class="columns is-centered is-vcentered is-mobile">
+            <div class="column is-3"><img src="./static/images/AIST.jpg" alt="AIST logo" width="100%"></div>
+            <div class="column is-3"><img src="./static/images/logo-uosaka.png" alt="The University of Osaka logo" width="98%"></div>
+            <div class="column is-3"><a href="https://frontia-ai.go.jp/en/" target="_blank"><img src="./static/images/Frontia_logo.svg" alt="FRONTia project logo" width="90%"></a></div>
+            <div class="column is-3"><img src="./static/images/NEDO_logo.png" alt="NEDO logo" width="80%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BibTeX ===================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <!-- TODO: update journal, volume, DOI once published -->
+      <pre><code>@article{mykhailyshyn2026stiff,
+  title   = {STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Learning in Robotics},
+  author  = {Mykhailyshyn, Roman and Refaldi, Putra and Erich, Floris and Harada, Kensuke and Domae, Yukiyasu},
+  journal = {Under review},
+  year    = {2026}}</code></pre>
+    </div>
+  </section>
+
+  <script>
+    // Small helper: Bulma toggle tabs that report the selected data-key / data-angle.
+    function bindTabs(id, onSelect) {
+      const items = document.querySelectorAll('#' + id + ' li');
+      items.forEach(li => li.addEventListener('click', () => {
+        items.forEach(x => x.classList.remove('is-active'));
+        li.classList.add('is-active');
+        onSelect(li.dataset.key || li.dataset.angle);
+      }));
+      const active = document.querySelector('#' + id + ' li.is-active');
+      return active ? (active.dataset.key || active.dataset.angle) : null;
+    }
+    const IMG = './static/images/stiff/';
+
+    // 20 / 50 degree comparison photos
+    bindTabs('compare-angle', angle => {
+      document.querySelectorAll('.compare-img').forEach(img => {
+        img.src = IMG + 'compare/' + img.dataset.key + '_' + angle + '.jpg';
+      });
+    });
+
+    // Deformation viewer
+    let deformFinger = bindTabs('deform-finger', k => { deformFinger = k; updateDeform(); });
+    const deformAngle = document.getElementById('deform-angle');
+    function updateDeform() {
+      const a = deformAngle.value;
+      document.getElementById('deform-angle-label').textContent = a + '°';
+      document.getElementById('deform-img').src = IMG + 'deform/' + deformFinger + '_' + a + '.jpg';
+    }
+    deformAngle.addEventListener('input', updateDeform);
+
+    // Force-displacement grid (all six angles for the chosen set and component)
+    let forceGroup = bindTabs('force-group', k => { forceGroup = k; updateForces(); });
+    let forceComp = bindTabs('force-comp', k => { forceComp = k; updateForces(); });
+    function updateForces() {
+      const grid = document.getElementById('force-grid');
+      grid.innerHTML = '';
+      [0, 10, 20, 30, 40, 50].forEach(a => {
+        const fig = document.createElement('figure');
+        const img = document.createElement('img');
+        img.className = 'fig';
+        img.loading = 'lazy';
+        img.src = IMG + 'forces/' + forceGroup + '_' + forceComp + '_' + a + '.png';
+        img.alt = 'Force-displacement curves at ' + a + ' degrees';
+        const cap = document.createElement('figcaption');
+        cap.textContent = 'θ = ' + a + '°';
+        fig.append(img, cap);
+        grid.append(fig);
+      });
+    }
+    updateForces();
+
+    // Model output selector
+    bindTabs('model-comp', k => {
+      document.getElementById('model-fit').src = IMG + 'model/fit_' + k + '.jpg';
+      document.getElementById('model-pchip').src = IMG + 'model/pchip_' + k + '.jpg';
+    });
+
+    // Disabled "coming soon" buttons should not jump to the top of the page.
+    document.querySelectorAll('a[disabled]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  </script>
+
+</body>
+</html>
