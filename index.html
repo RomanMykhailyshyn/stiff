@@ -166,13 +166,13 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Why Sectional Fin-Ray Fingers?</h3>
-          <p class="desc">When a parallel-jaw gripper closes on an inclined surface, one edge of a finger can touch the object before the rest of the finger face, and further closure can rotate the object. This matters for objects such as pears and bananas, whose surface orientation changes with the grasp location. Classic Fin-Ray fingers adapt well when they bend along their length (2D adaptation), but robot learning interfaces such as ALOHA or UMI mostly use rigid or standard Fin-Ray fingers that do not adapt across their width. STIFF divides the finger across its width into adjacent Fin-Ray sections. Each section bends independently, while connectors and a back-wall holder control how strongly the sections are coupled.</p>
+          <p class="desc">Robot learning platforms such as ALOHA mostly use rigid fingers, or hybrid fingers that barely deform, so an operator collecting demonstrations has little sense of how hard the gripper squeezes the object. Fin-Ray fingers adapt to the object, and their visible bending gives the operator a cue about the applied force, but classic Fin-Ray fingers adapt only along their length (2D adaptation). When a parallel-jaw gripper closes on an inclined surface, one edge of the finger touches the object first, and further closure can rotate it. This matters for objects such as pears and bananas, whose surface orientation changes with the grasp location. Splitting a Fin-Ray finger into fully independent narrow fingers improves conformity, but excessive sideways bending and twisting can reduce the contact area. STIFF divides the finger across its width into 3 mm Fin-Ray sections that bend independently, while connectors at selected positions and a back-wall holder control how strongly the sections are coupled.</p>
           <h5 class="title is-5">Research questions</h5>
           <ul class="plain-list desc">
-            <li>Which design of Fin-Ray finger sections performs best when grasping misaligned objects?</li>
-            <li>How does holding force change under orientation misalignment, and how does this affect adaptability and the torque that rotates the object?</li>
-            <li>How does the finger design affect pick-and-place performance when teleoperating objects of different shapes?</li>
-            <li>Is the reduction in force applied to objects also observed when deploying learned robot behaviors?</li>
+            <li>Which sectional Fin-Ray finger configuration provides the best grasping performance under angular misalignment?</li>
+            <li>How does angular misalignment affect the holding force, finger adaptability, and the torque that tends to change the object&rsquo;s orientation?</li>
+            <li>How does the finger design affect grasping forces, task duration, and success rates in teleoperated pick-and-place of objects with different shapes?</li>
+            <li>Does the reduction in force applied to objects during teleoperation persist when learned manipulation policies are deployed?</li>
           </ul>
         </div>
       </div>
@@ -323,7 +323,22 @@
         <div class="column is-four-fifths">
           <h3 class="title is-3">Finger Evaluation Under Orientation Error</h3>
 
-          <h5 class="title is-5">How the fingers deform</h5>
+          <h5 class="title is-5">Effect of the back-wall holder (3 sections)</h5>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;mm) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
+              <tbody>
+                <tr><td>Our 3 Sect. Holder (100000)</td><td>0.321</td><td>10.83</td><td>39.27</td><td><strong>3.851</strong></td><td>0.419</td><td><strong>55.93</strong></td><td>0.255</td></tr>
+                <tr><td>Our 3 Sect. Holder (100010)</td><td>0.306</td><td>12.81</td><td>37.60</td><td>2.642</td><td>0.540</td><td>139.32</td><td>0.412</td></tr>
+                <tr><td>Our 3 Sect. Holder (101000)</td><td><strong>0.274</strong></td><td>12.78</td><td>39.17</td><td>3.352</td><td>0.800</td><td>204.10</td><td>0.624</td></tr>
+                <tr class="ours"><td>Our 3 Sect. Holder (101010)</td><td>0.278</td><td><strong>14.92</strong></td><td>38.86</td><td>3.055</td><td>1.083</td><td>294.67</td><td><strong>0.717</strong></td></tr>
+                <tr><td>Our 3 Section (101010)</td><td>0.321</td><td>9.92</td><td><strong>30.35</strong></td><td>3.287</td><td><strong>0.380</strong></td><td>135.15</td><td>0.240</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">With a holder, the first fastener is always present, which leaves four configurations. 101010 gives the highest peak force (about 38% above 100000 and 50% above the finger without a holder) and the highest score, at the cost of larger lateral force and torque. The finger without a holder has the lowest hysteresis and lateral force but the lowest peak force.</p>
+
+          <h5 class="title is-5 subhead">How the fingers deform</h5>
           <div class="tabs is-toggle is-centered is-small" id="compare-angle">
             <ul>
               <li data-angle="20"><a>Object at 20&deg;</a></li>
@@ -340,12 +355,12 @@
           <h5 class="title is-5 subhead">Multi-criteria comparison (3 sections, 9 mm)</h5>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;m) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
+              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;mm) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
               <tbody>
-                <tr><td>Festo</td><td>0.474</td><td>14.74</td><td>34.83</td><td>2.927</td><td>4.950</td><td>602.95</td><td>0.140</td></tr>
-                <tr><td>Classic 9 mm</td><td>0.407</td><td>16.59</td><td>36.06</td><td>3.436</td><td>3.142</td><td>372.81</td><td>0.452</td></tr>
-                <tr><td>Our Solid 9 mm</td><td>0.339</td><td>10.19</td><td>30.95</td><td>2.797</td><td>0.758</td><td>182.45</td><td>0.391</td></tr>
-                <tr class="ours"><td>Our 3 Sect. Holder (101010)</td><td><strong>0.278</strong></td><td>14.92</td><td>38.86</td><td>3.055</td><td>1.083</td><td>294.67</td><td><strong>0.628</strong></td></tr>
+                <tr><td>Festo</td><td>0.474</td><td>14.74</td><td>34.83</td><td>2.927</td><td>4.950</td><td>602.95</td><td>0.365</td></tr>
+                <tr><td>Classic 9 mm</td><td>0.407</td><td>16.59</td><td>36.06</td><td>3.436</td><td>3.142</td><td>372.81</td><td>0.681</td></tr>
+                <tr><td>Our Solid 9 mm</td><td>0.339</td><td>10.19</td><td>30.95</td><td>2.797</td><td>0.758</td><td>182.45</td><td>0.404</td></tr>
+                <tr class="ours"><td>Our 3 Sect. Holder (101010)</td><td><strong>0.278</strong></td><td>14.92</td><td>38.86</td><td>3.055</td><td>1.083</td><td>294.67</td><td><strong>0.710</strong></td></tr>
                 <tr><td>Our 3 Section (101010)</td><td>0.321</td><td>9.92</td><td>30.35</td><td>3.287</td><td>0.380</td><td>135.15</td><td>0.506</td></tr>
               </tbody>
             </table>
@@ -361,13 +376,13 @@
           <p class="caption">Deformation at 20 mm displacement with the object at 50&deg;. 18 mm equals the total material width of the six 3 mm sections; 23 mm equals the overall width including the five 1 mm gaps.</p>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;m) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
+              <thead><tr><th>Finger</th><th>\(R_{\mathrm{AUC}}\) &darr;</th><th>\(F_z^{\max}\) (N) &uarr;</th><th>\(H\) (%) &darr;</th><th>\(\Delta F_x\) (N) &uarr;</th><th>\(\Delta F_y\) (N) &darr;</th><th>\(\Delta\tau_x\) (N&middot;mm) &darr;</th><th>\(S\) &uarr;</th></tr></thead>
               <tbody>
-                <tr><td>Classic 18 mm</td><td>0.381</td><td>16.46</td><td>40.19</td><td>3.776</td><td>3.270</td><td>569.78</td><td>0.276</td></tr>
-                <tr><td>Our Solid 18 mm</td><td>0.318</td><td>10.33</td><td>38.46</td><td>1.952</td><td>1.353</td><td>275.53</td><td>0.413</td></tr>
-                <tr><td>Classic 23 mm</td><td>0.377</td><td><strong>20.04</strong></td><td>40.36</td><td><strong>4.296</strong></td><td>4.932</td><td>740.86</td><td>0.498</td></tr>
-                <tr><td>Our Solid 23 mm</td><td>0.330</td><td>14.87</td><td>37.60</td><td>2.408</td><td>2.490</td><td>467.23</td><td>0.431</td></tr>
-                <tr class="ours"><td>Our 6 Sect. Holder (101010)</td><td><strong>0.308</strong></td><td>13.38</td><td><strong>36.05</strong></td><td>3.857</td><td><strong>0.764</strong></td><td><strong>243.66</strong></td><td><strong>0.548</strong></td></tr>
+                <tr><td>Classic 18 mm</td><td>0.381</td><td>16.46</td><td>40.19</td><td>3.776</td><td>3.270</td><td>569.78</td><td>0.369</td></tr>
+                <tr><td>Our Solid 18 mm</td><td>0.318</td><td>10.33</td><td>38.46</td><td>1.952</td><td>1.353</td><td>275.53</td><td>0.388</td></tr>
+                <tr><td>Classic 23 mm</td><td>0.377</td><td><strong>20.04</strong></td><td>40.36</td><td><strong>4.296</strong></td><td>4.932</td><td>740.86</td><td>0.517</td></tr>
+                <tr><td>Our Solid 23 mm</td><td>0.330</td><td>14.87</td><td>37.60</td><td>2.408</td><td>2.490</td><td>467.23</td><td>0.540</td></tr>
+                <tr class="ours"><td>Our 6 Sect. Holder (101010)</td><td><strong>0.308</strong></td><td>13.38</td><td><strong>36.05</strong></td><td>3.857</td><td><strong>0.764</strong></td><td><strong>243.66</strong></td><td><strong>0.703</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -492,7 +507,7 @@
             <table class="data-table">
               <thead>
                 <tr><th rowspan="2">Finger</th><th colspan="3">Common range 10&ndash;30&deg;</th><th colspan="3">High misalignment 40&ndash;50&deg;</th></tr>
-                <tr><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (&mu;N&middot;m) &darr;</th><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (&mu;N&middot;m) &darr;</th></tr>
+                <tr><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (N&middot;mm) &darr;</th><th>\(F_{\mathrm{hold}}\) (N) &uarr;</th><th>\(F_{\mathrm{grip}}\) (N)</th><th>\(|M_z|\) (N&middot;mm) &darr;</th></tr>
               </thead>
               <tbody>
                 <tr><td>Classic 18 mm</td><td>38.38</td><td>32.19</td><td>304.08</td><td>15.47</td><td>13.92</td><td>606.18</td></tr>
@@ -574,7 +589,10 @@
                     <tr><td>Frustration &darr;</td><td>55.00</td><td>19.38</td><td><strong>19.17</strong></td></tr>
                     <tr><td>Adapted SUS &uarr;</td><td>49.69</td><td><strong>87.40</strong></td><td>82.60</td></tr>
                     <tr><td>Grasp reliability &uarr;</td><td>5.33</td><td>8.63</td><td><strong>8.79</strong></td></tr>
+                    <tr><td>Manip. stability / predictability &uarr;</td><td>6.25</td><td>8.67</td><td><strong>8.92</strong></td></tr>
+                    <tr><td>Error correction / re-grasping &uarr;</td><td>4.79</td><td>8.29</td><td><strong>8.75</strong></td></tr>
                     <tr><td>Placement confidence &uarr;</td><td>5.63</td><td>8.25</td><td><strong>8.92</strong></td></tr>
+                    <tr><td>Perceived drop reduction &uarr;</td><td>5.13</td><td>8.67</td><td><strong>8.75</strong></td></tr>
                   </tbody>
                 </table>
               </div>
