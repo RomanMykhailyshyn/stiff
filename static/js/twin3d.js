@@ -56,6 +56,8 @@ function makeFrame(F) {
   // state
   const U = Array.from({ length: nS }, () => new Float64Array(nNode * 3));
   const rho = new Float64Array(10);
+  const actv = Array.from({ length: nS }, () => new Uint8Array(nN));      // contact active set
+  const pens = Array.from({ length: nS }, () => new Float64Array(nN));
   const anchor = Array.from({ length: nS }, () => new Float64Array(nN * 2).fill(NaN));
   const trial = Array.from({ length: nS }, () => new Float64Array(nN * 2).fill(NaN));
   // work arrays per section
@@ -135,13 +137,14 @@ function makeFrame(F) {
       if (!obj) continue;
       const px = X[2 * i] + Uk[3 * i], py = X[2 * i + 1] + Uk[3 * i + 1];
       const pen = rc[i] - dist(px, py, zk[k], gN);
-      if (pen <= 0) continue;
+      pens[k][i] = pen;
+      if (!actv[k][i]) continue;     // active set fixed during Newton (smooth); updated in solveStep
       const kn = kc[i], fn = kn * pen;
       let fx = fn * gN[0], fy = fn * gN[1];
-      contact.F -= fx; contact.Fz += fn * gN[2]; contact.secs.add(k);
+      if (fn > 0) { contact.F -= fx; contact.Fz += fn * gN[2]; contact.secs.add(k); }
       const nx = gN[0], ny = gN[1];
       let K00 = kn * nx * nx, K01 = kn * nx * ny, K11 = kn * ny * ny;
-      if (mu > 0) {
+      if (mu > 0 && fn > 0) {
         let tx = -ny, ty = nx; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
         const ox = px + obj.shift, oy = py;              // node in the object frame
         let ax = an[2 * i], ay = an[2 * i + 1];
@@ -246,7 +249,7 @@ function makeFrame(F) {
     // backtracking on the residual norm
     // (stick/slip switching is non-smooth: when the line search stalls, keep the state; the leftover is a few mN)
     let step = 1, ok = false;
-    for (let ls = 0; ls < 5; ls++) {
+    for (let ls = 0; ls < 10; ls++) {
       for (let k = 0; k < nS; k++) { Utr[k].set(U[k]); for (let i = 0; i < nI; i++) Utr[k][i] += step * dU[k][i]; }
       for (let a = 0; a < 10; a++) rhoTr[a] = rho[a] + step * drho[a];
       if (residualNorm(Utr, rhoTr) < r0) { ok = true; break; }
@@ -260,12 +263,22 @@ function makeFrame(F) {
 
   const RTOL = 2e-3;                  // N
   let first = true;
-  function solveStep() {
+  function solveStep() {             // active-set loop around Newton
     let it = 0;
-    for (; it < 25; it++) {
-      first = it === 0;
-      const r = newtonStep();
-      if (r.stop || r.d < 1e-7) break;
+    for (let outer = 0; outer < 12; outer++) {
+      for (let j = 0; j < 25; j++, it++) {
+        first = j === 0;
+        const r = newtonStep();
+        if (r.stop || r.d < 1e-7) break;
+      }
+      residualNorm(U, rho);
+      let changed = false;
+      for (let k = 0; k < nS; k++) for (let i = 0; i < nFree; i++) {
+        if (!obj) { if (actv[k][i]) { actv[k][i] = 0; changed = true; } continue; }
+        if (!actv[k][i] && pens[k][i] > 1e-5) { actv[k][i] = 1; changed = true; }
+        else if (actv[k][i] && pens[k][i] < -1e-5) { actv[k][i] = 0; changed = true; }
+      }
+      if (!changed) break;
     }
     residualNorm(U, rho);                         // refresh contact summary and trial anchors at the solution
     for (let k = 0; k < nS; k++) anchor[k].set(trial[k]);
@@ -273,7 +286,7 @@ function makeFrame(F) {
   }
 
   function reset() {
-    for (let k = 0; k < nS; k++) { U[k].fill(0); anchor[k].fill(NaN); trial[k].fill(NaN); }
+    for (let k = 0; k < nS; k++) { U[k].fill(0); anchor[k].fill(NaN); trial[k].fill(NaN); actv[k].fill(0); }
     rho.fill(0); contact = { F: 0, Fz: 0, secs: new Set() };
   }
 
@@ -432,7 +445,7 @@ async function init() {
     const t0 = performance.now();
     while (Math.abs(depth - solved) > 1e-9) {
       if (budgetMs && performance.now() - t0 > budgetMs) return false;
-      solved += Math.sign(depth - solved) * Math.min(STEP, Math.abs(depth - solved));
+      solved = Math.abs(depth - solved) <= STEP ? depth : solved + Math.sign(depth - solved) * STEP;
       FR.setShift(d0 + solved); FR.solveStep();
     }
     return true;
@@ -449,6 +462,15 @@ async function init() {
   };
   const kindNow = () => (ui.kind.find(e => e.checked) || { value: 'cylinder' }).value;
   let depthTarget = parseFloat(ui.depth.value), delta = 0, dirty = true, click = null, releasing = false;
+  let pending = null;                        // new object/position requested while pressed: back out first, then press it
+  function apply(cfg) {
+    click = { y: cfg.y, z: cfg.z }; delta = 0; releasing = false; depthTarget = parseFloat(ui.depth.value);
+    placeAt(cfg.kind, cfg.D, cfg.tilt, cfg.y, cfg.z); dirty = true;
+  }
+  function request(cfg) {
+    if (FR.getObj() && (delta > 0 || solved > 0)) { pending = cfg; depthTarget = 0; releasing = false; }
+    else { pending = null; apply(cfg); }
+  }
   function syncLabels() {
     ui.Dl.textContent = ui.D.value + ' mm';
     ui.tiltl.textContent = ui.tilt.value + '\u00b0';
@@ -456,19 +478,19 @@ async function init() {
     ui.tilt.disabled = kindNow() === 'sphere';
     ui.tilt.closest('label').classList.toggle('is-disabled', ui.tilt.disabled);
   }
-  function replace() {                       // object settings changed: start again from first touch, same depth
-    if (!click) return;
-    placeAt(kindNow(), parseFloat(ui.D.value), parseFloat(ui.tilt.value), click.y, click.z);
-    dirty = true;
+  function replace() {                       // object settings changed: back out, swap the object, press again
+    const at = pending || click;
+    if (!at) return;
+    request({ kind: kindNow(), D: parseFloat(ui.D.value), tilt: parseFloat(ui.tilt.value), y: at.y, z: at.z });
   }
   for (const e of ui.kind) e.addEventListener('change', () => { syncLabels(); replace(); });
   ui.D.addEventListener('change', () => { syncLabels(); replace(); });
   ui.D.addEventListener('input', syncLabels);
   ui.tilt.addEventListener('change', () => { syncLabels(); replace(); });
   ui.tilt.addEventListener('input', syncLabels);
-  ui.depth.addEventListener('input', () => { syncLabels(); depthTarget = parseFloat(ui.depth.value); });
+  ui.depth.addEventListener('input', () => { syncLabels(); if (!pending) depthTarget = parseFloat(ui.depth.value); });
   ui.heat.addEventListener('change', () => { showHeat = ui.heat.checked; dirty = true; });
-  ui.release.addEventListener('click', () => { depthTarget = 0; releasing = true; });
+  ui.release.addEventListener('click', () => { depthTarget = 0; releasing = true; pending = null; });
   ui.reset.addEventListener('click', () => { camera.position.copy(CAM0); controls.target.copy(target); camera.up.set(1, 0, 0); });
   syncLabels();
 
@@ -491,9 +513,7 @@ async function init() {
     }
     const y = Math.min(Math.max(hit.point.y, Y_MIN), Y_MAX);
     const z = Math.min(Math.max(hit.point.z, zk[zk.length - 1] - 1.5), zk[0] + 1.5);
-    click = { y, z }; delta = 0; releasing = false; depthTarget = parseFloat(ui.depth.value);
-    placeAt(kindNow(), parseFloat(ui.D.value), parseFloat(ui.tilt.value), y, z);
-    dirty = true;
+    request({ kind: kindNow(), D: parseFloat(ui.D.value), tilt: parseFloat(ui.tilt.value), y, z });
   });
 
   // ---------- loop
@@ -516,17 +536,22 @@ async function init() {
   }
 
   let last = performance.now();
-  function tick(now) {
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  function update(dt, budget = 12) {
     if (FR.getObj()) {
-      const rate = 20;                                              // mm/s
+      const rate = pending ? 40 : 20;                               // mm/s (backing out for a new object: faster)
       delta += Math.sign(depthTarget - delta) * Math.min(Math.abs(depthTarget - delta), rate * dt);
-      if (Math.abs(delta - solved) > 1e-9) { advance(delta, 12); dirty = true; }
+      if (Math.abs(delta - solved) > 1e-9) { advance(delta, budget); dirty = true; }
+      else solved = delta;
+      if (pending && delta === 0 && solved === 0) { const cfg = pending; pending = null; apply(cfg); }
       if (releasing && delta === 0 && solved === 0) {
         FR.setObject(null); FR.reset(); click = null; releasing = false; buildObjMesh(); dirty = true;
         hud.textContent = 'Click on the active face to press the object there.';
       }
     }
+  }
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    update(dt);
     if (dirty) { show(); dirty = false; }
     controls.update();
     renderer.render(scene, camera);
@@ -537,10 +562,10 @@ async function init() {
     press: (kind, D, tilt, y, z, depth) => {
       for (const e of ui.kind) e.checked = e.value === kind;
       ui.D.value = D; ui.tilt.value = tilt; ui.depth.value = depth; syncLabels();
-      click = { y, z }; delta = 0; depthTarget = depth; releasing = false;
-      placeAt(kind, D, tilt, y, z); dirty = true;
+      pending = null; apply({ kind, D, tilt, y, z }); depthTarget = depth;
     },
     state: () => ({ delta: solved, F: FR.contact().F, secs: [...FR.contact().secs], U: FR.U.map(u => Array.from(u)), rho: Array.from(FR.rho) }),
+    sim: (seconds, dt = 1 / 60) => { for (let t = 0; t < seconds; t += dt) update(dt, 0); show(); return { delta, solved, pending: !!pending }; },
     jump: () => { delta = depthTarget; const t0 = performance.now(); advance(delta, 0); dirty = true; return performance.now() - t0; },
   };
   root.dispatchEvent(new Event('twin3d-ready'));
