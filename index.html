@@ -509,7 +509,7 @@
 
           <h5 class="title is-5 subhead">Simulation vs. experiment</h5>
           <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/fem_vs_rig.png" alt="Force-displacement curves of the finite-element twin and the rig at the six orientations">
-          <p class="caption" id="twin-fem-caption">Push force against displacement: rig mean &plusmn; SD over 10 trials (blue) and finite-element twin (orange). A single effective Young's modulus (27.8 MPa) is fitted to all angles. The contact between the object and the friction tape sticks, as on the real finger, so the sections stay upright instead of sliding sideways along inclined objects. The twin matches the measured curves at every orientation (R&sup2; 0.94&ndash;0.99).</p>
+          <p class="caption" id="twin-fem-caption">Push force against displacement: rig mean &plusmn; SD over 10 trials (blue), finite-element twin (orange), and the real-time beam-frame model used in the simulator below (green). A single effective Young's modulus (27.8 MPa) is fitted to all angles. The contact between the object and the friction tape sticks, as on the real finger, so the sections stay upright instead of sliding sideways along inclined objects. The twin matches the measured curves at every orientation (R&sup2; 0.94&ndash;0.99). The beam-frame model is as accurate from 0&deg; to 30&deg; but too stiff at 40&deg; and 50&deg;, because a flat beam model cannot twist.</p>
 
           <h5 class="title is-5 subhead">Try it: press an object into the finger</h5>
           <div class="twin3d" id="twin3d" data-src="./static/twin3d/">
@@ -543,7 +543,7 @@
             </span>
           </div>
           <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/rl_twin_vs_rig.png" alt="Reduced-order twin in MuJoCo compared with the rig, loading and unloading">
-          <p class="caption" id="twin-rl-caption">The reduced twin simulated in MuJoCo (orange) against the rig means (blue), loading (solid) and unloading (dashed).</p>
+          <p class="caption" id="twin-rl-caption">The reduced twin simulated in MuJoCo (red) against the rig means (blue), loading (solid, filled markers) and unloading (dashed, hollow markers).</p>
         </div>
       </div>
     </div>
