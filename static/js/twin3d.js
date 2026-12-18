@@ -11,6 +11,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// bump together with ?v= on the script tag in index.html whenever finger.json/bin are re-exported
+const DATA_VERSION = 'frame1';
+
 const root = document.getElementById('twin3d');
 if (root && root.dataset.eager !== undefined) {
   init().catch(err => fail(err));
@@ -291,9 +294,10 @@ async function init() {
   const base = root.dataset.src || './static/twin3d/';
   const status = root.querySelector('.twin3d-status');
   const [meta, buf] = await Promise.all([
-    fetch(base + 'finger.json').then(r => r.json()),
-    fetch(base + 'finger.bin').then(r => r.arrayBuffer()),
+    fetch(base + 'finger.json?v=' + DATA_VERSION).then(r => r.json()),
+    fetch(base + 'finger.bin?v=' + DATA_VERSION).then(r => r.arrayBuffer()),
   ]);
+  if (!meta.frame) throw new Error('finger.json is from an older version of the simulator');
   const TYPES = { float32: Float32Array, uint32: Uint32Array, int16: Int16Array };
   const view = name => {
     const L = meta.layout[name];
