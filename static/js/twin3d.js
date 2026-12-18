@@ -229,6 +229,7 @@ function makeFrame(F) {
     // rod residual (for the norm) = sum T^T Rb
     let rb = 0; { const gg = new Float64Array(10); for (let k = 0; k < nS; k++) { const T = Tk[k]; for (let a = 0; a < 10; a++) for (let p = 0; p < 6; p++) gg[a] += T[p * 10 + a] * Rb[k][p]; } for (const v of gg) rb += v * v; }
     r0 = Math.sqrt(r0 + rb);
+    if (r0 < RTOL && !first) return { d: 0, stop: true };
     for (let a = 0; a < 10; a++) drho[a] = -g[a];
     gauss(G, drho, 10);
     let dmax = 0;
@@ -240,21 +241,29 @@ function makeFrame(F) {
     }
     for (let a = 0; a < 10; a++) dmax = Math.max(dmax, Math.abs(drho[a]));
     // backtracking on the residual norm
-    let step = 1;
-    for (let ls = 0; ls < 6; ls++) {
+    // (stick/slip switching is non-smooth: when the line search stalls, keep the state; the leftover is a few mN)
+    let step = 1, ok = false;
+    for (let ls = 0; ls < 5; ls++) {
       for (let k = 0; k < nS; k++) { Utr[k].set(U[k]); for (let i = 0; i < nI; i++) Utr[k][i] += step * dU[k][i]; }
       for (let a = 0; a < 10; a++) rhoTr[a] = rho[a] + step * drho[a];
-      if (residualNorm(Utr, rhoTr) < r0 || r0 < 1e-9) break;
+      if (residualNorm(Utr, rhoTr) < r0) { ok = true; break; }
       step *= 0.5;
     }
+    if (!ok) return { d: 0, stop: true };
     for (let k = 0; k < nS; k++) U[k].set(Utr[k]);
     rho.set(rhoTr);
-    return step * dmax;
+    return { d: step * dmax, stop: false };
   }
 
+  const RTOL = 2e-3;                  // N
+  let first = true;
   function solveStep() {
     let it = 0;
-    for (; it < 25; it++) if (newtonStep() < 1e-6) break;
+    for (; it < 25; it++) {
+      first = it === 0;
+      const r = newtonStep();
+      if (r.stop || r.d < 1e-7) break;
+    }
     residualNorm(U, rho);                         // refresh contact summary and trial anchors at the solution
     for (let k = 0; k < nS; k++) anchor[k].set(trial[k]);
     return it;
