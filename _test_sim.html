@@ -34,7 +34,7 @@ root.addEventListener('twin3d-ready', ()=>{
     out.textContent=log.join('\n')+'\nERRS '+ERRS.join(' | ');
     return;
   }
-  out.textContent=lines.join('\n');
+  out.textContent=lines.join('\n'); console.log('RESULT '+lines.join(' | ')); new Image().src='/RESULT?'+encodeURIComponent(lines.join(' | '));
   } catch(e) { out.textContent='ERR '+e+'\n'+e.stack; }
 });
 </script>
