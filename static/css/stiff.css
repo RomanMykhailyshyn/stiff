@@ -169,7 +169,20 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Acknowledgment logos */
-.logo-row img { width: 100%; max-height: 64px; object-fit: contain; }
+/* logos sit in one flex row with equal gaps; heights are set per logo so they look equally large */
+.logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.4rem 1.8rem; margin-top: 1.5rem; }
+.logo-row a { display: inline-flex; }
+.logo-row img { display: block; width: auto; max-width: 100%; }
+.logo-aist { height: 32px; }
+.logo-uosaka { height: 44px; }
+.logo-utokyo { height: 42px; }
+.logo-frontia { height: 28px; }
+.logo-nedo { height: 52px; }
+@media (max-width: 768px) {
+  .logo-row { gap: 1.2rem 1.6rem; }
+  .logo-aist { height: 26px; } .logo-uosaka { height: 36px; } .logo-utokyo { height: 34px; }
+  .logo-frontia { height: 23px; } .logo-nedo { height: 42px; }
+}
 
 /* ---------- Digital twin ---------- */
 .fig-video { width: 100%; border-radius: 6px; display: block; background: #eceef0; aspect-ratio: 1280 / 560; }
