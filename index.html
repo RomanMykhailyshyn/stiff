@@ -35,6 +35,7 @@
     <li><a href="#top" class="w3-bar-item w3-button">Main</a></li>
     <li><a href="#design" class="w3-bar-item w3-button">Design</a></li>
     <li><a href="#evaluation" class="w3-bar-item w3-button">Evaluation</a></li>
+    <li><a href="#twin" class="w3-bar-item w3-button">Twin</a></li>
     <li><a href="#grasping" class="w3-bar-item w3-button">Grasping</a></li>
     <li><a href="#human-study" class="w3-bar-item w3-button">Human Study</a></li>
     <li><a href="#learning" class="w3-bar-item w3-button">Learning</a></li>
@@ -84,6 +85,11 @@
                 <span class="link-block">
                   <a href="hardware.html" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-tools"></i></span><span>Hardware &amp; CAD</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#twin" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-cube"></i></span><span>Digital Twin</span>
                   </a>
                 </span>
                 <span class="link-block">
@@ -474,8 +480,77 @@
     </div>
   </section>
 
+  <!-- ===================== Digital twin ===================== -->
+  <section class="section band" id="twin">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Digital Twin</h3>
+          <p class="desc">We built a mechanical twin of the six-section finger with holder (101010) from the CAD model. Each section is a nonlinear tetrahedral finite-element body. The sections share the base and are coupled by the two rigid fasteners, so a load on one section also deforms its neighbours. The rig objects press the middle of the active face, exactly as in the experiment.</p>
+
+          <h5 class="title is-5 subhead">Simulated press at every orientation</h5>
+          <div class="tabs is-toggle is-centered is-small" id="twin-angle">
+            <ul>
+              <li data-angle="0"><a>0&deg;</a></li>
+              <li data-angle="10"><a>10&deg;</a></li>
+              <li data-angle="20"><a>20&deg;</a></li>
+              <li data-angle="30" class="is-active"><a>30&deg;</a></li>
+              <li data-angle="40"><a>40&deg;</a></li>
+              <li data-angle="50"><a>50&deg;</a></li>
+            </ul>
+          </div>
+          <video class="fig-video" id="twin-video" autoplay muted loop playsinline preload="metadata"
+                 poster="./static/images/stiff/twin/twin_theta30.jpg" aria-label="Simulated press of the finger, 30 degree object">
+            <source src="./static/videos/twin/twin_theta30.mp4" type="video/mp4">
+          </video>
+          <p class="caption">The finger is pressed 20 mm and released. Front view on the left, side view along the finger (from the tip) on the right, as in the photos, with the simulated push force.</p>
+          <img loading="lazy" decoding="async" class="fig" id="twin-compare" src="./static/images/stiff/twin/compare_theta30.jpg" alt="Experiment (top) and simulation (bottom) at 20 mm displacement">
+          <p class="caption">Experiment (top) and twin (bottom) at 20 mm displacement for the selected object orientation.</p>
+
+          <h5 class="title is-5 subhead">Simulation vs. experiment</h5>
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/fem_vs_rig.png" alt="Force-displacement curves of the finite-element twin and the rig at the six orientations">
+          <p class="caption" id="twin-fem-caption">Push force against displacement: rig mean &plusmn; SD over 10 trials (blue) and finite-element twin (orange). A single effective Young's modulus (30.9 MPa) is fitted to all angles. Agreement is close from 0&deg; to 30&deg; (R&sup2; &ge; 0.98). At 40&deg; and 50&deg;, where the object pushes the sections increasingly sideways, the twin is softer than the real finger.</p>
+
+          <h5 class="title is-5 subhead">Try it: press an object into the finger</h5>
+          <div class="twin3d" id="twin3d" data-src="./static/twin3d/">
+            <div class="twin3d-canvas"><p class="twin3d-status">Loading the 3D simulator&hellip;</p></div>
+            <div class="twin3d-controls">
+              <span class="twin3d-seg" role="radiogroup" aria-label="Object">
+                <label><input type="radio" name="twin3d-obj" value="cylinder" checked> Cylinder</label>
+                <label><input type="radio" name="twin3d-obj" value="sphere"> Sphere</label>
+              </span>
+              <label>Diameter <input type="range" id="twin3d-d" min="6" max="60" step="2" value="20"> <span id="twin3d-d-label">20 mm</span></label>
+              <label>Tilt <input type="range" id="twin3d-tilt" min="0" max="50" step="10" value="0"> <span id="twin3d-tilt-label">0&deg;</span></label>
+              <label>Depth <input type="range" id="twin3d-depth" min="1" max="18" step="1" value="10"> <span id="twin3d-depth-label">10 mm</span></label>
+            </div>
+            <div class="twin3d-controls">
+              <label class="checkbox"><input type="checkbox" id="twin3d-heat" checked> Colour by displacement (0&ndash;10 mm)</label>
+              <button class="button is-small is-rounded" id="twin3d-release">Release</button>
+              <button class="button is-small is-rounded" id="twin3d-reset">Reset view</button>
+            </div>
+            <p class="twin3d-hud" aria-live="polite"></p>
+          </div>
+          <p class="caption">Choose a cylinder (spanning all sections; the tilt matches the rig objects) or a sphere, then click on the active face. The object is pressed in to the chosen depth, and the force and the sections in contact are shown. Contact is solved on 48 face patches coupled by the condensed finite-element stiffness, with a stiffening law fitted to the rig loading curves (R&sup2; 0.84&ndash;0.96 for the 20 mm cylinder at 0&ndash;50&deg;). The shape is the linear finite-element response to the patch displacements, so it is approximate at large depths.</p>
+
+          <h5 class="title is-5 subhead">Digital twin for simulation and RL</h5>
+          <p class="desc">For learning, the finger is reduced to 48 face pads. Each has one compliant degree of freedom, and the pads are coupled by the condensed finite-element stiffness. A nonlinear loading and unloading law, identified on the rig, sets the pad forces. The model runs thousands of steps per second. It will be released after the paper is accepted, as MuJoCo MJCF (native springs, plus a one-line Python force law), URDF for Isaac Gym / Isaac Lab and SDF for Gazebo, with meshes and a validation script.</p>
+          <div class="publication-links">
+            <span class="link-block">
+              <!-- TODO after acceptance: href="./static/downloads/stiff_twin.zip", add download, remove disabled/title, drop "(soon)" -->
+              <a href="#" disabled title="Available after the paper is accepted" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-download"></i></span><span>STIFF twin: MuJoCo, Isaac, Gazebo (soon)</span>
+              </a>
+            </span>
+          </div>
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/rl_twin_vs_rig.png" alt="Reduced-order twin in MuJoCo compared with the rig, loading and unloading">
+          <p class="caption" id="twin-rl-caption">The reduced twin simulated in MuJoCo (orange) against the rig means (blue), loading (solid) and unloading (dashed).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Grasping ===================== -->
-  <section class="section band" id="grasping">
+  <section class="section" id="grasping">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -526,7 +601,7 @@
   </section>
 
   <!-- ===================== Human-subject study ===================== -->
-  <section class="section" id="human-study">
+  <section class="section band" id="human-study">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -611,7 +686,7 @@
   </section>
 
   <!-- ===================== Learning ===================== -->
-  <section class="section band" id="learning">
+  <section class="section" id="learning">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -632,7 +707,7 @@
   </section>
 
   <!-- ===================== Acknowledgment ===================== -->
-  <section class="section">
+  <section class="section band">
     <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -651,7 +726,7 @@
   </section>
 
   <!-- ===================== BibTeX ===================== -->
-  <section class="section band" id="BibTeX">
+  <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
       <!-- TODO: update journal, volume, DOI once published -->
@@ -715,6 +790,15 @@
     }
     updateForces();
 
+    // Digital twin: animation and photo comparison per object angle
+    bindTabs('twin-angle', a => {
+      const v = document.getElementById('twin-video');
+      v.poster = IMG + 'twin/twin_theta' + a + '.jpg';
+      v.querySelector('source').src = './static/videos/twin/twin_theta' + a + '.mp4';
+      v.load(); v.play().catch(() => {});
+      document.getElementById('twin-compare').src = IMG + 'twin/compare_theta' + a + '.jpg';
+    });
+
     // Model output selector
     bindTabs('model-comp', k => {
       document.getElementById('model-fit').src = IMG + 'model/fit_' + k + '.jpg';
@@ -730,6 +814,8 @@
   </footer>
 
   <script src="static/js/stiff.js"></script>
+  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="static/js/twin3d.js"></script>
 
 </body>
 </html>
