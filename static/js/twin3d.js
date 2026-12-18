@@ -92,6 +92,20 @@ async function init() {
   const Ep = law.E_MPa, k2 = law.k2_N_per_mm2, k3 = law.k3_N_per_mm3;
   const P = meta.pad_centres, xFace = meta.x_face, yEdges = meta.y_edges, secZ = meta.section_z;
   const nY = yEdges.length - 1;
+  const Y_MIN = 44;                        // below this the face sits on the clamped base (adapter): no clicks there
+
+  // nonlinear shape correction learned from the full FEM (twin/scripts/fit_shape_correction.py):
+  // section k gets a_k M1(y_k) + a_k^2 M2(y_k), a_k = its indentation, y_k = its contact position
+  const CO = meta.corr;
+  const cSec = CO ? view('corr_sec') : null, cNode = CO ? view('corr_node') : null, cM = CO ? view('corr_M') : null;
+  function anchorWeights(y) {             // weights over the anchor positions for a contact at y
+    const A = CO.anchors_y, w = new Float64Array(A.length);
+    if (A.length === 1) { w[0] = Math.max(0, 1 - Math.abs(y - A[0]) / 20); return w; }   // fade until more positions exist
+    if (y <= A[0]) { w[0] = 1; return w; }
+    if (y >= A[A.length - 1]) { w[A.length - 1] = 1; return w; }
+    let j = 0; while (y > A[j + 1]) j++;
+    const t = (y - A[j]) / (A[j + 1] - A[j]); w[j] = 1 - t; w[j + 1] = t; return w;
+  }
 
   // ---------- contact solver (pads)
   const q = new Float64Array(nP), pLim = new Float64Array(nP), fPad = new Float64Array(nP);
@@ -165,6 +179,28 @@ async function init() {
       let s = 0; const o = i * r;
       for (let j = 0; j < r; j++) s += B[o + j] * coef[j];
       disp[i] = s;
+    }
+    if (CO) {
+      const nA = CO.anchors_y.length, ns = CO.ns, cw = [];
+      for (let k = 0; k < 6; k++) {
+        let a = 0, sw = 0, sy = 0;
+        for (let j = 0; j < nY; j++) { const v = q[k * nY + j]; if (v > a) a = v; if (v > 0) { sw += v; sy += v * P[k * nY + j][1]; } }
+        a = Math.min(a, CO.a_max);
+        const w = sw > 0 ? anchorWeights(sy / sw) : new Float64Array(nA);
+        cw.push([a, w]);
+      }
+      const nv = nRows / 3;
+      for (let v = 0; v < nv; v++) {
+        const [a, w] = cw[cSec[v]], node = cNode[v];
+        if (a <= 0) continue;
+        for (let an = 0; an < nA; an++) {
+          if (!w[an]) continue;
+          const o1 = ((an * 2) * ns + node) * 3, o2 = ((an * 2 + 1) * ns + node) * 3, f1 = w[an] * a, f2 = w[an] * a * a;
+          disp[3 * v] += f1 * cM[o1] + f2 * cM[o2];
+          disp[3 * v + 1] += f1 * cM[o1 + 1] + f2 * cM[o2 + 1];
+          disp[3 * v + 2] += f1 * cM[o1 + 2] + f2 * cM[o2 + 2];
+        }
+      }
     }
     let umax = 0;
     for (let v = 0; v < nF; v++) {
@@ -246,11 +282,14 @@ async function init() {
     ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObject(finger)[0];
-    if (!hit || hit.point.y < yEdges[0] || hit.point.y > yEdges[nY] || hit.point.x < xFace - 4) {
+    if (!hit || hit.point.y > yEdges[nY] || hit.point.x < xFace - 6) {
       hud.textContent = 'Click on the active (top) face of the finger to press the object there.'; return;
     }
+    if (hit.point.y < Y_MIN) {
+      hud.textContent = 'The base of the finger is clamped in the adapter. Click further toward the tip.'; return;
+    }
     // contact location on the face (clamped to the pad area)
-    const y = Math.min(Math.max(hit.point.y, yEdges[0] + 2), yEdges[nY] - 2);
+    const y = Math.min(Math.max(hit.point.y, Y_MIN), yEdges[nY] - 2);
     const z = Math.min(Math.max(hit.point.z, secZ[secZ.length - 1] - 1.5), secZ[0] + 1.5);
     click = { y, z }; delta = 0; releasing = false; depthTarget = parseFloat(ui.depth.value);
     place(kindNow(), parseFloat(ui.D.value), parseFloat(ui.tilt.value), y, z);
@@ -299,6 +338,7 @@ async function init() {
       place(kind, D, tilt, y, z); buildObjMesh(); dirty = true;
     },
     state: () => ({ delta, F: fPad.reduce((a, b) => a + b, 0) }),
+    jump: () => { delta = depthTarget; dirty = true; },
   };
   root.dispatchEvent(new Event('twin3d-ready'));
   if (status) status.remove();
