@@ -521,7 +521,7 @@
               </span>
               <label>Diameter <input type="range" id="twin3d-d" min="6" max="60" step="2" value="20"> <span id="twin3d-d-label">20 mm</span></label>
               <label>Tilt <input type="range" id="twin3d-tilt" min="0" max="50" step="10" value="0"> <span id="twin3d-tilt-label">0&deg;</span></label>
-              <label>Depth <input type="range" id="twin3d-depth" min="1" max="18" step="1" value="10"> <span id="twin3d-depth-label">10 mm</span></label>
+              <label>Depth <input type="range" id="twin3d-depth" min="1" max="20" step="1" value="10"> <span id="twin3d-depth-label">10 mm</span></label>
             </div>
             <div class="twin3d-controls">
               <label class="checkbox"><input type="checkbox" id="twin3d-heat" checked> Colour by displacement (0&ndash;10 mm)</label>
@@ -530,7 +530,7 @@
             </div>
             <p class="twin3d-hud" aria-live="polite"></p>
           </div>
-          <p class="caption">Choose a cylinder (spanning all sections; the tilt matches the rig objects) or a sphere, then click on the active face. The object is pressed in to the chosen depth, and the force and the sections in contact are shown. Contact is solved on 48 face patches coupled by the condensed finite-element stiffness, with a stiffening law fitted to the rig loading curves (R&sup2; 0.84&ndash;0.96 for the 20 mm cylinder at 0&ndash;50&deg;). The shape is the linear finite-element response to the patch displacements, so it is approximate at large depths.</p>
+          <p class="caption">Choose a cylinder (spanning all sections; the tilt matches the rig objects) or a sphere, then click on the active face. The object is pressed in to the chosen depth, and the force and the sections in contact are shown. You can change the object, diameter, tilt or contact point at any time: the object backs out, is swapped, and presses again. Each section is a geometrically nonlinear beam frame (160 nodes, corotational beams with the local wall width) extracted from the CAD section. The two upper fasteners are rigid bodies that couple the six sections, and contact with the object includes friction. It is solved live in your browser (about 30 ms per 0.25 mm step). With one fitted modulus, it matches the rig loading curves with R&sup2; 0.97&ndash;0.996 from 0&deg; to 30&deg;. At 40&deg; and 50&deg; it is stiffer than the real finger, because a planar frame cannot twist when the object loads a section on its edge.</p>
 
           <h5 class="title is-5 subhead">Digital twin for simulation and RL</h5>
           <p class="desc">For learning, the finger is reduced to 48 face pads. Each has one compliant degree of freedom, and the pads are coupled by the condensed finite-element stiffness. A nonlinear loading and unloading law, identified on the rig, sets the pad forces. The model runs thousands of steps per second. It will be released after the paper is accepted, as MuJoCo MJCF (native springs, plus a one-line Python force law), URDF for Isaac Gym / Isaac Lab and SDF for Gazebo, with meshes and a validation script.</p>
@@ -815,7 +815,7 @@
 
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="static/js/twin3d.js?v=frame1"></script>
+  <script type="module" src="static/js/twin3d.js?v=frame2"></script>
 
 </body>
 </html>
