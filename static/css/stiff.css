@@ -170,3 +170,17 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 
 /* Acknowledgment logos */
 .logo-row img { width: 100%; max-height: 64px; object-fit: contain; }
+
+/* ---------- Digital twin ---------- */
+.fig-video { width: 100%; border-radius: 6px; display: block; background: #eceef0; aspect-ratio: 1280 / 560; }
+.twin3d { margin: 0.4rem 0 0.2rem; }
+.twin3d-canvas { position: relative; width: 100%; min-height: 220px; border-radius: 6px; overflow: hidden; background: #eceef0; touch-action: none; }
+.twin3d-canvas canvas { display: block; cursor: crosshair; }
+.twin3d-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #666; margin: 0; }
+.twin3d-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1.4rem; margin: 0.7rem 0 0.2rem; font-size: 0.9rem; }
+.twin3d-controls input[type=range] { width: 160px; vertical-align: middle; accent-color: var(--accent); }
+.twin3d-hud { min-height: 1.5em; font-size: 0.9rem; color: #444; margin: 0.2rem 0 0; }
+.twin3d-seg { display: inline-flex; gap: 0.9rem; }
+.twin3d-seg label { cursor: pointer; }
+.twin3d-seg input { accent-color: var(--accent); }
+.twin3d-controls label.is-disabled { opacity: 0.45; }
