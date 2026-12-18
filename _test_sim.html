@@ -10,6 +10,7 @@
 <pre id="out">pending</pre>
 <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+const ERRS=[]; window.addEventListener('error', e=>ERRS.push(e.message+' @'+e.lineno)); window.addEventListener('unhandledrejection', e=>ERRS.push('rej '+e.reason));
 const root=document.getElementById('twin3d'); const out=document.getElementById('out');
 const params=new URLSearchParams(location.search);
 root.addEventListener('twin3d-ready', ()=>{
@@ -21,6 +22,18 @@ root.addEventListener('twin3d-ready', ()=>{
     lines.push(`${kind} D${D} t${tilt} y${y} z${z} d${s.delta.toFixed(2)} F ${s.F.toFixed(4)} secs ${s.secs} rho ${s.rho.slice(0,2).map(v=>v.toFixed(4))} ms ${ms.toFixed(0)}`);
   }
   if (params.get('final')) { const [kind,D,tilt,y,z,dep]=JSON.parse(params.get('final')); T.press(kind,D,tilt,y,z,dep); T.jump(); }
+  if (params.get('change')) {
+    T.press('sphere',20,0,70,33.78,8); T.jump();
+    const log=[]; const H=()=>document.querySelector('.twin3d-hud').textContent;
+    log.push('pressed: '+H());
+    const D=document.getElementById('twin3d-d'); D.value=40; D.dispatchEvent(new Event('change'));
+    for (const t of [0.1,0.1,0.1,0.1]) { const r=T.sim(t); log.push(JSON.stringify(r)+' '+H()); }
+    for (let n=0;n<6;n++) { const r=T.sim(0.1); log.push(JSON.stringify(r)+' '+H()); }
+    document.getElementById('twin3d-release').click();
+    for (let n=0;n<4;n++) { const r=T.sim(0.15); log.push('release '+JSON.stringify(r)+' '+H()); }
+    out.textContent=log.join('\n')+'\nERRS '+ERRS.join(' | ');
+    return;
+  }
   out.textContent=lines.join('\n');
   } catch(e) { out.textContent='ERR '+e+'\n'+e.stack; }
 });
