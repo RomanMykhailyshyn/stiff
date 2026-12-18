@@ -123,10 +123,8 @@ def main():
                     width_px=640,
                 )
 
-    # Quasi-static contact-wrench model
-    for comp in ("Fn_N", "Ft_N", "Mt_mNm"):
-        photo(f"Fig_W03_PCHIP_coefficients_{comp}.jpg", f"model/pchip_{comp}.jpg", 1600)
-        photo(f"Fig_W02_direct_fit_overlay_{comp}.png", f"model/fit_{comp}.jpg", 1600)
+    # Quasi-static contact-wrench model: model/fit_<comp>.png and model/pchip_<comp>.png are drawn from the rig data
+    # by twin/scripts/model_figs.py --site (paper style, page-width layout), not exported from the paper here.
 
     # Gripping and holding on ALOHA
     photo("Aloha_meg_1.jpg", "grasp/setup.jpg", 1400)
