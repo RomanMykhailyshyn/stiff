@@ -453,9 +453,9 @@
               <li data-key="Mt_mNm"><a>Tangential-axis moment M<sub>t</sub></a></li>
             </ul>
           </div>
-          <img loading="lazy" decoding="async" class="fig" id="model-fit" src="./static/images/stiff/model/fit_Fn_N.jpg" alt="Direct quadratic fit at the tested angles">
+          <img loading="lazy" decoding="async" class="fig" id="model-fit" src="./static/images/stiff/model/fit_Fn_N.png" alt="Direct quadratic fit at the tested angles">
           <p class="caption">Direct quadratic fit at the tested interaction angles.</p>
-          <img loading="lazy" decoding="async" class="fig" id="model-pchip" src="./static/images/stiff/model/pchip_Fn_N.jpg" alt="PCHIP-interpolated coefficients">
+          <img loading="lazy" decoding="async" class="fig" id="model-pchip" src="./static/images/stiff/model/pchip_Fn_N.png" alt="PCHIP-interpolated coefficients">
           <p class="caption">PCHIP-interpolated coefficients. Markers are identified values and curves are the interpolation.</p>
 
           <div class="table-wrap">
@@ -801,8 +801,8 @@
 
     // Model output selector
     bindTabs('model-comp', k => {
-      document.getElementById('model-fit').src = IMG + 'model/fit_' + k + '.jpg';
-      document.getElementById('model-pchip').src = IMG + 'model/pchip_' + k + '.jpg';
+      document.getElementById('model-fit').src = IMG + 'model/fit_' + k + '.png';
+      document.getElementById('model-pchip').src = IMG + 'model/pchip_' + k + '.png';
     });
 
   </script>
