@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // bump together with ?v= on the script tag in index.html whenever finger.json/bin are re-exported
-const DATA_VERSION = 'frame1';
+const DATA_VERSION = 'frame2';
 
 const root = document.getElementById('twin3d');
 if (root && root.dataset.eager !== undefined) {
