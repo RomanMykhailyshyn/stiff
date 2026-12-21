@@ -205,3 +205,27 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
   .tlx-row .tlx-fit { position: absolute; inset: 1.25rem 0.75rem; display: flex; align-items: center; justify-content: center; }
   .tlx-row .tlx-fit img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 }
+
+/* ---------- Interactive assembly guide (hardware page) ---------- */
+.asm3d { margin: 0.6rem 0 1.6rem; }
+.asm3d-canvas { position: relative; width: 100%; min-height: 360px; border-radius: 8px; overflow: hidden; background: linear-gradient(#f6f7f9, #d9dde2); touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.asm3d-canvas canvas { display: block; cursor: grab; }
+.asm3d-canvas canvas:active { cursor: grabbing; }
+.asm3d-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #666; margin: 0; }
+.asm3d-ui { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin: 0.8rem 0 0.3rem; }
+.asm3d-steps { display: inline-flex; gap: 0.35rem; }
+.asm3d-step, .asm3d-btn {
+  min-width: 2.2rem; height: 2.2rem; padding: 0 0.6rem; border-radius: 1.1rem; border: 1px solid #cfd3d8; background: #fff;
+  color: var(--ink); font: 600 0.92rem/1 "Noto Sans", sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.asm3d-step:hover, .asm3d-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.asm3d-step.is-active, .asm3d-btn.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.asm3d-wide { padding: 0 0.9rem; }
+.asm3d-btn .icon { width: 1em; height: 1em; }
+.asm3d-caption { min-height: 3em; max-width: 46rem; margin: 0.4rem auto 0; font-size: 0.95rem; color: #444; }
+.asm-video { aspect-ratio: 16 / 10; background: #e4e7eb; }
+.asm-hw { font-size: 0.9rem; color: var(--muted); margin: 0.35rem 0 0.2rem; }
+.asm-hw .icon { color: var(--accent-ink); margin-right: 0.25rem; }
+.step-body img.fig { margin-top: 0.5rem; }
+@media (max-width: 768px) { .asm3d-steps { flex-wrap: wrap; justify-content: center; } }
