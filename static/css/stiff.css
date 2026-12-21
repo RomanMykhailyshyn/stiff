@@ -197,3 +197,11 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 .twin3d-seg label { cursor: pointer; }
 .twin3d-seg input { accent-color: var(--accent); }
 .twin3d-controls label.is-disabled { opacity: 0.45; }
+
+/* ---------- NASA-TLX radar beside its table: the table sets the row height, the radar fills it ---------- */
+.data-table.compact th, .data-table.compact td { padding: 7px 9px; font-size: 14px; }
+@media (min-width: 769px) {
+  .tlx-row .tlx-fig { position: relative; }
+  .tlx-row .tlx-fit { position: absolute; inset: 1.25rem 0.75rem; display: flex; align-items: center; justify-content: center; }
+  .tlx-row .tlx-fit img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+}
