@@ -56,6 +56,11 @@
                 </a>
               </span>
               <span class="link-block">
+                <a href="#parts" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-shopping-cart"></i></span><span>What to Buy</span>
+                </a>
+              </span>
+              <span class="link-block">
                 <a href="#assembly" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-tools"></i></span><span>Assembly Guide</span>
                 </a>
@@ -210,12 +215,11 @@
           <h3 class="title is-3">Materials and Printing</h3>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>Item</th><th>Specification</th><th>Notes</th></tr></thead>
+              <thead><tr><th>Part</th><th>Material</th><th>Preparation</th></tr></thead>
               <tbody>
-                <tr><td>Finger sections</td><td>TPU-95A filament</td><td>Printed on Bambu Lab printers with the factory TPU settings. 1 mm is the thinnest active wall that prints without delamination.</td></tr>
-                <tr><td>Friction surface</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M Gripping Material TB641</a></td><td>Glued to the active wall. No visible wear after repeated tests, unlike the alternative tape tested.</td></tr>
-                <tr><td>Fasteners and holder</td><td class="todo">material to be added</td><td class="todo">print settings to be added</td></tr>
-                <tr><td>Bolts and nuts</td><td>Metric socket-head bolts M2&ndash;M4 and hex nuts (see the <a href="#parts">Parts List</a>)</td><td>Sizes follow the holes in the CAD files</td></tr>
+                <tr><td>All rigid printed parts</td><td>Bambu Lab PLA</td><td>Print the end blocks, adapters, mounts, holders and connectors in PLA.</td></tr>
+                <tr><td>Flexible finger sections</td><td>Overture TPU 95A</td><td>Use the Bambu Lab TPU profile with <strong>100% infill</strong>. Keep the active wall 1 mm thick to prevent delamination.</td></tr>
+                <tr><td>Friction surface</td><td>3M Gripping Material TB641</td><td>Glue one strip to the active wall of each section.</td></tr>
               </tbody>
             </table>
           </div>
@@ -236,21 +240,36 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Parts List</h3>
-          <p class="desc" style="text-align: center;">Quantities for one finger; a parallel gripper needs two. Parts marked &ldquo;per gripper&rdquo; are needed once.</p>
+          <p class="desc has-text-centered">Quantities are for one ALOHA gripper with two six-section STIFF fingers.</p>
+          <h4 class="title is-5" id="shopping">What to buy</h4>
           <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Part</th><th>Qty</th><th>Source</th><th>Link</th></tr></thead>
+            <table class="data-table" aria-labelledby="shopping">
+              <thead><tr><th>Item</th><th>Specification</th><th>Use</th></tr></thead>
               <tbody>
-                <tr><td>Finger section (TPU-95A)</td><td>6</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Section fastener (two halves)</td><td>3 sets</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Back-wall holder (left and right)</td><td>2</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Finger mount</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Carriage adapter</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Rail end block</td><td>2 per gripper</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Steel miniature linear rail, 9 mm (MGN9 size), 150 mm</td><td>1 per gripper</td><td>Purchased</td><td></td></tr>
-                <tr><td>Steel carriage (MGN9C size)</td><td>1</td><td>Purchased</td><td></td></tr>
-                <tr><td>3M Gripping Material TB641</td><td>6 strips</td><td>Purchased</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M</a></td></tr>
-                <tr><td>Socket-head bolts and hex nuts</td><td>M2 &times; 8 (4), M2 &times; 10 (2), M2 nuts (6);<br>M3 &times; 6 (2), M3 &times; 12 (4), M3 nuts (2);<br>M4 &times; 10 + nut (1), M4 &times; 20 (2);<br>per gripper: M4 &times; 16 (2)</td><td>Purchased</td><td></td></tr>
+                <tr><td>Linear rail and carriages</td><td><a href="https://www.amazon.com/dp/B08JTWT7FD" target="_blank" rel="noopener">Oumefar linear rail (Amazon)</a><br>1 steel MGN9 rail (9 &times; 150 mm) and 2 MGN9C carriages</td><td>One carriage per finger on a shared rail</td></tr>
+                <tr><td>PLA filament</td><td>Bambu Lab PLA</td><td>All rigid printed parts</td></tr>
+                <tr><td>TPU filament</td><td><a href="https://www.amazon.com/dp/B07VDP2S3P" target="_blank" rel="noopener">Overture TPU 95A (Amazon)</a></td><td>12 flexible finger sections</td></tr>
+                <tr><td>Heat-set threaded inserts</td><td>M3</td><td>Threaded holes in the PLA parts</td></tr>
+                <tr><td>Mounting bolts</td><td>M3 socket-head bolts</td><td>Rail, adapters, finger mounts and holders</td></tr>
+                <tr><td>Connector bolts and nuts</td><td>12 M2 bolts and 12 M2 nuts</td><td>Two bolts and two nuts per connector</td></tr>
+                <tr><td>Friction tape</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank" rel="noopener">3M Gripping Material TB641</a></td><td>12 strips, one per finger section</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="desc has-text-centered">Reuse the <strong>M2.5 T-nuts</strong> from the ALOHA gripper&rsquo;s 1010 aluminum profile.</p>
+          <p class="caption">The <a href="#assembly">assembly model</a> shows M3 nuts at the drive links and back-wall holders. Check these joints and the estimated bolt lengths against your hardware before ordering.</p>
+
+          <h4 class="title is-5 subhead" id="printed-parts">What to print</h4>
+          <div class="table-wrap">
+            <table class="data-table" aria-labelledby="printed-parts">
+              <thead><tr><th>Part</th><th>Per gripper</th><th>Material</th></tr></thead>
+              <tbody>
+                <tr><td>Finger section</td><td>12</td><td>TPU 95A, 100% infill</td></tr>
+                <tr><td>Section fastener (two-piece connector)</td><td>6 sets</td><td>PLA</td></tr>
+                <tr><td>Back-wall holders (left and right)</td><td>2 pairs</td><td>PLA</td></tr>
+                <tr><td>Finger mount</td><td>2</td><td>PLA</td></tr>
+                <tr><td>Carriage adapter</td><td>2</td><td>PLA</td></tr>
+                <tr><td>Rail end block</td><td>2</td><td>PLA</td></tr>
               </tbody>
             </table>
           </div>
@@ -265,7 +284,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Assembly Instructions</h3>
-          <p class="desc" style="text-align: center;">An interactive guide built from the CAD assembly. Choose a step or press <em>Play</em>; drag to rotate and scroll to zoom. The bolts are not part of the STEP files: their sizes follow the holes in the CAD.</p>
+          <p class="desc has-text-centered">Choose a step or press <em>Play</em>. Drag to rotate and scroll to zoom. The STEP files omit the bolts, so the lengths shown below are estimates based on the CAD geometry.</p>
 
           <div class="asm3d" id="asm3d" data-src="static/assembly/">
             <div class="asm3d-canvas"><p class="asm3d-status">Loading the 3D assembly&hellip;</p></div>
@@ -283,21 +302,22 @@
           <video class="fig-video asm-video" controls muted playsinline preload="metadata" poster="./static/images/stiff/assembly/step_8.jpg">
             <source src="./static/videos/assembly/stiff_assembly.mp4" type="video/mp4">
           </video>
+          <p class="caption">The video and Step 1 image show the rail bolts from below. For the M3 heat-set inserts, follow the interactive guide and fit the bolts from above.</p>
 
           <h5 class="title is-5 subhead">Step by step</h5>
           <div class="step">
             <div class="step-num">0</div>
             <div class="step-body">
               <p class="title is-5">Print and prepare the parts</p>
-              <p>Print the six finger sections in TPU-95A and the end blocks, carriage adapter, finger mount, back-wall holders and fastener halves in PLA (see <a href="#materials">Materials and Printing</a>). Glue a strip of 3M TB641 onto the active wall of each section; keep the strip within the section width so that neighbouring strips do not rub.</p>
+              <p>Print six flexible sections per finger in TPU 95A with <strong>100% infill</strong>. Print all rigid parts in PLA (see <a href="#printed-parts">What to print</a>). Glue a strip of 3M TB641 to the active wall of each section. Keep each strip within the section width so adjacent strips do not rub.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-num">1</div>
             <div class="step-body">
               <p class="title is-5">Rail and end blocks</p>
-              <p>Bolt the steel linear rail onto the two printed end blocks with one bolt from below in each block. The end blocks replace the original aluminium guide supports of the ALOHA gripper.</p>
-              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M4 &times; 16 (per gripper)</p>
+              <p>Keep the M2.5 T-nuts when removing the original ALOHA guide supports. Fit an M3 heat-set insert in each printed end block. Align the rail with the blocks and tighten the two bolts through the rail from above.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M3 &times; 10, 2 M3 heat-set inserts (per gripper)</p>
               <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_1.jpg" alt="Steel rail lowered onto the two end blocks">
             </div>
           </div>
@@ -314,7 +334,7 @@
             <div class="step-body">
               <p class="title is-5">Carriage adapter</p>
               <p>Place the carriage adapter on the carriage and fix it with four bolts. The central bolt and nut connect the adapter to the drive link of the gripper.</p>
-              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>4 &times; M3 &times; 12; 1 &times; M4 &times; 10 + nut</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>4 &times; M3 &times; 12, 1 &times; M3 &times; 10 + nut</p>
               <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_3.jpg" alt="Carriage adapter and four bolts above the carriage">
             </div>
           </div>
@@ -323,7 +343,7 @@
             <div class="step-body">
               <p class="title is-5">Finger mount</p>
               <p>Set the unified finger mount on the adapter (its four pockets cover the heads of the M3 bolts) and screw it on from below.</p>
-              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M4 &times; 20</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M3 &times; 20</p>
               <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_4.jpg" alt="Finger mount lowered onto the carriage adapter">
             </div>
           </div>
@@ -377,7 +397,7 @@
             <div class="column is-6">
               <p class="desc">For the experiments, the original aluminum linear guides of the ALOHA gripper were replaced with steel guides and carriages. This reduces friction during finger motion and increases the force the gripper can transmit to the object. A unified finger mount allows quick exchange between finger designs.</p>
               <ul class="plain-list desc">
-                <li>Steel linear guides and carriages: <span class="todo">model to be added</span></li>
+                <li>Use <a href="#parts">one 150 mm steel rail with two carriages</a> and reuse the M2.5 T-nuts from the 1010 aluminum profile.</li>
                 <li>Unified finger mount: <span class="todo">files to be added</span></li>
               </ul>
             </div>
@@ -405,7 +425,7 @@
 
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="static/js/assembly3d.js?v=2"></script>
+  <script type="module" src="static/js/assembly3d.js?v=3"></script>
 
 </body>
 </html>
