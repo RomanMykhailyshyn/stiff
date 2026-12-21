@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="STIFF hardware: CAD files, materials, print settings and assembly instructions for the sectional Fin-Ray fingers.">
+  <meta name="description" content="Build STIFF sectional Fin-Ray fingers and download five modified YCB objects with a replaceable adapter for a six-axis force/torque sensor.">
   <title>STIFF Hardware: CAD Files and Assembly Instructions</title>
   <link rel="icon" type="image/png" href="static/images/favicon.png">
   <link rel="apple-touch-icon" href="static/images/stiff_logo.png">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/stiff.css?v=cad1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=objects1">
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script>
     window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -30,6 +30,7 @@
     <li><a href="#parts" class="w3-bar-item w3-button">Parts List</a></li>
     <li><a href="#assembly" class="w3-bar-item w3-button">Assembly</a></li>
     <li><a href="#gripper" class="w3-bar-item w3-button">ALOHA Gripper</a></li>
+    <li><a href="#objects" class="w3-bar-item w3-button">Dataset Objects</a></li>
   </ul>
 
   <!-- ===================== Title ===================== -->
@@ -41,7 +42,7 @@
             <h1 class="title is-1 publication-title title-with-logo">
               <img src="./static/images/stiff_logo.png" alt="STIFF logo" class="title-logo">STIFF Hardware
             </h1>
-            <h2 class="title is-4 publication-title">CAD files, materials, and assembly instructions for the sectional Fin-Ray fingers</h2>
+            <h2 class="title is-4 publication-title">CAD files and assembly instructions for STIFF fingers and instrumented YCB objects</h2>
 
             <!-- TODO: replace href="#" and remove "disabled" once each resource exists. -->
             <div class="publication-links">
@@ -66,13 +67,18 @@
                 </a>
               </span>
               <span class="link-block">
+                <a href="#objects" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-cubes"></i></span><span>Dataset Objects</span>
+                </a>
+              </span>
+              <span class="link-block">
                 <a href="index.html#twin" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fas fa-cube"></i></span><span>Simulation Model</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="#" disabled title="Coming soon" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-book"></i></span><span>Documentation (soon)</span>
+                <a href="output/pdf/STIFF_Hardware_Guide.pdf" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-book"></i></span><span>Documentation (PDF)</span>
                 </a>
               </span>
               <span class="link-block">
@@ -91,28 +97,28 @@
   <section class="section hero is-light">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
+        <div class="column">
           <h2 class="title is-3">What You Build</h2>
           <div class="columns is-vcentered">
             <div class="column is-6">
+              <p class="desc has-text-left">We used this six-section STIFF finger for gripping, teleoperation and robot learning. The gaps let the TPU 95A sections flex independently, while a back-wall holder supports the base.</p>
               <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/compare/wide_six.jpg" alt="Six-section STIFF finger with back-wall holder deforming against an object at 50 degrees">
             </div>
             <div class="column is-6">
-              <p class="desc">The six-section STIFF finger (fastener configuration 101010) with a back-wall holder, as used in the gripping, teleoperation and learning experiments. Each section is a 3 mm wide TPU-95A Fin-Ray, and the six sections are joined with 1 mm gaps. The overall finger is 23 mm wide.</p>
               <div class="table-wrap">
-                <table class="data-table">
+                <table class="data-table compact" aria-label="STIFF finger specifications">
                   <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
                   <tbody>
+                    <tr><td>Overall width</td><td>23 mm</td></tr>
                     <tr><td>Sections</td><td>6</td></tr>
                     <tr><td>Section width \(h\)</td><td>3 mm</td></tr>
-                    <tr><td>Gap between sections \(h_1\)</td><td>1 mm</td></tr>
-                    <tr><td>Overall width</td><td>23 mm</td></tr>
+                    <tr><td>Section gap \(h_1\)</td><td>1 mm</td></tr>
                     <tr><td>Front (active) wall \(w_3\)</td><td>1 mm</td></tr>
-                    <tr><td>Back wall at the base \(w_1\)</td><td>3 mm</td></tr>
+                    <tr><td>Back wall at base \(w_1\)</td><td>3 mm</td></tr>
                     <tr><td>Extended back wall \(w_2\)</td><td>2 mm</td></tr>
                     <tr><td>Base thickness</td><td>8 mm</td></tr>
-                    <tr><td>Ribs</td><td>3, inclined at 30&deg;</td></tr>
-                    <tr><td>Fastener configuration</td><td>101010 + back-wall holder</td></tr>
+                    <tr><td>Ribs</td><td>3 at 30&deg;</td></tr>
+                    <tr><td>Fastener pattern</td><td>101010</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -131,7 +137,7 @@
           <h3 class="title is-3">CAD Files</h3>
           <p class="desc has-text-centered">Download STEP models for editing or STL meshes for printing. Quantities are for one two-finger gripper.</p>
           <a href="static/cad/STIFF_CAD.zip" download class="button is-dark is-rounded is-medium">
-            <span class="icon"><i class="fas fa-download"></i></span><span>Download all CAD files</span>
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download gripper CAD</span>
           </a>
 
           <div class="cad-grid">
@@ -303,8 +309,6 @@
             <div class="column is-2"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/params/friction_tape.jpg" alt="Friction tapes No.1 (3M TB641) and No.2 after 10 test cycles"></div>
             <div class="column is-6"><p class="desc">Tape No. 1 (3M TB641, left) compared with an alternative tape (right) after 10 loading cycles at 30&deg;. The alternative tape is damaged at the edge where contact starts.</p></div>
           </div>
-          <!-- TODO: slicer profile (.3mf) download, print orientation photos -->
-          <div class="placeholder"><span class="icon"><i class="fas fa-print"></i></span><strong>Slicer profile and print orientation coming soon</strong></div>
         </div>
       </div>
     </div>
@@ -379,7 +383,7 @@
           <video class="fig-video asm-video" controls muted playsinline preload="metadata" poster="./static/images/stiff/assembly/step_8.jpg">
             <source src="./static/videos/assembly/stiff_assembly.mp4" type="video/mp4">
           </video>
-          <p class="caption">The video and Step 1 image show the rail bolts from below. For the M3 heat-set inserts, follow the interactive guide and fit the bolts from above.</p>
+          <p class="caption">The video shows an earlier rail mounting method. For M3 heat-set inserts, fit the bolts from above as shown in Step 1.</p>
 
           <h5 class="title is-5 subhead">Step by step</h5>
           <div class="step">
@@ -395,7 +399,7 @@
               <p class="title is-5">Rail and end blocks</p>
               <p>Keep the M2.5 T-nuts when removing the original ALOHA guide supports. Fit an M3 heat-set insert in each printed end block. Align the rail with the blocks and tighten the two bolts through the rail from above.</p>
               <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M3 &times; 10, 2 M3 heat-set inserts (per gripper)</p>
-              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_1.jpg" alt="Steel rail lowered onto the two end blocks">
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/rail-mount.svg" alt="Two M3 bolts pass down through the rail into heat-set inserts in the end blocks">
             </div>
           </div>
           <div class="step">
@@ -445,7 +449,7 @@
             <div class="step-num">7</div>
             <div class="step-body">
               <p class="title is-5">Section fasteners</p>
-              <p>Clamp the back walls of the sections with three two-part fasteners in configuration 101010, i.e. between the ribs and never on them (fasteners on the ribs make the finger behave like a solid one). Close each fastener with two bolts and nuts at the holders.</p>
+              <p>Fit the lower fastener into the side holders. Place the other two fasteners in the middle and upper notches, clear of the ribs (configuration 101010). Only the lower fastener attaches to the holders. Secure each pair of halves with two M2 bolts and two nuts.</p>
               <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M2 &times; 10 + nut; 4 &times; M2 &times; 8 + nut</p>
               <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_7.jpg" alt="Three two-part fasteners and their bolts in front of the back wall">
             </div>
@@ -484,6 +488,90 @@
     </div>
   </section>
 
+  <!-- ===================== Dataset objects ===================== -->
+  <section class="section band" id="objects">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h3 class="title is-3">Instrumented YCB Objects</h3>
+          <p class="desc">We modified five objects from the Yale-CMU-Berkeley (YCB) benchmark for the <a href="index.html#human-study">STIFF teleoperation study</a>. Each object splits into two halves that hold a 6-DoF force/torque sensor between them. The sensor measures three forces and three moments during a grasp.</p>
+          <figure>
+            <img loading="lazy" decoding="async" class="fig" src="static/images/stiff/hri/objects.jpg" alt="Box cross-section showing the two halves, internal sensor, adapter and cable channel alongside the five assembled objects">
+            <figcaption class="caption">The box shows how the sensor fits between the halves. All five objects use the same two-piece adapter.</figcaption>
+          </figure>
+          <h4 class="title is-5">Using a different sensor</h4>
+          <p class="desc">To reuse the same object halves, change the sensor side of the adapter to match your mounting pattern. Keep the outer profile and the six holes on the 23 mm pitch circle. Both pieces are 32 mm in diameter. Part 1 is 5 mm high and part 2 is 6 mm high. Check that the assembly fits between the halves and that the cable can exit through the channel without being pinched.</p>
+          <a class="button is-dark is-rounded" href="static/cad/STIFF_Objects.zip" download>
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download object models (ZIP)</span>
+          </a>
+          <p class="caption">The 23.5 MB ZIP includes 10 object halves, 2 adapter pieces and the <a href="output/pdf/STIFF_Hardware_Guide.pdf#page=5" target="_blank" rel="noopener">build guide</a>. Import the STL files in millimetres at 100% scale.</p>
+          <div class="cad-grid object-grid">
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/adapter.png" alt="Two circular adapter pieces with different center openings">
+              <div class="card-content">
+                <h4 class="title is-5">Sensor adapter</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/sens_cup_1.STL" download aria-label="Download sensor adapter part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/sens_cup_2.STL" download aria-label="Download sensor adapter part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/banana.png" alt="The two banana halves with the cable channel in the upper half">
+              <div class="card-content">
+                <h4 class="title is-5">Banana</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/banana1_mag.STL" download aria-label="Download banana part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/banana2_mag.STL" download aria-label="Download banana part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/box.png" alt="Box halves with matching sensor recesses">
+              <div class="card-content">
+                <h4 class="title is-5">Box</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/box1_mag.STL" download aria-label="Download box part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/box2_mag.STL" download aria-label="Download box part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/can.png" alt="Can halves with the cable channel in the left half">
+              <div class="card-content">
+                <h4 class="title is-5">Can</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/Redbull_can1_mag.STL" download aria-label="Download can part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/Redbull_can2_mag.STL" download aria-label="Download can part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/orange.png" alt="Orange halves with the cable channel in the right half">
+              <div class="card-content">
+                <h4 class="title is-5">Orange</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/orange1_mag.STL" download aria-label="Download orange part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/orange2_mag.STL" download aria-label="Download orange part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/objects/pear.png" alt="Pear halves with the cable channel in the right half">
+              <div class="card-content">
+                <h4 class="title is-5">Pear</h4>
+                <div class="cad-downloads">
+                  <a href="static/cad/objects/pear1_mag.STL" download aria-label="Download pear part 1 STL">Part 1 &middot; STL</a>
+                  <a href="static/cad/objects/pear2_mag.STL" download aria-label="Download pear part 2 STL">Part 2 &middot; STL</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Footer ===================== -->
   <section class="section">
     <div class="container has-text-centered">
@@ -502,7 +590,7 @@
 
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="static/js/assembly3d.js?v=3"></script>
+  <script type="module" src="static/js/assembly3d.js?v=4"></script>
 
 </body>
 </html>
