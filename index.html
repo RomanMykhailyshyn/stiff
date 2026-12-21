@@ -8,7 +8,8 @@
   <meta property="og:title" content="STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers">
   <meta property="og:description" content="Sectional Fin-Ray fingers that keep holding force under orientation errors while reducing torque on the object.">
   <meta property="og:url" content="https://romanmykhailyshyn.github.io/stiff/">
-  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/orange.jpg">
+  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/figure1.png">
+  <meta property="og:image:alt" content="STIFF fingers on ALOHA, simulated finger deformation, and a force/torque sensor inside a modified YCB orange.">
 
   <title>STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Robot Learning</title>
   <link rel="icon" type="image/png" href="static/images/favicon.png">
@@ -105,15 +106,27 @@
     </div>
   </section>
 
-  <!-- ===================== Teaser ===================== -->
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
+  <!-- ===================== Figure 1 ===================== -->
+  <section class="hero teaser" id="figure-1">
+    <div class="container is-max-widescreen">
       <div class="hero-body">
-        <div class="columns is-centered is-mobile">
-          <div class="column is-6"><img class="fig" src="./static/images/stiff/teaser/orange.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around an orange"></div>
-          <div class="column is-6"><img class="fig" src="./static/images/stiff/teaser/pear.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around a pear"></div>
-        </div>
-        <p class="caption">Each section of the finger deforms on its own, so the fingers wrap around an orange and a pear even when the grasp is off-center or misaligned.</p>
+        <figure>
+          <a href="./output/pdf/STIFF_Figure_1.pdf" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 767px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg" width="864" height="4048">
+              <img class="fig" src="./static/images/stiff/teaser/figure1.png" width="2880" height="1448" fetchpriority="high"
+                   alt="STIFF fingers around a pear, a simulated finger under a 50-degree load, and an exploded view of a sensor inside an orange. STIFF reduced mean torque by 13.9% versus a solid finger at the same 59.2 N holding force. In teleoperation, mean peak force was 37.7% lower than with rigid fingers across four objects.">
+            </picture>
+          </a>
+          <figcaption class="caption">
+            <strong>Figure 1.</strong> Six linked sections bend by different amounts to follow an object's surface.
+            The finite-element model shows how the finger deforms under an angled load.
+            Sensors inside the objects record the forces the gripper applies during teleoperation.
+            For imitation learning, force measurements from demonstrations guide training.
+            The deployed policy uses only camera images and joint states.
+            <a href="./output/pdf/STIFF_Figure_1.pdf" download>Download Figure 1 (PDF)</a>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -698,6 +711,19 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== Grasp examples ===================== -->
+  <section class="section" id="grasp-examples">
+    <div class="container is-max-desktop">
+      <figure>
+        <div class="columns is-centered is-mobile">
+          <div class="column is-6"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/teaser/orange.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around an orange"></div>
+          <div class="column is-6"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/teaser/pear.jpg" alt="Six-section STIFF fingers on an ALOHA gripper wrapping around a pear"></div>
+        </div>
+        <figcaption class="caption">The same STIFF fingers conform to the round surface of an orange and the uneven contours of a pear, even when the grasp is off-center.</figcaption>
+      </figure>
     </div>
   </section>
 
