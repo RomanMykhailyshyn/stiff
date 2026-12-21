@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/stiff.css?v=logos1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=asm1">
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script>
     window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -215,7 +215,7 @@
                 <tr><td>Finger sections</td><td>TPU-95A filament</td><td>Printed on Bambu Lab printers with the factory TPU settings. 1 mm is the thinnest active wall that prints without delamination.</td></tr>
                 <tr><td>Friction surface</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M Gripping Material TB641</a></td><td>Glued to the active wall. No visible wear after repeated tests, unlike the alternative tape tested.</td></tr>
                 <tr><td>Fasteners and holder</td><td class="todo">material to be added</td><td class="todo">print settings to be added</td></tr>
-                <tr><td>Bolts and nuts</td><td class="todo">size and length to be added</td><td></td></tr>
+                <tr><td>Bolts and nuts</td><td>Metric socket-head bolts M2&ndash;M4 and hex nuts (see the <a href="#parts">Parts List</a>)</td><td>Sizes follow the holes in the CAD files</td></tr>
               </tbody>
             </table>
           </div>
@@ -236,17 +236,21 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Parts List</h3>
-          <p class="desc" style="text-align: center;">Quantities for one finger. A parallel gripper needs two.</p>
+          <p class="desc" style="text-align: center;">Quantities for one finger; a parallel gripper needs two. Parts marked &ldquo;per gripper&rdquo; are needed once.</p>
           <div class="table-wrap">
             <table class="data-table">
               <thead><tr><th>Part</th><th>Qty</th><th>Source</th><th>Link</th></tr></thead>
               <tbody>
                 <tr><td>Finger section (TPU-95A)</td><td>6</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Section fastener</td><td class="todo">to be added</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>Back-wall holder</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
-                <tr><td>ALOHA finger mount</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Section fastener (two halves)</td><td>3 sets</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Back-wall holder (left and right)</td><td>2</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Finger mount</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Carriage adapter</td><td>1</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Rail end block</td><td>2 per gripper</td><td>3D printed</td><td>STL (soon)</td></tr>
+                <tr><td>Steel miniature linear rail, 9 mm (MGN9 size), 150 mm</td><td>1 per gripper</td><td>Purchased</td><td></td></tr>
+                <tr><td>Steel carriage (MGN9C size)</td><td>1</td><td>Purchased</td><td></td></tr>
                 <tr><td>3M Gripping Material TB641</td><td>6 strips</td><td>Purchased</td><td><a href="https://www.3m.com/3M/en_US/p/d/b40069682/" target="_blank">3M</a></td></tr>
-                <tr><td>Bolts / nuts</td><td class="todo">to be added</td><td>Purchased</td><td class="todo">to be added</td></tr>
+                <tr><td>Socket-head bolts and hex nuts</td><td>M2 &times; 8 (4), M2 &times; 10 (2), M2 nuts (6);<br>M3 &times; 6 (2), M3 &times; 12 (4), M3 nuts (2);<br>M4 &times; 10 + nut (1), M4 &times; 20 (2);<br>per gripper: M4 &times; 16 (2)</td><td>Purchased</td><td></td></tr>
               </tbody>
             </table>
           </div>
@@ -261,51 +265,102 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Assembly Instructions</h3>
-          <p class="desc" style="text-align: center;"><span class="todo">Draft outline: confirm the order and add a photo for each step.</span></p>
+          <p class="desc" style="text-align: center;">An interactive guide built from the CAD assembly. Choose a step or press <em>Play</em>; drag to rotate and scroll to zoom. The bolts are not part of the STEP files: their sizes follow the holes in the CAD.</p>
 
+          <div class="asm3d" id="asm3d" data-src="static/assembly/">
+            <div class="asm3d-canvas"><p class="asm3d-status">Loading the 3D assembly&hellip;</p></div>
+            <div class="asm3d-ui">
+              <button type="button" class="asm3d-btn" data-act="prev" title="Previous step" aria-label="Previous step"><i class="fas fa-chevron-left"></i></button>
+              <div class="asm3d-steps"></div>
+              <button type="button" class="asm3d-btn" data-act="next" title="Next step" aria-label="Next step"><i class="fas fa-chevron-right"></i></button>
+              <button type="button" class="asm3d-btn asm3d-wide" data-act="play"><span class="icon"><i class="fas fa-play"></i></span><span>Play</span></button>
+              <button type="button" class="asm3d-btn asm3d-wide" data-act="explode"><span class="icon"><i class="fas fa-expand-arrows-alt"></i></span><span>Exploded view</span></button>
+            </div>
+            <p class="asm3d-caption"></p>
+          </div>
+
+          <h5 class="title is-5 subhead">Assembly video</h5>
+          <video class="fig-video asm-video" controls muted playsinline preload="metadata" poster="./static/images/stiff/assembly/step_8.jpg">
+            <source src="./static/videos/assembly/stiff_assembly.mp4" type="video/mp4">
+          </video>
+
+          <h5 class="title is-5 subhead">Step by step</h5>
+          <div class="step">
+            <div class="step-num">0</div>
+            <div class="step-body">
+              <p class="title is-5">Print and prepare the parts</p>
+              <p>Print the six finger sections in TPU-95A and the end blocks, carriage adapter, finger mount, back-wall holders and fastener halves in PLA (see <a href="#materials">Materials and Printing</a>). Glue a strip of 3M TB641 onto the active wall of each section; keep the strip within the section width so that neighbouring strips do not rub.</p>
+            </div>
+          </div>
           <div class="step">
             <div class="step-num">1</div>
             <div class="step-body">
-              <p class="title is-5">Print the parts</p>
-              <p>Print six finger sections in TPU-95A, plus the fasteners, back-wall holder and mount.</p>
-              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+              <p class="title is-5">Rail and end blocks</p>
+              <p>Bolt the steel linear rail onto the two printed end blocks with one bolt from below in each block. The end blocks replace the original aluminium guide supports of the ALOHA gripper.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M4 &times; 16 (per gripper)</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_1.jpg" alt="Steel rail lowered onto the two end blocks">
             </div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <div class="step-body">
-              <p class="title is-5">Apply the friction surface</p>
-              <p>Glue a strip of 3M TB641 onto the active wall of each section. Keep the strip within the section width so neighboring sections and tape edges do not rub.</p>
-              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+              <p class="title is-5">Carriage</p>
+              <p>Slide the steel carriage onto the rail from the open end. Leave the plastic retainer in the carriage until it is on the rail so that no balls fall out.</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_2.jpg" alt="Carriage sliding onto the rail">
             </div>
           </div>
           <div class="step">
             <div class="step-num">3</div>
             <div class="step-body">
-              <p class="title is-5">Join the sections</p>
-              <p>Line up the six sections with 1 mm gaps and connect them with fasteners in configuration 101010 (1 = fastener present at that position). Do not place fasteners on the ribs; that makes the finger behave like a solid one.</p>
-              <div class="columns is-centered"><div class="column is-6"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/params/fasteners_setup.jpg" alt="Fastener position markings on the sectional finger"></div></div>
+              <p class="title is-5">Carriage adapter</p>
+              <p>Place the carriage adapter on the carriage and fix it with four bolts. The central bolt and nut connect the adapter to the drive link of the gripper.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>4 &times; M3 &times; 12; 1 &times; M4 &times; 10 + nut</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_3.jpg" alt="Carriage adapter and four bolts above the carriage">
             </div>
           </div>
           <div class="step">
             <div class="step-num">4</div>
             <div class="step-body">
-              <p class="title is-5">Attach the back-wall holder</p>
-              <p>Fix the holder to the base (full-finger connection) and to the back wall (back-wall connection).</p>
-              <div class="columns is-centered"><div class="column is-8"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/design/holder.jpg" alt="Back-wall holder with full-finger and back-wall connections"></div></div>
+              <p class="title is-5">Finger mount</p>
+              <p>Set the unified finger mount on the adapter (its four pockets cover the heads of the M3 bolts) and screw it on from below.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M4 &times; 20</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_4.jpg" alt="Finger mount lowered onto the carriage adapter">
             </div>
           </div>
           <div class="step">
             <div class="step-num">5</div>
             <div class="step-body">
-              <p class="title is-5">Mount the finger on the gripper</p>
-              <p>Slide the T-shaped base into the finger mount and fix it to the gripper carriage.</p>
-              <div class="placeholder"><span class="icon"><i class="fas fa-camera"></i></span>Photo coming soon</div>
+              <p class="title is-5">Finger sections</p>
+              <p>Slide the six sections into the T-slots of the mount from the side, one after another. The slots set the 1 mm gap between neighbouring sections.</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_5.jpg" alt="Six finger sections sliding into the T-slots of the mount">
             </div>
           </div>
-
-          <!-- TODO: assembly video -->
-          <div class="placeholder video"><span class="icon"><i class="fab fa-youtube"></i></span><strong>Assembly video coming soon</strong></div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <p class="title is-5">Back-wall holders</p>
+              <p>Slide the two holders onto the ends of the mount and fix each with a bolt and a nut. The holders close the T-slots and support the back wall.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M3 &times; 6 + nut</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_6.jpg" alt="Two back-wall holders sliding onto the ends of the mount">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">7</div>
+            <div class="step-body">
+              <p class="title is-5">Section fasteners</p>
+              <p>Clamp the back walls of the sections with three two-part fasteners in configuration 101010, i.e. between the ribs and never on them (fasteners on the ribs make the finger behave like a solid one). Close each fastener with two bolts and nuts at the holders.</p>
+              <p class="asm-hw"><span class="icon"><i class="fas fa-wrench"></i></span>2 &times; M2 &times; 10 + nut; 4 &times; M2 &times; 8 + nut</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_7.jpg" alt="Three two-part fasteners and their bolts in front of the back wall">
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">8</div>
+            <div class="step-body">
+              <p class="title is-5">Second finger</p>
+              <p>Build the second finger in the same way (steps 2&ndash;7) and slide it onto the other end of the rail, turned by 180&deg; so that the two active walls face each other.</p>
+              <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/assembly/step_8.jpg" alt="The finished gripper with two STIFF fingers on one rail">
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -349,6 +404,8 @@
   </footer>
 
   <script src="static/js/stiff.js"></script>
+  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="static/js/assembly3d.js?v=2"></script>
 
 </body>
 </html>
