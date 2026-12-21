@@ -22,7 +22,7 @@ if (root) init(root).catch(err => {
 // parts are matched by their STEP occurrence id (NAUOn); dir = direction the part comes from (mm)
 const STEPS = [
   { title: 'Rail and end blocks',
-    text: 'Bolt the steel linear rail onto the two end blocks (one M4 bolt from below in each block). The end blocks replace the original ALOHA guide supports.',
+    text: 'Keep the M2.5 T-nuts from the ALOHA gripper. Fit an M3 heat-set insert in each printed end block, then secure the rail with two M3 bolts from above.',
     parts: [['NAUO1', [0, 0, 0]], ['NAUO2', [0, 0, 0]], ['NAUO3', [0, 45, 0]]],
     bolts: b => b.parts.includes('base_con'),
     view: { az: 38, el: 26, dist: 320, target: [0.5, 44, -4.6] } },
@@ -31,12 +31,12 @@ const STEPS = [
     parts: [['NAUO4', [0, 0, 70]]],
     view: { az: 52, el: 26, dist: 210, target: [8, 36, 20] } },
   { title: 'Carriage adapter',
-    text: 'Place the printed carriage adapter on the carriage and fix it with four M3 × 12 bolts. The central M4 bolt and nut connect the adapter to the drive link of the ALOHA gripper.',
+    text: 'Secure the printed adapter to the carriage with four M3 bolts. The central M3 bolt and nut connect the adapter to the drive link of the ALOHA gripper.',
     parts: [['NAUO5', [0, 45, 0]]],
     bolts: b => b.parts.includes('karet') || (b.parts[0] === 'karet_adapter' && b.nut),
     view: { az: 40, el: 24, dist: 290, target: [22, 66, 20] } },
   { title: 'Finger mount',
-    text: 'Set the unified finger mount on the adapter (the four pockets cover the M3 heads) and screw it on from below with two M4 × 20 bolts.',
+    text: 'Set the finger mount on the adapter so its four pockets cover the bolt heads. Secure the mount from below with two M3 bolts.',
     parts: [['NAUO7', [0, 50, 0]]],
     bolts: b => b.parts.length === 1 && b.parts[0] === 'karet_adapter' && !b.nut,
     view: { az: 36, el: 10, dist: 290, target: [1, 67, 40] } },
