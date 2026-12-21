@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="320" height="200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>STIFF rail mounting</title>
+	<desc>M3 bolts pass down through the rail into the end blocks.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="320" height="200"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-200)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="320" height="200" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<rect x="29" y="91" width="262" height="21" style="stroke: rgb(27%,32%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,69%,76%); fill-rule: evenodd;"/>
+			<rect x="22" y="24" width="46" height="49" style="stroke: rgb(27%,32%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(86%,89%,92%); fill-rule: evenodd;"/>
+			<rect x="36" y="50" width="18" height="23" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,73%,41%); fill-rule: evenodd;"/>
+			<path d="M 38,54 L 52,56 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 38,59 L 52,61 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 38,64 L 52,66 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 38,69 L 52,71 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="40" y="91" width="10" height="21" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<rect x="35" y="103" width="20" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<rect x="41" y="143" width="8" height="26" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,32%,38%); fill-rule: evenodd;"/>
+			<rect x="36" y="169" width="18" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,16%,20%); fill-rule: evenodd;"/>
+			<path d="M 45,89 L 45,75 Z" style="stroke: rgb(27%,32%,38%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 2, 2;"/>
+			<path d="M 45,139 L 45,122 Z" style="stroke: rgb(94%,43%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="39 125, 51 125, 45 114" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,43%,15%); fill-rule: evenodd;"/>
+			<rect x="252" y="24" width="46" height="49" style="stroke: rgb(27%,32%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(86%,89%,92%); fill-rule: evenodd;"/>
+			<rect x="266" y="50" width="18" height="23" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,73%,41%); fill-rule: evenodd;"/>
+			<path d="M 268,54 L 282,56 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 268,59 L 282,61 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 268,64 L 282,66 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 268,69 L 282,71 Z" style="stroke: rgb(63%,23%,3%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="270" y="91" width="10" height="21" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<rect x="265" y="103" width="20" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<rect x="271" y="143" width="8" height="26" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(27%,32%,38%); fill-rule: evenodd;"/>
+			<rect x="266" y="169" width="18" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,16%,20%); fill-rule: evenodd;"/>
+			<path d="M 275,89 L 275,75 Z" style="stroke: rgb(27%,32%,38%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 2, 2;"/>
+			<path d="M 275,139 L 275,122 Z" style="stroke: rgb(94%,43%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="269 125, 281 125, 275 114" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,43%,15%); fill-rule: evenodd;"/>
+			<text x="131.608" y="162" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">M3 bolts</text>
+			<text x="130.817" y="97" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,194) scale(1,-1)">Steel rail</text>
+			<text x="96.594" y="56" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,112) scale(1,-1)">M3 heat-set inserts</text>
+			<text x="107.486" y="30" style="font-family: Arial, sans-serif; font-weight: bold; font-size: 14px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,60) scale(1,-1)">PLA end blocks</text>
+		</g>
+	</g>
+</svg>
