@@ -137,9 +137,8 @@ def main():
     # Human-subject study
     photo("Fig_obj.jpg", "hri/objects.jpg", 1800)
     photo("Fig_manip_ex.jpg", "hri/sequence.jpg", 1125)
-    # hri/force_box.png and hri/time_box.png are drawn directly from experiments_summary.csv by
-    # twin/scripts/hri_figs.py --site (paper style); do not re-export them from the PDFs.
-    plot("nasa_tlx_radar.pdf", "hri/nasa_tlx.png", trim=(0, 35, 100, 50), width_px=800)
+    # hri/force_box.png, hri/time_box.png and hri/nasa_tlx.png are drawn directly from the study CSVs by
+    # twin/scripts/hri_figs.py --tlx ... --site (paper style); do not re-export them from the PDFs.
     photo("Fig_orange_F.jpg", "hri/orange_force.jpg", 1484)
     photo("Fig_pear_F.jpg", "hri/pear_force.jpg", 1484)
     photo("Fig_dip_g.jpg", "hri/banana_sequence.jpg", 1434)
