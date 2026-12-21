@@ -52,7 +52,7 @@ const STEPS = [
     bolts: b => b.parts.includes('hold') || b.parts.includes('hold_1'),
     view: { az: 22, el: 16, dist: 330, target: [8, 86, 34] } },
   { title: 'Section fasteners',
-    text: 'Join the sections with three two-part fasteners on the back wall (configuration 101010, away from the ribs). Each fastener is closed with two M2 bolts and nuts at the holders.',
+    text: 'Fit the lower fastener into the side holders. Place the other two in the middle and upper notches, clear of the ribs (configuration 101010). Secure each fastener with two M2 bolts and two nuts.',
     parts: [['NAUO16', 'out', 26], ['NAUO17', 'in', 26], ['NAUO18', 'out', 26], ['NAUO19', 'in', 26],
             ['NAUO20', 'out', 26], ['NAUO21', 'in', 26]],
     stagger: 0.06,
