@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/stiff.css?v=asm1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=cad1">
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script>
     window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -129,54 +129,127 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">CAD Files</h3>
-          <p class="desc" style="text-align: center;">3D models (STEP) and printable meshes (STL) for every printed part. Download them one by one or as a single archive.</p>
-          <!-- TODO: put the archive at static/CAD/STIFF_CAD.zip, then set href and remove "disabled". -->
-          <a href="#" disabled title="Coming soon" class="button is-dark is-rounded is-medium">
-            <span class="icon"><i class="fas fa-download"></i></span><span>Download all CAD files (soon)</span>
+          <p class="desc has-text-centered">Download STEP models for editing or STL meshes for printing. Quantities are for one two-finger gripper.</p>
+          <a href="static/cad/STIFF_CAD.zip" download class="button is-dark is-rounded is-medium">
+            <span class="icon"><i class="fas fa-download"></i></span><span>Download all CAD files</span>
           </a>
 
-          <div class="columns is-multiline" style="margin-top: 1.5rem;">
-            <!-- TODO: for each part replace the placeholder with <img loading="lazy" decoding="async" class="fig" src="./static/images/CAD/....jpg"> and set the STL/STEP links -->
-            <div class="column is-6-tablet is-3-desktop">
-              <div class="card part-card">
-                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
-                <div class="card-content">
-                  <p class="title is-6">Finger section</p>
-                  <p>3 mm Fin-Ray section with T-shaped base. Print 6 per finger.</p>
-                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+          <div class="cad-grid">
+            <article class="card part-card" id="cad-finger-section">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/finger-section.png" alt="Flexible Fin-Ray section with a T-shaped base">
+              <div class="card-content">
+                <h4 class="title is-5">Finger section</h4>
+                <p>Print six sections per finger in TPU 95A at 100% infill.</p>
+                <div class="cad-downloads">
+                  <div><span>12 sections</span>
+                    <a href="static/cad/parts/finger-section.stl" download aria-label="Download finger section STL">STL</a>
+                    <a href="static/cad/parts/finger-section.step" download aria-label="Download finger section STEP">STEP</a>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="column is-6-tablet is-3-desktop">
-              <div class="card part-card">
-                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
-                <div class="card-content">
-                  <p class="title is-6">Section fastener</p>
-                  <p>Connector that joins the sections, with a bolt at each end. Placed only at positions away from the ribs.</p>
-                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+            </article>
+            <article class="card part-card" id="cad-fastener-lower">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/fastener-lower.png" alt="The two halves of the lower fastener, A above B">
+              <div class="card-content">
+                <h4 class="title is-5">Lower fastener</h4>
+                <p>Fit one pair near the base of each finger.</p>
+                <div class="cad-downloads">
+                  <div><span>Half A &times; 2</span>
+                    <a href="static/cad/parts/fastener-lower-a.stl" download aria-label="Download lower fastener A STL">STL</a>
+                    <a href="static/cad/parts/fastener-lower-a.step" download aria-label="Download lower fastener A STEP">STEP</a>
+                  </div>
+                  <div><span>Half B &times; 2</span>
+                    <a href="static/cad/parts/fastener-lower-b.stl" download aria-label="Download lower fastener B STL">STL</a>
+                    <a href="static/cad/parts/fastener-lower-b.step" download aria-label="Download lower fastener B STEP">STEP</a>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="column is-6-tablet is-3-desktop">
-              <div class="card part-card">
-                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
-                <div class="card-content">
-                  <p class="title is-6">Back-wall holder</p>
-                  <p>Fixes the full finger to the base and holds the back wall.</p>
-                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+            </article>
+            <article class="card part-card" id="cad-fastener-upper">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/fastener-upper.png" alt="The two halves of the upper fastener, A above B">
+              <div class="card-content">
+                <h4 class="title is-5">Upper fasteners</h4>
+                <p>Fit one pair in the middle and another near the tip of each finger.</p>
+                <div class="cad-downloads">
+                  <div><span>Half A &times; 4</span>
+                    <a href="static/cad/parts/fastener-upper-a.stl" download aria-label="Download upper fastener A STL">STL</a>
+                    <a href="static/cad/parts/fastener-upper-a.step" download aria-label="Download upper fastener A STEP">STEP</a>
+                  </div>
+                  <div><span>Half B &times; 4</span>
+                    <a href="static/cad/parts/fastener-upper-b.stl" download aria-label="Download upper fastener B STL">STL</a>
+                    <a href="static/cad/parts/fastener-upper-b.step" download aria-label="Download upper fastener B STEP">STEP</a>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="column is-6-tablet is-3-desktop">
-              <div class="card part-card">
-                <div class="placeholder"><span class="icon"><i class="fas fa-cube"></i></span>Render coming soon</div>
-                <div class="card-content">
-                  <p class="title is-6">ALOHA finger mount</p>
-                  <p>Unified mounting interface for quick finger exchange on the ALOHA gripper.</p>
-                  <div class="tags"><a class="tag is-light" disabled>STL (soon)</a><a class="tag is-light" disabled>STEP (soon)</a></div>
+            </article>
+            <article class="card part-card" id="cad-holders">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/holders.png" alt="The two different holders, A on the left and B on the right">
+              <div class="card-content">
+                <h4 class="title is-5">Back-wall holders</h4>
+                <p>Fit one holder on each side of the finger mount.</p>
+                <div class="cad-downloads">
+                  <div><span>Holder A &times; 2</span>
+                    <a href="static/cad/parts/holder-a.stl" download aria-label="Download back-wall holder A STL">STL</a>
+                    <a href="static/cad/parts/holder-a.step" download aria-label="Download back-wall holder A STEP">STEP</a>
+                  </div>
+                  <div><span>Holder B &times; 2</span>
+                    <a href="static/cad/parts/holder-b.stl" download aria-label="Download back-wall holder B STL">STL</a>
+                    <a href="static/cad/parts/holder-b.step" download aria-label="Download back-wall holder B STEP">STEP</a>
+                  </div>
                 </div>
               </div>
-            </div>
+            </article>
+            <article class="card part-card" id="cad-finger-mount">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/finger-mount.png" alt="Finger mount with two parallel T-slots">
+              <div class="card-content">
+                <h4 class="title is-5">ALOHA finger mount</h4>
+                <p>The slots hold all six sections and set the gaps between them.</p>
+                <div class="cad-downloads">
+                  <div><span>2 mounts</span>
+                    <a href="static/cad/parts/finger-mount.stl" download aria-label="Download ALOHA finger mount STL">STL</a>
+                    <a href="static/cad/parts/finger-mount.step" download aria-label="Download ALOHA finger mount STEP">STEP</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card" id="cad-carriage-adapter">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/carriage-adapter.png" alt="Adapter with bolt holes for the linear carriage">
+              <div class="card-content">
+                <h4 class="title is-5">Carriage adapter</h4>
+                <p>Connects the finger mount to the sliding carriage.</p>
+                <div class="cad-downloads">
+                  <div><span>2 adapters</span>
+                    <a href="static/cad/parts/carriage-adapter.stl" download aria-label="Download carriage adapter STL">STL</a>
+                    <a href="static/cad/parts/carriage-adapter.step" download aria-label="Download carriage adapter STEP">STEP</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card" id="cad-rail-end-block">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/rail-end-block.png" alt="End block with a channel for the steel rail">
+              <div class="card-content">
+                <h4 class="title is-5">Rail end block</h4>
+                <p>Fit one block at each end of the shared rail.</p>
+                <div class="cad-downloads">
+                  <div><span>2 blocks</span>
+                    <a href="static/cad/parts/rail-end-block.stl" download aria-label="Download rail end block STL">STL</a>
+                    <a href="static/cad/parts/rail-end-block.step" download aria-label="Download rail end block STEP">STEP</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card part-card" id="cad-assembly">
+              <img loading="lazy" decoding="async" class="fig" width="960" height="600" src="static/images/stiff/cad/assembly.png" alt="One assembled STIFF finger on the shared rail">
+              <div class="card-content">
+                <h4 class="title is-5">Assembly reference</h4>
+                <p>Inspect how one finger fits on the rail before building the pair.</p>
+                <div class="cad-downloads">
+                  <div><span>Assembly</span>
+                    <a href="static/cad/grip_asembl_with_finger.STEP" download aria-label="Download assembly reference STEP">STEP</a>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
 
           <h5 class="title is-5 subhead">Geometry</h5>
@@ -196,12 +269,15 @@
             </div>
           </div>
 
-          <h5 class="title is-5 subhead">Drawings</h5>
-          <!-- TODO: link PDF drawings -->
-          <div class="placeholder"><span class="icon"><i class="fas fa-drafting-compass"></i></span><strong>Dimensioned drawings (PDF) coming soon</strong></div>
-
-          <h5 class="title is-5 subhead">Comparison fingers (optional)</h5>
-          <p class="desc" style="text-align: center;">The classic and solid Fin-Ray fingers (9, 18 and 23 mm) used as baselines in the paper. <span class="todo">Files to be added if they will be published.</span></p>
+          <!-- Add dimensioned PDF drawings here when available. -->
+          <h4 class="title is-5 subhead">Comparison fingers (optional)</h4>
+          <p class="desc has-text-centered">The paper also compares STIFF with classic and solid Fin-Ray fingers. Download their STL files below.</p>
+          <div class="buttons is-centered">
+            <a class="button is-light" href="static/cad/finger_classical_18mm.STL" download>Classic 18 mm</a>
+            <a class="button is-light" href="static/cad/finger_classical_23mm.STL" download>Classic 23 mm</a>
+            <a class="button is-light" href="static/cad/finger_alfa_20_3mm_w18.STL" download>Solid 18 mm</a>
+            <a class="button is-light" href="static/cad/finger_alfa_20_3mm_w23.STL" download>Solid 23 mm</a>
+          </div>
         </div>
       </div>
     </div>
@@ -264,12 +340,13 @@
             <table class="data-table" aria-labelledby="printed-parts">
               <thead><tr><th>Part</th><th>Per gripper</th><th>Material</th></tr></thead>
               <tbody>
-                <tr><td>Finger section</td><td>12</td><td>TPU 95A, 100% infill</td></tr>
-                <tr><td>Section fastener (two-piece connector)</td><td>6 sets</td><td>PLA</td></tr>
-                <tr><td>Back-wall holders (left and right)</td><td>2 pairs</td><td>PLA</td></tr>
-                <tr><td>Finger mount</td><td>2</td><td>PLA</td></tr>
-                <tr><td>Carriage adapter</td><td>2</td><td>PLA</td></tr>
-                <tr><td>Rail end block</td><td>2</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-finger-section">Finger section</a></td><td>12</td><td>TPU 95A, 100% infill</td></tr>
+                <tr><td><a href="#cad-fastener-lower">Lower fastener</a></td><td>2 sets of A + B</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-fastener-upper">Middle and upper fasteners</a></td><td>4 sets of A + B</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-holders">Back-wall holders</a></td><td>2 pairs of A + B</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-finger-mount">Finger mount</a></td><td>2</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-carriage-adapter">Carriage adapter</a></td><td>2</td><td>PLA</td></tr>
+                <tr><td><a href="#cad-rail-end-block">Rail end block</a></td><td>2</td><td>PLA</td></tr>
               </tbody>
             </table>
           </div>
@@ -398,7 +475,7 @@
               <p class="desc">For the experiments, the original aluminum linear guides of the ALOHA gripper were replaced with steel guides and carriages. This reduces friction during finger motion and increases the force the gripper can transmit to the object. A unified finger mount allows quick exchange between finger designs.</p>
               <ul class="plain-list desc">
                 <li>Use <a href="#parts">one 150 mm steel rail with two carriages</a> and reuse the M2.5 T-nuts from the 1010 aluminum profile.</li>
-                <li>Unified finger mount: <span class="todo">files to be added</span></li>
+                <li>Download the <a href="#cad-finger-mount">unified finger mount</a> in STL or STEP format.</li>
               </ul>
             </div>
           </div>
