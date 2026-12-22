@@ -436,6 +436,113 @@ class Frame:
             self.txt(title, 92, y+8, 45, 2, WHITE)
             self.txt(detail, 92, y+70, 37, 1, PALE)
 
+    def path(self, points, color, start, t, dash=None, alpha=1):
+        """Curved arrow that grows from `start`; then dots travel along it."""
+        x, y, u, v = points
+        m, tip = (x+u)/2, u-24
+        whole = sk.PathMeasure(sk.Path().moveTo(x, y).cubicTo(m, y, m, v, tip-8, v).lineTo(tip, v), False)
+        grown, size = ease(t, start, .7), whole.getLength()
+        if grown <= 0:
+            return
+        part = sk.Path()
+        whole.getSegment(0, size*grown, part, True)
+        paint = sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=8,
+                         StrokeCap=sk.Paint.kRound_Cap, Color=faded(color, alpha))
+        if dash:
+            paint.setPathEffect(sk.DashPathEffect.Make(dash, 0))
+        self.c.drawPath(part, paint)
+        if grown < 1:
+            return
+        head = sk.Path().moveTo(tip-2, v-15).lineTo(tip+25, v).lineTo(tip-2, v+15).close()
+        self.c.drawPath(head, sk.Paint(AntiAlias=True, Color=faded(color, alpha)))
+        n, period = max(1, round(size/110)), size/190
+        for i in range(n):
+            turn = (t-start-.7)/period-i/n
+            if turn > 0:
+                at, _ = whole.getPosTan(size*(turn % 1))
+                show = clamp((alpha-.3)/.7)*clamp(6*min(turn % 1, 1-turn % 1))
+                self.dot(at.x(), at.y(), 11, faded(WHITE, show))
+                self.dot(at.x(), at.y(), 7.5, faded(color, show))
+
+    def network(self, d, t):
+        self.chapter(d)
+        switch = d["switch"]
+        on = 1-.86*ease(t, switch, .8)  # the force path is only used in training
+        rows, cx = (330, 580, 826), 250
+
+        def label(value, x, y, alpha):
+            self.txt(value, x, y, 34, 2, faded(INK, alpha), .5)
+
+        # inputs, one after the other
+        for i, (art, name) in enumerate(zip(d["images"], d["inputs"])):
+            a, k = ease(t, .2+.8*i, .6), on if i == 2 else 1
+            w, h = ((276, 222), (240, 176), (240, 176))[i]
+            self.picture(art, cx-w/2, rows[i]-h/2+24*(1-a)-(10 if i == 0 else 6), w, h, alpha=a*k)
+            label(name, cx, rows[i]+(126 if i == 0 else 120), a*k)
+        self.txt(d["note"], cx, rows[2]+157, 28, 1, faded(GREY, ease(t, 1.8, .6)*on), .5)
+
+        # encoder: its cubes take the color of each input that has arrived
+        x, y, w = 790, 560, 306
+        h = w*973/838
+        a = ease(t, .3, .7)
+        self.picture("@act_encoder_0", x-w/2, y-h/2, w, h, alpha=a)
+        for i in range(3):
+            self.picture(f"@act_encoder_{i+1}", x-w/2, y-h/2, w, h,
+                         alpha=ease(t, 1.3+.8*i, .5)*(on if i == 2 else 1))
+        label(d["blocks"][0], x, y+h/2+58, a)
+        for i, col in enumerate((BLUE, BLUE, ORANGE)):
+            self.path((410, rows[i], x-w/2-12, y-56+56*i), col, .6+.8*i, t,
+                      [.1, 17] if i == 2 else None, on if i == 2 else 1)
+
+        # the decoder and the auxiliary objective, each with its prediction
+        for i, (v, art, col) in enumerate(((392, "@act_decoder", BLUE), (770, "@act_auxiliary", ORANGE))):
+            start, k = 3.3+.35*i, on if i else 1
+            a = ease(t, start, .6)*k
+            self.picture(art, 1108, v-112, 244, 224, alpha=a)
+            label(d["blocks"][i+1], 1230, v+162, a)
+            self.path((x+w/2+14, y-26+52*i, 1092, v), col, start-.4, t, None, k)
+            self.path((1370, v, 1464, v), col, start+.5, t, None, k)
+            label(d["outputs"][i], 1654, v+162, ease(t, start+.9, .6)*k)
+
+        # predicted action: the gripper moves and leaves earlier poses behind
+        first, cycle = 4.3, 3.1
+        if t > first:
+            now = (t-first) % cycle
+            pose = smooth(now/1.7)
+            a = ease(now, 0, .25)*(1-ease(now, cycle-.25, .25))
+            for q, alpha in ((0, .26), (.5, .46), (pose, 1)):
+                if q < pose or alpha == 1:
+                    shown = clamp((pose-q)*5) if alpha < 1 else 1
+                    self.picture("@act_gripper", 1490+144*q, 346-84*q, 188, 174, alpha=a*alpha*shown)
+
+        # predicted force over time (schematic)
+        gx, gy, gw, gh = 1534, 868, 250, 172
+        a, seen = ease(t, 4.6, .5)*on, clamp((t-4.9)/1.8)
+        curve = sk.Path().moveTo(gx, gy-.03*gh)
+        for c in ((.12, .03, .16, .04, .22, .10), (.32, .22, .30, .86, .46, .88),
+                  (.60, .90, .64, .72, .72, .70), (.84, .67, .80, .04, 1, .03)):
+            curve.cubicTo(*[gx+gw*c[n] if n % 2 == 0 else gy-gh*c[n] for n in range(6)])
+        area = sk.Path(curve).lineTo(gx+gw, gy).lineTo(gx, gy).close()
+        self.line(gx, gy+2, gx+gw+14, gy+2, faded(0xff8FA2B1, a), 4)
+        self.line(gx, gy+2, gx, gy-gh-16, faded(0xff8FA2B1, a), 4)
+        if seen:
+            self.c.save()
+            self.c.clipRect(XY(gx-6, gy-gh-20, 6+(gw+8)*seen, gh+40))
+            shade = sk.GradientShader.MakeLinear([sk.Point(0, gy-gh), sk.Point(0, gy)],
+                                                 [faded(0xffF7A877, a), faded(0xffFEF3EC, a)])
+            self.c.drawPath(area, sk.Paint(AntiAlias=True, Shader=shade))
+            self.c.drawPath(curve, sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=9,
+                                            StrokeCap=sk.Paint.kRound_Cap, Color=faded(ORANGE, a)))
+            self.c.restore()
+
+        # training, then deployment
+        later = ease(t, switch, .8)
+        for name, left, k in zip(d["phases"], (1170, 1500), (1-later, later)):
+            self.rect(left, 1018, 300, 5, LINE)
+            self.rect(left, 1018, 300, 5, faded(ORANGE, k))
+            self.txt(name, left+150, 1002, 34, 2, 0xff8494A2, .5)
+            self.txt(name, left+150, 1002, 34, 2, faded(INK, k), .5)
+
     def examples(self, d, t):
         self.chapter(d)
         n = len(self.media)
