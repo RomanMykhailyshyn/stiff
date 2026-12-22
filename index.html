@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=presentation1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=t1">
 </head>
 
 <body>
@@ -107,9 +107,9 @@
       <div class="hero-body">
         <figure>
           <picture>
-            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg" width="864" height="5076">
-            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg" width="1920" height="2800">
-            <img src="./static/images/stiff/teaser/figure1.png" width="2880" height="1712" fetchpriority="high"
+            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg?v=2" width="864" height="5076">
+            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg?v=2" width="1920" height="2800">
+            <img src="./static/images/stiff/teaser/figure1.png?v=2" width="2880" height="1712" fetchpriority="high"
                  alt="STIFF fingers on ALOHA grasp a pear. At large tilt angles, STIFF provides more holding force and less torque than classic and solid fingers. The Digital Twin closely tracks measured probe force. Tests with Sensorized YCB Objects show lower peak force and shorter task times during teleoperation. The robot learns from demonstrations with force measurements and uses images and joint states at deployment.">
           </picture>
         </figure>
@@ -152,10 +152,10 @@
       <div class="presentation-player">
         <video id="presentation-film" controls playsinline preload="none" width="1920" height="1080"
                aria-label="STIFF research presentation on finger design, grasping and robot learning"
-               poster="./static/videos/stiff-presentation.jpg?v=m3">
-          <source src="./static/videos/stiff-presentation.mp4?v=m3" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation.vtt?v=m3">
-          <a href="./static/videos/stiff-presentation.mp4?v=m3">Watch the STIFF presentation</a>
+               poster="./static/videos/stiff-presentation.jpg?v=r1">
+          <source src="./static/videos/stiff-presentation.mp4?v=r1" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation.vtt?v=r1">
+          <a href="./static/videos/stiff-presentation.mp4?v=r1">Watch the STIFF presentation</a>
         </video>
         <button type="button" hidden aria-controls="presentation-film">Play presentation</button>
       </div>
@@ -684,6 +684,23 @@
         <div class="column is-four-fifths">
           <h3 class="title is-3">Robot Learning with STIFF</h3>
           <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on camera observations and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
+          <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg" width="1008" height="427" alt="Images, joint states and force enter the state-force encoder. The action decoder predicts the action. An auxiliary objective predicts the force. The force input is used only in training.">
+          <p class="caption">ACT with an auxiliary objective that trains the encoder to estimate the contact force.</p>
+          <h4 class="title is-4">Success rate</h4>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Pick-and-place success rate by object and finger">
+              <thead><tr><th>Object</th><th>Rigid</th><th>Classic</th><th>STIFF</th></tr></thead>
+              <tbody>
+                <tr><td>Banana</td><td>80%</td><td>90%</td><td>90%</td></tr>
+                <tr><td>Box</td><td>50%</td><td>100%</td><td>100%</td></tr>
+                <tr><td>Can</td><td>100%</td><td>100%</td><td>100%</td></tr>
+                <tr><td>Pear</td><td>70%</td><td>100%</td><td>100%</td></tr>
+                <tr><td>Orange</td><td>N/A</td><td>70%</td><td><strong>100%</strong></td></tr>
+                <tr><td>Average &uarr;</td><td>75%</td><td>92%</td><td><strong>98%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">10 autonomous rollouts per object and finger, up to 15 s each, one training seed. The rigid fingers could not grasp the orange, so their average covers four objects.</p>
           <div id="video">
             <h4 class="title is-4">Autonomous pick-and-place</h4>
             <div class="trial-objects" role="group" aria-label="Choose an object"></div>
