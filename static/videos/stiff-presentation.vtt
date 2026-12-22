@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+STIFF combines sectional Fin-Ray fingers, a digital twin and sensorized objects for robot learning.
+
+00:00:08.000 --> 00:00:14.000
+When one edge of the finger touches first, further closure can turn the object and weaken the grasp.
+
+00:00:14.000 --> 00:00:21.000
+The connectors couple neighboring sections. A holder supports the back wall while the front surface conforms to the object.
+
+00:00:21.000 --> 00:00:33.000
+Two opposing fingers share a mounting rail on the modified ALOHA gripper. Assembly animation at twice normal speed.
+
+00:00:33.000 --> 00:00:41.000
+At the same probe displacement, the end view shows how the sections deflect unevenly as the contact angle increases.
+
+00:00:41.000 --> 00:00:48.000
+Across the tested angles, STIFF reduced the change in lateral force by 84.5% and torque by 67.1% compared with the classic 23 mm finger.
+
+00:00:48.000 --> 00:00:56.000
+The curves show quadratic fits at three tested angles. When an intermediate angle was withheld, mean loading R² was 0.987.
+
+00:00:56.000 --> 00:01:05.600
+The finite-element simulation shows the finger from two views at 50° and half speed. The beam and pad models reduce computational cost.
+
+00:01:05.600 --> 00:01:11.600
+The robot pulls a cylinder out of the grasp. Sensors measure gripping force, holding force and torque about the object’s z-axis.
+
+00:01:11.600 --> 00:01:18.600
+At 10° to 30°, the six-section finger maintained nearly the same mean holding force as the 18 mm solid finger and reduced mean torque by 13.9%.
+
+00:01:18.600 --> 00:01:25.600
+At 40° and 50°, STIFF had the highest holding force and the lowest torque among the compliant fingers tested.
+
+00:01:25.600 --> 00:01:32.600
+Each participant controlled the robot through a second arm. The rigid fingers could not grasp the orange, so that pairing was excluded.
+
+00:01:32.600 --> 00:01:39.600
+An adapter mounts a force and torque sensor between the two halves of each object. Twenty-four participants teleoperated pick-and-place tasks.
+
+00:01:39.600 --> 00:01:48.600
+The comparison includes the banana, box, can and pear. Operators applied the lowest mean peak force with STIFF.
+
+00:01:48.600 --> 00:01:59.600
+Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states.
+
+00:01:59.600 --> 00:02:10.100
+In the rigid-finger example, one end of the banana catches on the basket rim. The STIFF example shows a completed placement. These are individual trials.
+
+00:02:10.100 --> 00:02:20.600
+Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces.
+
+00:02:20.600 --> 00:02:27.600
+STIFF preserved holding force under angular error and reduced peak loads in teleoperation. The project page includes the design, data plots and trial videos.
