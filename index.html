@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=sequences1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=presentation1">
 </head>
 
 <body>
@@ -142,6 +142,22 @@
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="presentation" aria-labelledby="presentation-title">
+    <div class="container is-max-widescreen has-text-centered">
+      <h3 class="title is-3" id="presentation-title">Video Presentation</h3>
+      <div class="presentation-player">
+        <video id="presentation-film" controls playsinline preload="none" width="1920" height="1080"
+               aria-label="STIFF research presentation on finger design, grasping and robot learning"
+               poster="./static/videos/stiff-presentation.jpg">
+          <source src="./static/videos/stiff-presentation.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation.vtt">
+          <a href="./static/videos/stiff-presentation.mp4">Watch the STIFF presentation</a>
+        </video>
+        <button type="button" hidden aria-controls="presentation-film">Play presentation</button>
       </div>
     </div>
   </section>
@@ -740,6 +756,18 @@
   </section>
 
   <script>
+    // Keep the logos clear of the browser's control bar until playback starts.
+    const film = document.getElementById('presentation-film');
+    const startFilm = document.querySelector('.presentation-player button');
+    film.controls = false;
+    startFilm.hidden = false;
+    startFilm.addEventListener('click', () => {
+      startFilm.hidden = true;
+      film.controls = true;
+      film.focus({preventScroll: true});
+      film.play().catch(() => { film.controls = true; });
+    });
+
     // Small helper: Bulma toggle tabs that report the selected data-key / data-angle.
     function bindTabs(id, onSelect) {
       const items = document.querySelectorAll('#' + id + ' li');
