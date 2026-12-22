@@ -89,6 +89,19 @@ img.fig { cursor: zoom-in; }
 .tabs.is-toggle li.is-active a { background-color: #363636; border-color: #363636; }
 .tabs.is-toggle a { transition: background-color .15s; }
 
+.presentation-player { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.presentation-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.presentation-player button {
+  width: 100%; background: #14293c; color: white; border: 0; padding: .8rem;
+  cursor: pointer; font: inherit; font-weight: 600;
+}
+.presentation-player button::before {
+  display: inline-block; content: ""; border: .46em solid transparent;
+  border-left: .75em solid var(--accent); vertical-align: -.06em;
+}
+.presentation-player button::after { content: ""; position: absolute; inset: 0; }
+.presentation-player button:hover, .presentation-player button:focus-visible { background: #244660; }
+
 /* Autonomous pick-and-place videos */
 #video { margin-top: 2rem; }
 #video .title { margin-bottom: 1rem; }
