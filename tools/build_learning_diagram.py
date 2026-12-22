@@ -29,7 +29,12 @@ SHARP = 2.4                          # image pixels per drawing unit
 
 
 class Diagram:
-    def __init__(self):
+    def __init__(self, page=None):
+        """Start a new page, or draw on an existing one whose y axis starts at the top (build_overview.py)."""
+        self.h = 0 if page else H
+        if page:
+            self.p = page
+            return
         self.file = BytesIO()
         k = 252 / W
         self.p = Canvas(self.file, pagesize=(W*k, H*k), invariant=1)
@@ -39,7 +44,7 @@ class Diagram:
     def text(self, x, y, value, size=31, font="semibold", color=INK):
         self.p.setFont(font, size)
         self.p.setFillColor(HexColor(color))
-        self.p.drawCentredString(x, H-y, value)
+        self.p.drawCentredString(x, self.h-y, value)
 
     def image(self, im, x, y, w, alpha=1.):
         """Place an RGBA image centred on (x, y) with width w."""
@@ -47,13 +52,13 @@ class Diagram:
         im = im.resize((round(w*SHARP), round(h*SHARP)), Image.LANCZOS)
         if alpha < 1:
             im.putalpha(im.getchannel("A").point(lambda v: round(v*alpha)))
-        self.p.drawImage(ImageReader(im), x-w/2, H-y-h/2, w, h, mask="auto")
+        self.p.drawImage(ImageReader(im), x-w/2, self.h-y-h/2, w, h, mask="auto")
 
     def render(self, name, x, y, w, alpha=1.):
         im = Image.open(ART / (name + ".png")).convert("RGBA")
         self.image(im.crop(im.getchannel("A").point(lambda v: 255*(v > 2)).getbbox()), x, y, w, alpha)
 
-    def flow(self, *segments, color, width=6, dash=None):
+    def flow(self, *segments, color, width=6, dash=None, size=1):
         """Cubic segments (x0, y0, ..., x3, y3), then an arrow head along the last tangent."""
         self.p.setStrokeColor(HexColor(color))
         self.p.setFillColor(HexColor(color))
@@ -62,19 +67,19 @@ class Diagram:
         self.p.setLineJoin(1)
         self.p.setDash(dash or [])
         path = self.p.beginPath()
-        path.moveTo(segments[0][0], H-segments[0][1])
+        path.moveTo(segments[0][0], self.h-segments[0][1])
         for _, _, a, b, c, d, x, y in segments:
-            path.curveTo(a, H-b, c, H-d, x, H-y)
+            path.curveTo(a, self.h-b, c, self.h-d, x, self.h-y)
         self.p.drawPath(path)
         self.p.setDash([])
         self.p.saveState()
-        self.p.translate(x, H-y)
+        self.p.translate(x, self.h-y)
         self.p.rotate(degrees(atan2(d-y, x-c)))
         self.p.setLineWidth(3)
         head = self.p.beginPath()
-        head.moveTo(18, 0)
-        head.lineTo(-2, 10)
-        head.lineTo(-2, -10)
+        head.moveTo(18*size, 0)
+        head.lineTo(-2*size, 10*size)
+        head.lineTo(-2*size, -10*size)
         head.close()
         self.p.drawPath(head, fill=1)
         self.p.restoreState()
@@ -107,7 +112,7 @@ class Diagram:
             out.paste(im, (left+4*k, top+4*k), inner)
         self.image(out, x, y, size[0]/k)
 
-    def action(self, x, y):
+    def action(self, x, y, arrow=True):
         """A chunk of future gripper poses."""
         for dx, dy, a in ((-46, 46, .28), (-6, 19, .5), (38, -10, 1)):
             im = Image.open(ART / "gripper.png").convert("RGBA")
@@ -117,12 +122,13 @@ class Diagram:
             box = halo.getchannel("A").getbbox()
             im.putalpha(solid.filter(ImageFilter.GaussianBlur(.8)).point(lambda v: round(v*a)))
             self.image(Image.alpha_composite(halo, im).crop(box), x+dx, y+dy, 122)
-        self.flow((x-98, y-6, x-88, y-42, x-62, y-64, x-26, y-74), color=BLUE, width=5)
+        if arrow:
+            self.flow((x-98, y-6, x-88, y-42, x-62, y-64, x-26, y-74), color=BLUE, width=5)
 
     def force(self, x, y):
         """Schematic contact force over time, no values."""
         w, h = 176, 118
-        left, base = x-w/2, H-y-h/2
+        left, base = x-w/2, self.h-y-h/2
         p = self.p
         points = [(0, .03), (.12, .03, .16, .04, .22, .10), (.32, .22, .30, .86, .46, .88),
                   (.60, .90, .64, .72, .72, .70), (.84, .67, .80, .04, 1, .03)]
