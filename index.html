@@ -8,8 +8,8 @@
   <meta property="og:title" content="STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers">
   <meta property="og:description" content="Sectional Fin-Ray fingers that keep holding force under orientation errors while reducing torque on the object.">
   <meta property="og:url" content="https://romanmykhailyshyn.github.io/stiff/">
-  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/pear.jpg">
-  <meta property="og:image:alt" content="STIFF fingers on ALOHA, simulated finger deformation, and a force/torque sensor inside a modified YCB orange.">
+  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/figure1.png">
+  <meta property="og:image:alt" content="STIFF fingers grasping a pear, a digital twin showing deformation, a sensorized YCB orange and the robot learning process.">
 
   <title>STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Robot Learning</title>
   <link rel="icon" type="image/png" href="static/images/favicon.png">
@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=overview2">
+  <link rel="stylesheet" href="static/css/stiff.css?v=overview3">
 </head>
 
 <body>
@@ -110,28 +110,13 @@
   <section class="hero teaser" id="figure-1">
     <div class="container is-max-widescreen">
       <div class="hero-body">
-        <figure class="overview" aria-label="STIFF grasping, simulation and robot learning">
-          <div class="grasp-photo">
-            <img src="./static/images/stiff/teaser/pear.jpg" width="1000" height="1000" fetchpriority="high" alt="Sectional fingers bending around a tilted pear">
-            <div>At large angular errors<strong>Higher holding force &uarr;<br>Lower torque &darr;</strong></div>
-          </div>
-          <div class="overview-item">
-            <div class="overview-media simulation"><img src="./static/images/stiff/twin/twin_theta50.jpg" alt="Simulated finger bending against an inclined surface"></div>
-            <strong>Digital Twin</strong>
-            <span>Predict finger deformation</span>
-          </div>
-          <div class="overview-item">
-            <div class="overview-media"><img src="./static/images/stiff/objects/orange.png" alt="Two halves of the orange with an internal sensor mount"></div>
-            <strong>Sensorized YCB Objects</strong>
-            <span>Lower peak force &darr; vs. rigid fingers</span>
-          </div>
-          <div class="overview-item training">
-            <div class="demo-strip" role="img" aria-label="A teleoperated gripper picks up a banana, moves it to a basket and releases it">
-              <span></span><span></span><span></span>
-            </div>
-            <strong>Learning</strong>
-            <span>Human demonstrations + force measurements &rarr; policy training</span>
-          </div>
+        <figure>
+          <picture>
+            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg" width="864" height="5076">
+            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg" width="1920" height="2800">
+            <img src="./static/images/stiff/teaser/figure1.png" width="2880" height="1712" fetchpriority="high"
+                 alt="STIFF fingers on ALOHA grasp a pear. At large tilt angles, STIFF provides more holding force and less torque than classic and solid fingers. The Digital Twin closely tracks measured probe force. Tests with Sensorized YCB Objects show lower peak force and shorter task times during teleoperation. The robot learns from demonstrations with force measurements and uses images and joint states at deployment.">
+          </picture>
         </figure>
       </div>
     </div>
