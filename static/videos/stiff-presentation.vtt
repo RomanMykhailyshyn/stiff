@@ -27,29 +27,32 @@ The finite-element simulation shows the finger from two views at 50° and half s
 00:01:08.200 --> 00:01:14.200
 The robot pulls a cylinder out of the grasp. Sensors measure gripping force, holding force and torque about the object’s z-axis.
 
-00:01:14.200 --> 00:01:21.200
-At 10° to 30°, the six-section finger maintained nearly the same mean holding force as the 18 mm solid finger and reduced mean torque by 13.9%.
+00:01:14.200 --> 00:01:24.200
+The fingers close and the robot pulls. Holding force rises until the object slips. The six-section finger still holds the object at 40° and 50°.
 
-00:01:21.200 --> 00:01:28.200
-At 40° and 50°, STIFF had the highest holding force and the lowest torque among the compliant fingers tested.
-
-00:01:28.200 --> 00:01:35.200
-Each participant controlled the robot through a second arm. The rigid fingers could not grasp the orange, so that pairing was excluded.
+00:01:24.200 --> 00:01:35.200
+At 10° to 30°, STIFF nearly matched the holding force of the 18 mm solid finger with 13.9% less torque. At 40° and 50°, it had the highest holding force and the lowest torque.
 
 00:01:35.200 --> 00:01:42.200
+Each participant controlled the robot through a second arm. The rigid fingers could not grasp the orange, so that pairing was excluded.
+
+00:01:42.200 --> 00:01:49.200
 An adapter mounts a force and torque sensor between the two halves of each object. Twenty-four participants teleoperated pick-and-place tasks.
 
-00:01:42.200 --> 00:01:51.200
+00:01:49.200 --> 00:01:58.200
 The comparison includes the banana, box, can and pear. Operators applied the lowest mean peak force with STIFF.
 
-00:01:51.200 --> 00:02:02.200
+00:01:58.200 --> 00:02:09.200
 Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states.
 
-00:02:02.200 --> 00:02:12.700
+00:02:09.200 --> 00:02:19.700
 In the rigid-finger example, one end of the banana catches on the basket rim. The STIFF example shows a completed placement. These are individual trials.
 
-00:02:12.700 --> 00:02:23.200
+00:02:19.700 --> 00:02:30.200
 Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces.
 
-00:02:23.200 --> 00:02:30.200
+00:02:30.200 --> 00:02:39.200
+With STIFF, the learned policies succeeded in 98% of the rollouts, compared with 92% for the classic finger. The rigid fingers averaged 75% over four objects because they could not grasp the orange.
+
+00:02:39.200 --> 00:02:46.200
 STIFF preserved holding force under angular error and reduced peak loads in teleoperation. The project page includes the design, data plots and trial videos.
