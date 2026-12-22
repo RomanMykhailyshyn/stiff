@@ -8,7 +8,7 @@
   <meta property="og:title" content="STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers">
   <meta property="og:description" content="Sectional Fin-Ray fingers that keep holding force under orientation errors while reducing torque on the object.">
   <meta property="og:url" content="https://romanmykhailyshyn.github.io/stiff/">
-  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/figure1.png">
+  <meta property="og:image" content="https://romanmykhailyshyn.github.io/stiff/static/images/stiff/teaser/pear.jpg">
   <meta property="og:image:alt" content="STIFF fingers on ALOHA, simulated finger deformation, and a force/torque sensor inside a modified YCB orange.">
 
   <title>STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Robot Learning</title>
@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=asm1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=overview2">
 </head>
 
 <body>
@@ -110,23 +110,42 @@
   <section class="hero teaser" id="figure-1">
     <div class="container is-max-widescreen">
       <div class="hero-body">
-        <figure>
-          <a href="./output/pdf/STIFF_Figure_1.pdf" target="_blank" rel="noopener">
-            <picture>
-              <source media="(max-width: 767px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg" width="864" height="4048">
-              <img class="fig" src="./static/images/stiff/teaser/figure1.png" width="2880" height="1448" fetchpriority="high"
-                   alt="STIFF fingers around a pear, a simulated finger under a 50-degree load, and an exploded view of a sensor inside an orange. STIFF reduced mean torque by 13.9% versus a solid finger at the same 59.2 N holding force. In teleoperation, mean peak force was 37.7% lower than with rigid fingers across four objects.">
-            </picture>
-          </a>
-          <figcaption class="caption">
-            <strong>Figure 1.</strong> Six linked sections bend by different amounts to follow an object's surface.
-            The finite-element model shows how the finger deforms under an angled load.
-            Sensors inside the objects record the forces the gripper applies during teleoperation.
-            For imitation learning, force measurements from demonstrations guide training.
-            The deployed policy uses only camera images and joint states.
-            <a href="./output/pdf/STIFF_Figure_1.pdf" download>Download Figure 1 (PDF)</a>
-          </figcaption>
+        <figure class="overview" aria-label="STIFF grasping, simulation and robot learning">
+          <div class="grasp-photo">
+            <img src="./static/images/stiff/teaser/pear.jpg" width="1000" height="1000" fetchpriority="high" alt="Sectional fingers bending around a tilted pear">
+            <div>At large angular errors<strong>Higher holding force &uarr;<br>Lower torque &darr;</strong></div>
+          </div>
+          <div class="overview-item">
+            <div class="overview-media simulation"><img src="./static/images/stiff/twin/twin_theta50.jpg" alt="Simulated finger bending against an inclined surface"></div>
+            <strong>Digital Twin</strong>
+            <span>Predict finger deformation</span>
+          </div>
+          <div class="overview-item">
+            <div class="overview-media"><img src="./static/images/stiff/objects/orange.png" alt="Two halves of the orange with an internal sensor mount"></div>
+            <strong>Sensorized YCB Objects</strong>
+            <span>Lower peak force &darr; vs. rigid fingers</span>
+          </div>
+          <div class="overview-item training">
+            <div class="demo-strip" role="img" aria-label="A teleoperated gripper picks up a banana, moves it to a basket and releases it">
+              <span></span><span></span><span></span>
+            </div>
+            <strong>Learning</strong>
+            <span>Human demonstrations + force measurements &rarr; policy training</span>
+          </div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Key results ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h3 class="title is-3">Key Results</h3>
+      <div class="stat-row">
+        <div class="stat"><div class="num">&minus;13.9%</div><div class="lbl">mean torque vs. the 18 mm solid finger at 10&ndash;30&deg;, with nearly identical holding force</div></div>
+        <div class="stat"><div class="num">26.6 N</div><div class="lbl">mean holding force at 40&ndash;50&deg; misalignment, the highest among tested compliant fingers, with the lowest torque</div></div>
+        <div class="stat"><div class="num">&minus;37.7%</div><div class="lbl">mean peak force on objects vs. rigid fingers across four shared objects (24 operators)</div></div>
+        <div class="stat"><div class="num">96%</div><div class="lbl">trials with no drop or re-grasp (rigid: 79%, classic Fin Ray: 92%)</div></div>
       </div>
     </div>
   </section>
@@ -139,7 +158,7 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p style="font-size: 1.1rem;">
-              When deploying robot learning models, we often encounter errors in the positioning and orientation of the end-effector. This can reduce the holding force during grasping/manipulation and also increase the torque applied to the object, which, in turn, leads to unstable holding. We introduce <em>Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF)</em>, which incorporate interconnected sections and provide comprehensive deformation, adapting to errors in the orientation of the object. We evaluate the effects of finger geometry and back-wall support through force-displacement measurements, six-axis contact-wrench modeling, and gripping and holding tests. The applied quasi-static model of the sectional finger predicts the contact forces across a wide range of orientations. With a slight change in orientation, the six-section finger with a back-wall holder achieved nearly the same mean holding force as the modified Fin-Ray finger while reducing the mean torque causing object rotation by 13.9%. As the object's orientation error increased, it produced the highest holding force and the lowest torque among all the fingers tested. In a teleoperated pick-and-place study with human subjects, the sectional fingers reduced the mean peak force with differently shaped objects (YCB benchmark) by 37.7% relative to rigid fingers across the objects evaluated with both designs. These results show that the sectional design preserves holding capacity under angular error and enables operators to handle objects with lower peak loads.
+              When a robot grasps an object at an angle, the gripper can lose holding force and rotate the object. Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF) adapt to the surface as interconnected sections bend by different amounts. We varied finger geometry and back-wall support, measured force and displacement, and modeled the forces and torques at contact. A quasi-static model predicted contact forces across object orientations. We also developed a digital twin at three levels of fidelity for deformation analysis, real-time simulation, and reinforcement learning. At small angular errors, the six-section finger with a back-wall holder maintained nearly the same mean holding force as the solid finger while reducing mean torque by 13.9%. At larger angles, it produced the highest holding force and lowest torque among the compliant fingers tested. In teleoperated pick-and-place trials, STIFF reduced mean peak force by 37.7% relative to rigid fingers across the four YCB objects both designs could grasp.
             </p>
           </div>
         </div>
@@ -160,21 +179,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Key results ===================== -->
-  <section class="section">
-    <div class="container is-max-desktop has-text-centered">
-      <h3 class="title is-3">Key Results</h3>
-      <div class="stat-row">
-        <div class="stat"><div class="num">&minus;13.9%</div><div class="lbl">mean torque on the object at 10&ndash;30&deg; with the same holding force (59.2 N)</div></div>
-        <div class="stat"><div class="num">26.6 N</div><div class="lbl">mean holding force at 40&ndash;50&deg; misalignment, the highest of all fingers, with the lowest torque</div></div>
-        <div class="stat"><div class="num">&minus;37.7%</div><div class="lbl">mean peak force on objects vs. rigid fingers (teleoperation, 24 participants)</div></div>
-        <div class="stat"><div class="num">96%</div><div class="lbl">trials with no drop or re-grasp (rigid: 79%, classic Fin Ray: 92%)</div></div>
-        <!-- TODO: robot-learning key result (e.g. success rate or force reduction with STIFF) -->
-        <div class="stat stat-pending"><div class="num">&hellip;</div><div class="lbl">robot learning result (coming soon)</div></div>
       </div>
     </div>
   </section>
@@ -262,7 +266,7 @@
           </div>
 
           <h5 class="title is-5 subhead">Evaluation criteria</h5>
-          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/setup/criteria.jpg" alt="Mechanical quantities used to evaluate the Fin-Ray fingers">
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/setup/criteria.jpg" alt="Forces and torques used to evaluate the Fin-Ray fingers">
           <p class="caption">(a) \(\Delta F_x\): change in wrapping force with orientation (higher is better); (b) \(\Delta F_y\), \(\Delta\tau_x\): parasitic lateral force and torque (lower is better); (c) \(F_z^{\max}\): load capacity (higher is better) and \(R_{\mathrm{AUC}}\): normalized loading-curve area (lower is better, meaning a progressive response).</p>
           <p class="desc">Together with the area-based hysteresis \(H\), the six criteria are averaged over the six orientations and combined into a composite score \(S_f = \sum_j w_j s_{fj}\). The weights \(w_j\) multiply engineering-based importance by objective CRITIC weights: \(w_R = 0.300\), \(w_{F_z} = 0.407\), \(w_H = 0.110\), \(w_{\Delta F_x} = 0.097\), \(w_{\Delta F_y} = 0.047\), \(w_{\Delta\tau_x} = 0.040\).</p>
         </div>
@@ -499,7 +503,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Digital Twin</h3>
-          <p class="desc">We built a mechanical twin of the six-section finger with holder (101010) from the CAD model. Each section is a nonlinear tetrahedral finite-element body. The sections share the base and are coupled by the two rigid fasteners, so a load on one section also deforms its neighbours. The rig objects press the middle of the active face, exactly as in the experiment.</p>
+          <p class="desc">We built a digital twin of the six-section finger with holder (101010) from the CAD model. Each section is a nonlinear tetrahedral finite-element body. The sections share the base and are coupled by the two rigid fasteners, so a load on one section also deforms its neighbours. The rig objects press the middle of the active face, exactly as in the experiment.</p>
 
           <h5 class="title is-5 subhead">Simulated press at every orientation</h5>
           <div class="tabs is-toggle is-centered is-small" id="twin-angle">
@@ -546,7 +550,7 @@
           <p class="caption">Choose a cylinder (spanning all sections; the tilt matches the rig objects) or a sphere, then click on the active face. The object is pressed in to the chosen depth, and the force and the sections in contact are shown. You can change the object, diameter, tilt or contact point at any time: the object backs out, is swapped, and presses again. Each section is a geometrically nonlinear beam frame (160 nodes, corotational beams with the local wall width) extracted from the CAD section. The two upper fasteners are rigid bodies that couple the six sections, and contact with the object includes friction. It is solved live in your browser (about 30 ms per 0.25 mm step). With one fitted modulus, it matches the rig loading curves with R&sup2; 0.97&ndash;0.996 from 0&deg; to 30&deg;. At 40&deg; and 50&deg; it is stiffer than the real finger, because a planar frame cannot twist when the object loads a section on its edge.</p>
 
           <h5 class="title is-5 subhead">Digital twin for simulation and RL</h5>
-          <p class="desc">For learning, the finger is reduced to 48 face pads. Each has one compliant degree of freedom, and the pads are coupled by the condensed finite-element stiffness. A nonlinear loading and unloading law, identified on the rig, sets the pad forces. The model runs thousands of steps per second. It will be released after the paper is accepted, as MuJoCo MJCF (native springs, plus a one-line Python force law), URDF for Isaac Gym / Isaac Lab and SDF for Gazebo, with meshes and a validation script.</p>
+          <p class="desc">For learning, the finger is reduced to 48 face pads. Each has one compliant degree of freedom, and the pads are coupled by the condensed finite-element stiffness. A nonlinear loading and unloading law, identified on the rig, sets the pad forces. The model reproduces hysteresis and simulates a loading and unloading cycle in about two seconds on one CPU core. It will be released after the paper is accepted, as MuJoCo MJCF (native springs, plus a one-line Python force law), URDF for Isaac Gym / Isaac Lab and SDF for Gazebo, with meshes and a validation script.</p>
           <div class="publication-links">
             <span class="link-block">
               <!-- TODO after acceptance: href="./static/downloads/stiff_twin.zip", add download, remove disabled/title, drop "(soon)" -->
@@ -607,7 +611,7 @@
               </tbody>
             </table>
           </div>
-          <p class="caption">At 10&ndash;30&deg; STIFF matches the best holding force with 13.9% less torque. At 40&ndash;50&deg; it has both the highest holding force and the lowest torque. The rigid ALOHA finger cannot reach orientations above 30&deg;.</p>
+          <p class="caption">At 10&ndash;30&deg; STIFF nearly matches the 18 mm solid finger&rsquo;s holding force with 13.9% less torque. At 40&ndash;50&deg; it has both the highest holding force and the lowest torque. The rigid ALOHA finger cannot reach orientations above 30&deg;.</p>
         </div>
       </div>
     </div>
