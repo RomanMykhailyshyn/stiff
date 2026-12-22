@@ -79,11 +79,6 @@
                   </a>
                 </span>
                 <span class="link-block">
-                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-play"></i></span><span>Videos</span>
-                  </a>
-                </span>
-                <span class="link-block">
                   <a href="hardware.html" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-tools"></i></span><span>Hardware &amp; CAD</span>
                   </a>
@@ -680,9 +675,9 @@
               <div>
                 <video id="trial-player" controls playsinline preload="none" width="1920" height="1080"
                        poster="./static/images/stiff/learning-banana.jpg"
-                       src="./static/videos/learning/edited/Sectional_banana_1.mp4" aria-labelledby="trial-label"></video>
+                       src="./static/videos/learning/edited/Sectional_banana_1.mp4?v=silent" aria-labelledby="trial-label"></video>
                 <p id="trial-label" aria-live="polite">STIFF &middot; Banana &middot; Success 1</p>
-                <p id="trial-error" hidden>Video unavailable. <a href="./static/videos/learning/edited/Sectional_banana_1.mp4">Open the MP4 directly</a></p>
+                <p id="trial-error" hidden>Video unavailable. <a href="./static/videos/learning/edited/Sectional_banana_1.mp4?v=silent">Open the MP4 directly</a></p>
               </div>
               <div class="trial-list"></div>
             </div>
@@ -812,7 +807,7 @@
     </div>
   </footer>
 
-  <script src="static/js/learning.js"></script>
+  <script src="static/js/learning.js?v=silent"></script>
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="static/js/twin3d.js?v=frame2"></script>
