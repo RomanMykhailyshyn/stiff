@@ -1,6 +1,6 @@
 // STIFF interactive assembly guide (three.js).
 // Geometry: static/assembly/asm.json + asm.bin, meshed from the SolidWorks STEP assembly
-// (grip_asembl_with_finger.STEP); bolts and nuts are generated from the empty holes of the CAD.
+// (grip_asembl_with_finger.STEP); bolts, nuts and heat-set inserts are generated from the empty holes of the CAD.
 // URL options (used to render the step images and the video):
 //   ?shot=1&step=K&p=P[&w=W&h=H]   one frozen frame, window.__asmReady = true when drawn
 //   ?record=1&fps=30               plays every step once and POSTs PNG frames to /frame?i=N, then /done
@@ -9,8 +9,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
+const DATA_V = 5;                                              // raise together with ?v= in hardware.html when asm.json/.bin change
 const Q = new URLSearchParams(location.search);
-const BATCH = Q.get('batch');                                  // "k,p,mode;k,p,mode;..." -> POST /frame?i=n
+const BATCH = Q.get('batch');                                  // "k,p,mode[,az,el,dist,x,y,z];..." -> POST /frame?i=n
 const SHOT = Q.has('shot') || !!BATCH, RECORD = Q.has('record');
 const root = document.getElementById('asm3d');
 if (root) init(root).catch(err => {
@@ -24,12 +25,12 @@ const STEPS = [
   { title: 'Rail and end blocks',
     text: 'Keep the M2.5 T-nuts from the ALOHA gripper. Fit an M3 heat-set insert in each printed end block, then secure the rail with two M3 bolts from above.',
     parts: [['NAUO1', [0, 0, 0]], ['NAUO2', [0, 0, 0]], ['NAUO3', [0, 45, 0]]],
-    bolts: b => b.parts.includes('base_con'),
+    bolts: b => b.parts.includes('base_con'), stagger: 0.18,    // blocks, then inserts, rail and bolts
     view: { az: 38, el: 26, dist: 320, target: [0.5, 44, -4.6] } },
   { title: 'Carriage',
     text: 'Slide the steel carriage onto the rail from the open end. Keep the balls in the carriage: do not remove the plastic retainer before the carriage is on the rail.',
     parts: [['NAUO4', [0, 0, 70]]],
-    view: { az: 52, el: 26, dist: 210, target: [8, 36, 20] } },
+    view: { az: 52, el: 26, dist: 250, target: [8, 36, 34] } },
   { title: 'Carriage adapter',
     text: 'Secure the printed adapter to the carriage with four M3 bolts. The central M3 bolt and nut connect the adapter to the drive link of the ALOHA gripper.',
     parts: [['NAUO5', [0, 45, 0]]],
@@ -47,10 +48,14 @@ const STEPS = [
     stagger: 0.13, oneArrow: 2, arrowY: 80,
     view: { az: 24, el: 16, dist: 330, target: [40, 90, 28] } },
   { title: 'Back-wall holders',
-    text: 'Slide the two back-wall holders onto the ends of the mount and fix each with an M3 bolt and a nut. The holders close the T-slots and support the back wall.',
+    text: 'Slide one back-wall holder onto each end of the mount. The holders close the T-slots and support the back wall.',
     parts: [['NAUO15', [-45, 0, 0]], ['NAUO9', [45, 0, 0]]],
-    bolts: b => b.parts.includes('hold') || b.parts.includes('hold_1'),
     view: { az: 22, el: 16, dist: 330, target: [8, 86, 34] } },
+  { title: 'Holder bolts',
+    text: 'Tighten one M3 bolt through the recess in each back-wall holder into the finger mount.',
+    parts: [], lift: 34,                                        // bolts only
+    bolts: b => b.parts.includes('hold') || b.parts.includes('hold_1'),
+    view: { az: 180, el: 42, dist: 212, target: [8.563, 82, 28] } },
   { title: 'Section fasteners',
     text: 'Fit the lower fastener into the side holders. Place the other two in the middle and upper notches, clear of the ribs (configuration 101010). Secure each fastener with two M2 bolts and two nuts.',
     parts: [['NAUO16', 'out', 26], ['NAUO17', 'in', 26], ['NAUO18', 'out', 26], ['NAUO19', 'in', 26],
@@ -72,7 +77,7 @@ function makeMaterials() {
     tpuOrange: std(0xf06e28, 0.5), tpuBlack: std(0x26282c, 0.5),
     pla: std(0xf3f3f1, 0.55), plaGrey: std(0xe9eaec, 0.6),
     steel: std(0xc3c8cf, 0.36, 0.6), steelDark: std(0xa4aab2, 0.4, 0.6),
-    bolt: std(0xd5d8dd, 0.3, 0.9), socket: std(0x2a2c30, 0.6, 0.3),
+    bolt: std(0xd5d8dd, 0.3, 0.9), socket: std(0x2a2c30, 0.6, 0.3), brass: std(0xf2bf55, 0.38, 0.45),
   };
 }
 function materialFor(product, i, M) {
@@ -108,6 +113,24 @@ function boltMeshes(b, M) {
   return { bolt, nut };
 }
 
+// M3 heat-set insert for the rail bolts: two knurled bands and a plain lead-in, axis +y, top face at y = 0
+const INSERT_L = 5;
+function insertMesh(M) {
+  const ring = (y0, y1, teeth, rOut, rIn) => {
+    const sh = new THREE.Shape();
+    for (let k = 0; k <= 2 * teeth; k++) {
+      const a = k * Math.PI / teeth, r = k % 2 ? rIn : rOut;
+      k ? sh.lineTo(r * Math.cos(a), r * Math.sin(a)) : sh.moveTo(r, 0);
+    }
+    const hole = new THREE.Path(); hole.absarc(0, 0, 1.5, 0, Math.PI * 2, true); sh.holes.push(hole);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 24 });
+    g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); return new THREE.Mesh(g, M.brass);
+  };
+  const ins = new THREE.Group();
+  ins.add(ring(0, 1.8, 22, 2.55, 2.25), ring(1.8, 2.5, 22, 2.1, 2.1), ring(2.5, 4.2, 22, 2.55, 2.25), ring(4.2, INSERT_L, 22, 2.1, 2.1));
+  return ins;
+}
+
 // ---------------------------------------------------------------- helpers
 const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3);
 const easeIO = t => t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -122,7 +145,7 @@ async function init(root) {
   const base = root.dataset.src || 'static/assembly/';
   const host = root.querySelector('.asm3d-canvas');
   const [meta, bin] = await Promise.all([
-    fetch(base + 'asm.json').then(r => r.json()), fetch(base + 'asm.bin').then(r => r.arrayBuffer())]);
+    fetch(base + 'asm.json?v=' + DATA_V).then(r => r.json()), fetch(base + 'asm.bin?v=' + DATA_V).then(r => r.arrayBuffer())]);
 
   const W = SHOT || RECORD ? +(Q.get('w') || 1600) : host.clientWidth;
   const H = SHOT || RECORD ? +(Q.get('h') || 1000) : Math.round(Math.min(620, Math.max(360, W * 0.62)));
@@ -144,6 +167,7 @@ async function init(root) {
   key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 6;
   Object.assign(key.shadow.camera, { left: -200, right: 200, top: 200, bottom: -200, near: 10, far: 800 });
   scene.add(key, key.target); scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa0a8, 0.55));
+  const fill = new THREE.DirectionalLight(0xffffff, 1.5); fill.position.set(-70, 170, -240); scene.add(fill);   // gripping side
 
   const camera = new THREE.PerspectiveCamera(28, W / H, 1, 4000);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -177,7 +201,9 @@ async function init(root) {
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     bolt.quaternion.copy(q); bolt.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(bolt);
     if (nut) { nut.quaternion.copy(q); nut.castShadow = true; scene.add(nut); }
-    return { ...b, bolt, nut, dirV: dir, p0V: p0, q, step: -1 };
+    const ins = b.insert && b.parts.includes('base_con') ? insertMesh(M) : null;
+    if (ins) { ins.quaternion.copy(q); ins.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(ins); }
+    return { ...b, bolt, nut, ins, dirV: dir, p0V: p0, q, step: -1 };
   });
   STEPS.forEach((s, k) => { if (s.bolts) bolts.forEach(b => { if (b.step < 0 && s.bolts(b)) b.step = k; }); });
 
@@ -236,21 +262,27 @@ async function init(root) {
     s.bolts_.forEach(b => {
       // bolts and nuts stay outside the parts of their step that are pulled out along their axis
       const back = Math.max(0, ...s.items.map(it => -it.ill.dot(b.dirV))), fwd = Math.max(0, ...s.items.map(it => it.ill.dot(b.dirV)));
-      b.liftIll = b.L * 0.6 + 12 + back; b.nutIll = 10 + b.d * 2 + fwd;
+      b.liftIll = s.lift ?? b.L * 0.6 + 12 + back; b.nutIll = 10 + b.d * 2 + fwd;
       const a = b.p0V.clone().addScaledVector(b.dirV, -b.liftIll - 3), e = b.p0V.clone().addScaledVector(b.dirV, b.span + (b.nut ? b.nutIll + 3 : 0));
       const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, e]), DASH); ln.computeLineDistances();
       ln.visible = false; scene.add(ln); b.dash = ln;
+      if (!s.items.length) {                               // bolt-only step: arrow between bolt and hole; in the
+        const home = STEPS.flatMap(o => o.items).find(it => b.parts.includes(it.part.product));   // exploded view the bolt stays in line with its part
+        b.shift = home ? home.ill : null;
+        b.arrow = arrowMesh(b.p0V.clone().addScaledVector(b.dirV, b.L + 3 - b.liftIll), b.p0V.clone().addScaledVector(b.dirV, -8));
+        b.arrow0 = b.arrow.position.clone();
+      }
     });
   });
   const spin = (q, axisAngle) => q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), axisAngle));
 
   // ---- pose: step k at progress p (0 = exploded, 1 = assembled); steps after k hidden
   //      mode 'anim' (default), 'illus' (step k illustrated), 'exploded' (every step illustrated)
-  const NOW = { k: STEPS.length, p: 1 };
+  const NOW = { k: STEPS.length, p: 1 }, ZERO = new THREE.Vector3();
   function pose(k, p, mode = 'anim') {
     STEPS.forEach((s, i) => {
-      const n = s.items.length, st = s.stagger ?? 0.05;
-      const partEnd = s.bolts_.length ? 0.62 : 1.0;
+      const n = s.items.length, nb = s.bolts_.length, st = s.stagger ?? 0.05;
+      const partEnd = nb ? 0.62 : 1.0;
       const ill = mode === 'exploded' || (mode === 'illus' && i === k);
       s.items.forEach((it, j) => {
         let t;                                         // local progress of this part
@@ -264,13 +296,24 @@ async function init(root) {
       });
       s.bolts_.forEach((b, j) => {
         b.dash.visible = ill;
+        const sh = mode === 'exploded' && b.shift ? b.shift : ZERO;
+        b.dash.position.copy(sh);
+        if (b.arrow) { b.arrow.visible = ill; b.arrow.position.copy(b.arrow0).add(sh); }
+        if (b.ins) {                                   // pressed into the printed block before the rail comes down
+          const ti = ill ? 0 : i < k ? 1 : i > k || p < 0.2 ? -1 : clamp01((p - 0.2) / 0.22);
+          b.ins.visible = ti >= 0;
+          b.ins.position.copy(b.p0V).addScaledVector(b.dirV, b.span - (ill ? INSERT_L + 7 : 14 * (1 - easeIO(ti))));
+        }
         let t;
         if (ill) t = 0; else if (i < k) t = 1; else if (i > k) t = -1;
-        else { const nb = s.bolts_.length, t0 = 0.52 + (nb > 1 ? j * 0.2 / (nb - 1) : 0), t1 = t0 + 0.27; t = clamp01((p - t0) / (t1 - t0)); if (p < t0) t = -1; }
+        else {
+          const u = nb > 1 ? j / (nb - 1) : 0, t0 = n ? 0.52 + 0.2 * u : 0.22 + 0.2 * u, t1 = t0 + (n ? 0.27 : 0.5);
+          t = clamp01((p - t0) / (t1 - t0)); if (p < t0) t = -1;
+        }
         b.bolt.visible = t >= 0; if (b.nut) b.nut.visible = b.bolt.visible;
         if (!b.bolt.visible) return;
-        const e = easeIO(t), lift = ill ? b.liftIll : (b.L + 14) * (1 - e);
-        b.bolt.position.copy(b.p0V).addScaledVector(b.dirV, -lift);
+        const e = easeIO(t), lift = ill ? b.liftIll : (s.lift ?? b.L + 14) * (1 - e);
+        b.bolt.position.copy(b.p0V).addScaledVector(b.dirV, -lift).add(sh);
         b.bolt.quaternion.copy(ill ? b.q : spin(b.q, -(1 - e) * 6 * Math.PI));
         if (b.nut) {
           b.nut.position.copy(b.p0V).addScaledVector(b.dirV, b.span + (ill ? b.nutIll : (12 + b.L * 0.3) * (1 - e)));
@@ -287,7 +330,10 @@ async function init(root) {
   function setView(v, instant) {
     const c = viewToCam(v);
     if (instant) { camera.position.copy(c.pos); controls.target.copy(c.target); controls.update(); camTween = null; return; }
-    camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: c.pos, t1: c.target, s: performance.now(), d: 900 };
+    const o = camera.position.clone().sub(controls.target), dist = o.length();
+    const from = { az: THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), el: THREE.MathUtils.radToDeg(Math.asin(o.y / dist)), dist, target: controls.target.toArray() };
+    const turn = THREE.MathUtils.euclideanModulo(v.az - from.az + 180, 360) - 180;          // shorter way round
+    camTween = { a: from, b: { ...v, az: from.az + turn }, s: performance.now(), d: 900 + 5 * Math.abs(turn) };
   }
   function viewAt(k) { return k >= STEPS.length ? FINAL_VIEW : STEPS[k].view; }
   function lerpView(a, b, t) {
@@ -299,7 +345,8 @@ async function init(root) {
   if (BATCH) {
     let i = 0;
     for (const item of BATCH.split(';')) {
-      const [k, p, mode] = item.split(','); pose(Math.min(+k, STEPS.length), +p, mode || 'anim'); setView(viewAt(+k), true);
+      const [k, p, mode, ...v] = item.split(','); pose(Math.min(+k, STEPS.length), +p, mode || 'anim');
+      setView(v.length === 6 ? { az: +v[0], el: +v[1], dist: +v[2], target: v.slice(3).map(Number) } : viewAt(+k), true);
       renderer.render(scene, camera);
       const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
       await fetch('/frame?i=' + (i++), { method: 'POST', body: blob });
@@ -332,7 +379,7 @@ async function init(root) {
   let cur = STEPS.length, prog = 1, playing = false, playAll = false, exploded = false, last = 0;
   function caption(k) {
     btns.forEach((b, i) => b.classList.toggle('is-active', i === k));
-    if (k >= STEPS.length) cap.innerHTML = '<strong>Finished gripper.</strong> The second finger is built in the same way (steps 2&ndash;7) and slides onto the other end of the rail, turned by 180&deg;. Drag to rotate, scroll to zoom; press a step number or <em>Play</em> to watch the sequence.';
+    if (k >= STEPS.length) cap.innerHTML = '<strong>Finished gripper.</strong> The second finger is built in the same way (steps 2&ndash;8) and slides onto the other end of the rail, turned by 180&deg;. Drag to rotate, scroll to zoom; press a step number or <em>Play</em> to watch the sequence.';
     else cap.innerHTML = `<strong>Step ${k + 1}. ${STEPS[k].title}.</strong> ${STEPS[k].text}`;
   }
   function go(k, animate, keepProg) {
@@ -366,7 +413,7 @@ async function init(root) {
     }
     if (camTween) {
       const t = easeIO(clamp01((now - camTween.s) / camTween.d));
-      camera.position.lerpVectors(camTween.p0, camTween.p1, t); controls.target.lerpVectors(camTween.t0, camTween.t1, t);
+      const c = viewToCam(lerpView(camTween.a, camTween.b, t)); camera.position.copy(c.pos); controls.target.copy(c.target);
       if (t >= 1) camTween = null;
     }
     controls.update(); renderer.render(scene, camera);
@@ -374,7 +421,7 @@ async function init(root) {
 
   // ---- video recording: every step, camera moving smoothly between the step views
   async function record() {
-    const fps = +(Q.get('fps') || 30), hold = 0.6, tr = 1.0;
+    const fps = +(Q.get('fps') || 30), hold = 0.6;
     let i = 0;
     const send = async () => {
       renderer.render(scene, camera);
@@ -384,7 +431,7 @@ async function init(root) {
     const frames = (sec) => Math.round(sec * fps);
     pose(0, 0); let prevV = STEPS[0].view;
     for (let k = 0; k <= STEPS.length; k++) {
-      const v = viewAt(k);
+      const v = viewAt(k), tr = Math.abs(v.az - prevV.az) > 100 ? 1.8 : 1.0;                 // timing also in twin/scripts/asm_video.py
       for (let f = 0; f < frames(tr); f++) { setView(lerpView(prevV, v, easeIO((f + 1) / frames(tr))), true); pose(k, 0); await send(); }
       {
         const n = frames(k < STEPS.length ? DUR : 2.2);
