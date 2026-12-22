@@ -24,7 +24,9 @@ The preview writes one PNG per scene to `tmp/film/`. The selected cut also goes 
 ## Sources and timing
 
 - Each video reference is an array of file path relative to `static/videos/`, source start time in seconds and playback speed. A 10-second scene at 2× consumes 20 seconds of footage. Check the source duration after changing a scene. No audio is mixed.
-- Image paths use `static/images/stiff/`. The presentation uses the original overview, logos and unaltered CAD renders from the Figure 1 project. References beginning with `@` use the PNGs under `art/`.
+- Image paths use `static/images/stiff/`. The presentation uses the original overview, logos and unaltered CAD renders from the Figure 1 project. References beginning with `@` use the files under `art/`, PNG unless the name has another extension.
 - `render.py` contains the shot layouts, typography, framing, motion, curve plotting and bar scaling. The renderer uses 1920 × 1080 frames at 30 fps. The crossfades occupy the first eleven frames of incoming scenes and do not change the total duration.
 - The force-deformation comparison reports the mean change relative to 0° across six angles. The model curves use the loading coefficients of the normal-force quadratic in the paper. The reported R² is for held-out intermediate angles.
-- Pull-out data are grouped by angle. Teleoperation means cover the four objects common to all three finger designs. Deployment footage shows individual examples and is not used to estimate success rates.
+- The force-time curves in `art/forces.json` were traced from the force graph in the paper because the recordings are not part of this repository. They follow the printed lines within about 0.06 N on average. The `grasp_20`, `grasp_30` and `grasp_40` photos come from the same graph.
+- Pull-out data are grouped by angle. Both angle ranges share one bar scale per quantity. Teleoperation means cover the four objects common to all three finger designs. Deployment footage shows individual examples and is not used to estimate success rates.
+- The success rates in `rates` come from the results table of the learning section (10 rollouts per object and finger, one training seed). The rigid average covers four objects. The `policy_*.jpg` photos are frames of the STIFF deployment clips.
