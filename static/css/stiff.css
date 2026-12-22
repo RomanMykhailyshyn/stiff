@@ -321,3 +321,5 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 @media (max-width: 639px) {
   #figure-1 figure { max-width: 440px; margin: 0 auto; }
 }
+
+.learning-diagram { width: 100%; max-width: 760px; height: auto; margin: 1.2rem auto .4rem; }
