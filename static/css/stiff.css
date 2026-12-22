@@ -39,6 +39,7 @@ body { color: #333; }
 .title-logo { width: 72px; height: 72px; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18)); }
 h2.publication-title { color: #3a3a3a; font-weight: 500; line-height: 1.35; }
 .publication-links .button[disabled] { background-color: #8a8a8a; border-color: transparent; }
+#twin .publication-links .button { max-width: 100%; height: auto; white-space: normal; }
 
 /* ---------- Sections ---------- */
 section.band { background: var(--band); }
@@ -253,35 +254,7 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 
 /* Project overview */
 #figure-1 .hero-body { padding-bottom: 0; }
-.overview {
-  display: grid;
-  grid-template-columns: minmax(0, 42fr) repeat(2, minmax(0, 29fr));
-  gap: 1.25rem 1rem;
-  text-align: center;
-  color: var(--muted);
-}
-.overview strong { display: block; font-size: 1.23rem; color: var(--ink); }
-.grasp-photo { grid-row: span 2; position: relative; background: #17171b; }
-.grasp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.grasp-photo div {
-  position: absolute; inset: auto 0 0; padding: 4rem 1.25rem 1rem;
-  text-align: left; color: white; background: linear-gradient(transparent, #101018f5 68%);
-}
-.grasp-photo strong { color: white; font-size: 1.4rem; line-height: 1.25; }
-.overview-media, .demo-strip { margin-bottom: .45rem; overflow: hidden; }
-.overview-media { aspect-ratio: 1.85; background: #f6f6fa; }
-.overview-media img { width: 100%; height: 100%; object-fit: cover; }
-.simulation img { transform: scale(1.62); transform-origin: 5% 58%; }
-.training { grid-column: span 2; }
-.demo-strip { display: flex; gap: 4px; }
-.demo-strip span {
-  flex: 1; aspect-ratio: 1.32;
-  background: url("../images/stiff/hri/sequence.jpg") 7% 2% / 355% 340% no-repeat;
-}
-.demo-strip span:nth-child(2) { background-position: 53% 50%; }
-.demo-strip span:last-child { background-position: 100% 98%; }
-@media (max-width: 900px) {
-  .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .6rem; font-size: .9rem; }
-  .grasp-photo { grid-column: span 2; aspect-ratio: 1; width: min(100%, 480px); margin: auto; }
-  .overview-item strong { font-size: 1rem; }
+#figure-1 img { display: block; height: auto; }
+@media (max-width: 639px) {
+  #figure-1 figure { max-width: 440px; margin: 0 auto; }
 }
