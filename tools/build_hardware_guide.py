@@ -133,7 +133,7 @@ def overview():
         ("Rigid parts", "Bambu Lab PLA for all 22 rigid pieces.", None),
         ("Friction tape", "3M Gripping Material TB641, cut into 12 strips.", "https://www.3m.com/3M/en_US/p/d/b40069682/"),
         ("Threaded inserts", "M3 heat-set inserts, including one per rail end block.", None),
-        ("Reused hardware", "Keep the M2.5 T-nuts from the ALOHA 1010 aluminum profile.", None),
+        ("Reused hardware", "Four M2.5 T-nuts from the ALOHA 1010 profile, for the back-wall holders.", None),
     ]
     for i, (name, detail, link) in enumerate(supplies):
         y = 279 + 26*i
@@ -148,7 +148,7 @@ def overview():
         ("Adapters to carriages", "8 × M3 × 12", "Carriage threads", "3"),
         ("Drive links", "2 × M3 × 10", "2 M3 nuts", "3"),
         ("Finger mounts", "4 × M3 × 20", "Mount threads", "4"),
-        ("Back-wall holders", "4 × M3 × 6", "Finger mounts", "7"),
+        ("Back-wall holders", "4 × M2.5 × 6", "4 M2.5 T-nuts", "7"),
         ("Lower fasteners", "4 × M2 × 10", "4 M2 nuts", "8"),
         ("Middle and upper fasteners", "8 × M2 × 8", "8 M2 nuts", "8"),
     ]
@@ -299,8 +299,8 @@ def build():
          "Slide holder A onto one end of the mount and holder B onto the other. Both holders should close the slots and support the back wall.",
          "1 holder A and 1 holder B per finger"),
         ("Tighten the holder bolts",
-         "Tighten one M3 bolt through the recess in each back-wall holder into the finger mount.",
-         "2 M3 bolts"),
+         "Slide one M2.5 T-nut into the slot at each end of the finger mount. Tighten an M2.5 bolt through the recess in each back-wall holder into its T-nut.",
+         "2 M2.5 bolts and 2 M2.5 T-nuts"),
         ("Connect the back walls",
          "Seat the lower pair in the holders. Fit the other two pairs in the middle and upper notches, clear of the ribs (101010). Only the lower pair attaches to the holders. Use two bolts and nuts per pair.",
          "6 M2 bolts and 6 M2 nuts"),
