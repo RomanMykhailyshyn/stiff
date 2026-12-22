@@ -45,14 +45,17 @@ The comparison includes the banana, box, can and pear. Operators applied the low
 00:01:58.200 --> 00:02:09.200
 Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states.
 
-00:02:09.200 --> 00:02:19.700
+00:02:09.200 --> 00:02:21.200
+During training, the encoder receives images, joint states and force. An auxiliary objective makes it predict the force. In deployment, only images and joint states remain and the decoder predicts the next actions.
+
+00:02:21.200 --> 00:02:31.700
 In the rigid-finger example, one end of the banana catches on the basket rim. The STIFF example shows a completed placement. These are individual trials.
 
-00:02:19.700 --> 00:02:30.200
+00:02:31.700 --> 00:02:42.200
 Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces.
 
-00:02:30.200 --> 00:02:39.200
+00:02:42.200 --> 00:02:51.200
 With STIFF, the learned policies succeeded in 98% of the rollouts, compared with 92% for the classic finger. The rigid fingers averaged 75% over four objects because they could not grasp the orange.
 
-00:02:39.200 --> 00:02:46.200
+00:02:51.200 --> 00:02:58.200
 STIFF preserved holding force under angular error and reduced peak loads in teleoperation. The project page includes the design, data plots and trial videos.
