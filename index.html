@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=learning1">
+  <link rel="stylesheet" href="static/css/stiff.css?v=sequences1">
 </head>
 
 <body>
@@ -682,6 +682,13 @@
               <div class="trial-list"></div>
             </div>
           </div>
+          <section id="trial-analysis" aria-labelledby="analysis-title" hidden>
+            <p class="analysis-trial"></p>
+            <h5 class="title is-5" id="analysis-title"></h5>
+            <p class="sequence-hint">Select a frame to pause the corresponding trial at that moment.</p>
+            <ol class="trial-frames"></ol>
+            <p class="trial-explanation"></p>
+          </section>
         </div>
       </div>
     </div>
@@ -807,7 +814,7 @@
     </div>
   </footer>
 
-  <script src="static/js/learning.js?v=silent"></script>
+  <script src="static/js/learning.js?v=sequences1"></script>
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="static/js/twin3d.js?v=frame2"></script>
