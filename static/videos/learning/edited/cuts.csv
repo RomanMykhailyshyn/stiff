@@ -1,0 +1,49 @@
+Clip,Source,Start_s,End_s,Luma_linear,Luma_cubic,Chroma_scale,Notes
+Classic_banana_1.mp4,Classic_banana_1.MOV,33.5,46,0.85,0.1,0.96,
+Classic_banana_2.mp4,Classic_banana_2.MOV,11.65,23.7,0.85,0.1,0.96,
+Classic_banana_3.mp4,Classic_banana_3.MOV,25.9,38.2,0.85,0.1,0.96,
+Classic_box_1.mp4,Classic_box_1.MOV,1.65,15.5,0.77,0.16,0.93,
+Classic_box_2.mp4,Classic_box_2.MOV,0,11.5,0.77,0.16,0.93,Source begins with arm already moving
+Classic_box_3.mp4,Classic_box_3.MOV,3.6,16.6,0.77,0.16,0.93,
+Classic_can_1.mp4,Classic_can_1.MOV,1.05,14.3,0.77,0.16,0.93,
+Classic_can_2.mp4,Classic_can_2.MOV,2.6,15.6,0.77,0.16,0.93,
+Classic_can_3.mp4,Classic_can_3.MOV,5.4,18.8,0.77,0.16,0.93,Can placed in basket
+Classic_can_4.mp4,Classic_can_3.MOV,142.0,155.7,0.77,0.16,0.93,Can placed in basket
+Classic_orange_3.mp4,Classic_can_3.MOV,516.9,533.4,0.77,0.16,0.93,Orange placed in basket
+Classic_orange_fail_1.mp4,Classic_can_3.MOV,567.0,584.0,0.77,0.16,0.93,Orange dropped outside basket
+Classic_orange_1.mp4,Classic_orange_1.MOV,0.55,14.1,0.77,0.16,0.93,
+Classic_orange_2.mp4,Classic_orange_2.MOV,0.1,12.5,0.77,0.16,0.93,
+Classic_orange_4.mp4,Classic_orange_end_fail.MOV,1.9,18.0,0.77,0.16,0.93,Orange placed in basket
+Classic_orange_5.mp4,Classic_orange_end_fail.MOV,55.5,72.6,0.77,0.16,0.93,Orange placed in basket
+Classic_orange_fail_2.mp4,Classic_orange_end_fail.MOV,326.7,344.2,0.77,0.16,0.93,Orange dropped outside basket
+Classic_pear_1.mp4,Classic_pear_1.MOV,2,15.9,0.77,0.16,0.93,
+Classic_pear_2.mp4,Classic_pear_2.MOV,0.6,14.3,0.77,0.16,0.93,
+Classic_pear_3.mp4,Classic_pear_3.MOV,1.65,14.9,0.77,0.16,0.93,
+Rigid_banana_1.mp4,Rigid_banana_1.MOV,1.1,17,0.72,0.2,0.93,
+Rigid_banana_2.mp4,Rigid_banana_2.MOV,3.15,19,0.72,0.2,0.93,
+Rigid_banana_fail_1.mp4,Rigid_banana_fail_1.MOV,4.1,21.4,0.72,0.2,0.93,Banana falls outside basket
+Rigid_box_1.mp4,Rigid_box_1.MOV,3.25,19.2,0.72,0.2,0.93,
+Rigid_box_fail_1.mp4,Rigid_box_fail_1.MOV,0,17.4,0.72,0.2,0.93,Box remains outside basket
+Rigid_box_fail_2.mp4,Rigid_box_fail_2.MOV,2.3,19.1,0.72,0.2,0.93,Box remains outside basket
+Rigid_can_1.mp4,Rigid_can_1.MOV,4.1,19.45,0.72,0.2,0.93,
+Rigid_can_2.mp4,Rigid_can_2.MOV,3.7,19.9,0.72,0.2,0.93,
+Rigid_can_release_problem_1.mp4,Rigid_can_releasproblem_1.MOV,3.05,18.9,0.72,0.2,0.93,Release issue; can ends up in basket
+Rigid_pear_1.mp4,Rigid_pear_1.MOV,3.3,20.1,0.72,0.2,0.93,
+Rigid_pear_2.mp4,Rigid_pear_2.MOV,4.6,19.15,0.72,0.2,0.93,
+Rigid_pear_fail_1.mp4,Rigid_pear_fail_1.MOV,1.85,17.6,0.72,0.2,0.93,Pear falls outside basket
+Rigid_realbanana_1.mp4,Rigid_realbanana_1.MOV,7.05,21.7,0.72,0.2,0.93,
+Sectional_banana_1.mp4,Sectional_banana_1.MOV,3.65,17.25,0.72,0.2,0.93,
+Sectional_banana_2.mp4,Sectional_banana_2.MOV,24.6,40.4,0.77,0.16,0.93,
+Sectional_banana_3.mp4,Sectional_banana_3.MOV,2.2,17.95,0.72,0.2,0.93,
+Sectional_box_1.mp4,Sectional_box_1.MOV,3.15,18.9,0.72,0.2,0.93,
+Sectional_box_2.mp4,Sectional_box_2.MOV,3.3,19.4,0.72,0.2,0.93,
+Sectional_box_3.mp4,Sectional_box_3.MOV,4.15,19.6,0.72,0.2,0.93,
+Sectional_can_1.mp4,Sectional_can_1.MOV,2.85,20.3,0.72,0.2,0.93,
+Sectional_can_2.mp4,Sectional_can_2.MOV,3,19.7,0.72,0.2,0.93,
+Sectional_can_3.mp4,Sectional_can_3.MOV,3.65,21.6,0.72,0.2,0.93,
+Sectional_orange_1.mp4,Sectional_orange_1.MOV,2.55,19.2,0.72,0.2,0.93,
+Sectional_orange_2.mp4,Sectional_orange_2.MOV,2.75,19.7,0.72,0.2,0.93,
+Sectional_orange_3.mp4,Sectional_orange_3.MOV,1.5,17.85,0.72,0.2,0.93,
+Sectional_pear_1.mp4,Sectional_pear_1.MOV,3.1,19.5,0.72,0.2,0.93,
+Sectional_pear_2.mp4,Sectional_pear_2.MOV,4.05,19.6,0.72,0.2,0.93,
+Sectional_pear_3.mp4,Sectional_pear_3.MOV,3.45,18.25,0.72,0.2,0.93,
