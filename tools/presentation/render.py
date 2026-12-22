@@ -1,6 +1,7 @@
 """Render the STIFF academic video. See README.md for sources and editing."""
 
 import argparse
+from bisect import bisect_right
 import json
 import math
 import os
@@ -24,6 +25,8 @@ INK, GREY, BLUE = 0xff14293C, 0xff40566A, 0xff146389
 ORANGE, RUST, TEAL = 0xffEE6217, 0xffBC480D, 0xff087D7C
 LINE, SNOW, WHITE, NIGHT = 0xffD5DFE6, 0xffEDF2F6, 0xffFFFFFF, 0xff0E2030
 WARM, PALE = 0xffFF8E4C, 0xffBECDD9
+TILT = {0: 0xff1F1F1F, 10: 0xff8B0003, 20: 0xffB55E01, 30: 0xff006401, 40: 0xff01008A,
+        50: 0xff4B0081}  # line colors of the force graph in the paper
 XY = sk.Rect.MakeXYWH
 FILTER = sk.SamplingOptions(sk.FilterMode.kLinear)
 FONT_PATH = Path(os.getenv("STIFF_FONTS", "C:/Windows/Fonts"))
@@ -37,6 +40,10 @@ def clamp(x):
     return min(1, max(0, x))
 
 
+def faded(color, alpha):
+    return round(255*clamp(alpha)) << 24 | color & 0xffffff
+
+
 def smooth(x):
     x = clamp(x)
     return x*x*(3-2*x)
@@ -46,10 +53,15 @@ def ease(t, start=0, length=.65):
     return smooth((t-start)/length)
 
 
+@lru_cache
+def table(name):
+    return json.loads((HERE / "art" / name).read_text(encoding="utf8"))
+
+
 @lru_cache(maxsize=64)
 def image(name):
     if name.startswith("@"):
-        path = HERE / "art" / (name[1:] + ".png")
+        path = HERE / "art" / (name[1:] if "." in name else name[1:] + ".png")
     elif "/" in name:
         path = ART / "stiff" / name
     else:
@@ -283,33 +295,107 @@ class Frame:
             self.txt(label, x+211, 812, 39, 2, INK if a > .5 else GREY, .5)
         self.txt(d["note"], W/2, 974, 36, 1, GREY, .5)
 
-    def bars(self, chart, labels, x, top, w, dy, t, *, dark=False):
+    def forces(self, d, t):
+        self.chapter(d)
+        x, y, w, h = 181, 868, 960, 560
+        now = 2.45*clamp((t-.5)/6.2)  # seconds on the time axis
+        across, up = lambda s: x+w*s/2.5, lambda f: y-h*f/80
+        self.txt("Force (N)", x, 274, 33, 1, GREY)
+        for tick in range(0, 81, 20):
+            self.line(x, up(tick), x+w, up(tick))
+            self.txt(tick, x-27, up(tick)+10, 28, 1, GREY, 1)
+        for tick in range(6):
+            self.txt(f"{tick/2:.1f}", across(tick/2), y+44, 28, 1, GREY, .5)
+        self.txt("Time (s)", x+w, y+118, 33, 1, GREY, 1)
+        for name, start, end in d["phases"]:
+            col = ORANGE if now > start else 0xffA9B7C2
+            for u in (start, end):
+                self.line(across(u), y+62, across(u), y+76, col, 4)
+            self.line(across(start), y+76, across(end), y+76, col, 4)
+            self.txt(name, across((start+end)/2), y+118, 33, 1, INK if now > start else GREY, .5)
+
+        curves = [(kind, int(angle), c["t"], c["F"]) for kind in ("gripping", "holding")
+                  for angle, c in table(d["data"])[kind].items()]
+        tips = {}
+        for kind, angle, times, values in curves:
+            n = bisect_right(times, now)
+            if 0 < n < len(times):
+                part = (now-times[n-1])/(times[n]-times[n-1])
+                tips[kind, angle] = values[n-1]+(values[n]-values[n-1])*part
+        if tips:
+            self.line(across(now), y, across(now), up(max(tips.values())), 0xff8494A2)
+
+        solid = sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=7,
+                         StrokeJoin=sk.Paint.kRound_Join, Color=INK)
+        dashed = sk.Paint(solid)
+        dashed.setStrokeWidth(4)
+        dashed.setPathEffect(sk.DashPathEffect.Make([15, 9], 0))
+        for i, (name, paint) in enumerate((("Holding force", solid), ("Gripping force", dashed))):
+            self.c.drawPath(sk.Path().moveTo(x+30, 336+49*i).lineTo(x+112, 336+49*i), paint)
+            self.txt(name, x+132, 347+49*i, 31, 1, INK)
+        for kind, angle, times, values in curves:
+            col, holding = TILT[angle], kind == "holding"
+            paint, tip = solid if holding else dashed, tips.get((kind, angle))
+            path = sk.Path().moveTo(across(times[0]), up(values[0]))
+            for s, f in zip(times[1:bisect_right(times, now)], values[1:]):
+                path.lineTo(across(s), up(f))
+            if tip is not None:
+                path.lineTo(across(now), up(tip))
+            paint.setColor(faded(col, 1 if holding else .72))
+            self.c.drawPath(path, paint)
+            if tip is not None:
+                self.dot(across(now), up(tip), 9 if holding else 6, col)
+            peak = max(values)
+            start = times[values.index(peak)]
+            if holding and now > start:
+                a = clamp((now-start)/.16)
+                self.line(across(start), up(peak), across(2.33), up(peak), faded(col, .5*a))
+                self.txt(f"{angle}°", across(2.35), up(peak)+11, 33, 2, faded(col, a))
+
+        for i, (angle, photo) in enumerate(d["images"]):
+            v, a = 264+206*i, .22+.78*ease(t, 1.9+.35*i, .6)
+            self.picture(photo, 1288, v, 540, 192, cover=True, alpha=a)
+            self.rect(1288, v+142, 92, 50, faded(TILT[angle], a))
+            self.txt(f"{angle}°", 1336, v+179, 33, 2, WHITE, .5)
+        self.txt(d["note"], 1828, y+118, 31, 1, GREY, 1)
+
+    def bars(self, chart, labels, x, top, w, dy, t):
         name, unit, values = chart
-        fg, sub = (WHITE, PALE) if dark else (INK, GREY)
-        self.txt(name + " (" + unit + ")", x, top, 38, 2, fg)
+        self.txt(name + " (" + unit + ")", x, top, 38, 2, INK)
         for i, (label, val) in enumerate(zip(labels, values)):
             y = top + 66 + i*dy
             highlight = label == "STIFF"
-            col = ORANGE if highlight else (0xff88A8BC if dark else 0xff6489A1)
-            self.txt(label, x, y+11, 31, 2 if highlight else 1, fg if highlight else sub)
-            bx = x + (262 if "mm" in labels[0] else 142)
+            self.txt(label, x, y+11, 31, 2 if highlight else 1, INK if highlight else GREY)
+            bx = x + 142
             length = (x+w-bx-133)*val/max(values)*ease(t, i*.12, 1.05)
-            self.rect(bx, y-19, length, 38, col)
+            self.rect(bx, y-19, length, 38, ORANGE if highlight else 0xff6489A1)
             if t >= i*.12+1.02:
-                self.txt(f"{val:.2f}", bx+16+length, y+11, 32, 2, fg)
+                self.txt(f"{val:.2f}", bx+16+length, y+11, 32, 2, INK)
 
     def results(self, d, t):
         self.c.clear(NIGHT)
         self.chapter(d, dark=True)
-        self.txt(d["note"], 92, 264, 38, 1, WARM)
-        if d["id"] == "torque":
-            for i, photo in enumerate(d["images"]):
-                self.picture(photo, 92+i*885, 328, 846, 298, cover=True, crop=(0, 83, 600, 301))
-            top, dy = 737, 100
-        else:
-            top, dy = 394, 120
-        for i, chart in enumerate(d["charts"]):
-            self.bars(chart, d["labels"], 92+i*885, top, 843, dy, t-.3*i, dark=True)
+        rows = [(692+75*i, name, name == "STIFF") for i, name in enumerate(d["labels"])]
+        self.rect(68, rows[-1][0]-36, 1784, 72, 0xff1A3245)
+        self.txt("Finger", 92, 645, 28, 1, PALE)
+        for y, name, stiff in rows:
+            self.txt(name, 92, y+11, 30, 2 if stiff else 1, WHITE if stiff else PALE)
+        for n, part in enumerate(d["ranges"]):
+            x, s = 330+777*n, t-.3-3.4*n
+            a = ease(s, 0, .6)
+            self.picture(part["photo"], x, 230, 721, 250, cover=True, alpha=.2+.8*a)
+            self.txt(part["angles"], x, 539, 42, 2, faded(WARM, .35+.65*a))
+            self.txt(part["text"], x, 585, 28, 1, faded(WHITE, a))
+            for i, name in enumerate(d["charts"]):
+                u = x+371*i
+                top = max(max(p["values"][i]) for p in d["ranges"])  # one scale for both ranges
+                self.txt(name, u, 645, 28, 1, faded(PALE, .35+.65*a))
+                for j, (y, _, stiff) in enumerate(rows):
+                    val, start = part["values"][i][j], .45+.3*i+.1*j
+                    length = 238*val/top*ease(s, start, 1)
+                    self.rect(u, y-18, length, 36, ORANGE if stiff else 0xff88A8BC)
+                    if s >= start+.97:
+                        self.txt(f"{val:.2f}", u+13+length, y+11, 30, 2, WHITE)
 
     def teleoperation(self, d, t):
         self.chapter(d, header=False)
@@ -362,6 +448,34 @@ class Frame:
             if "outcomes" in d and t > d["seconds"]*.76:
                 self.txt(d["outcomes"][i], x+w/2, 994, 37, 1, GREY, .5)
 
+    def rates(self, d, t):
+        self.c.clear(NIGHT)
+        self.chapter(d, dark=True)
+        rows = [(686+94*i, name, name == "STIFF") for i, name in enumerate(d["labels"])]
+        self.rect(68, rows[-1][0]-45, 1784, 90, 0xff1A3245)
+        for y, name, stiff in rows:
+            self.txt(name, 92, y+12, 35, 2 if stiff else 1, WHITE if stiff else PALE)
+        for n, (name, photo, values) in enumerate(d["objects"]):
+            x, s = 262+257*n + (30 if photo is None else 0), t-.3-.5*n
+            a = ease(s, 0, .6)
+            if photo:
+                self.picture(photo, x, 240, 234, 270, cover=True, alpha=.2+.8*a)
+            else:
+                self.line(x-28, 240, x-28, 925, 0xff39536A)
+                self.txt(f"{values[-1]}%", x-4, 418, 122, 2, faded(WARM, a))
+                self.txt("STIFF", x, 480, 36, 2, faded(WHITE, a))
+            self.txt(name, x, 573, 36, 2, faded(WHITE, .35+.65*a))
+            for i, (y, _, stiff) in enumerate(rows):
+                start = .35+.12*i
+                if values[i] is None:
+                    self.txt("N/A", x, y+12, 33, 1, faded(PALE, ease(s, start, .5)))
+                    continue
+                length = 126*values[i]/100*ease(s, start, 1)
+                self.rect(x, y-22, length, 44, ORANGE if stiff else 0xff88A8BC)
+                if s >= start+.97:
+                    self.txt(f"{values[i]}%", x+12+length, y+12, 33, 2, WHITE)
+        self.txt(d["note"], 92, 1000, 32, 1, PALE)
+
     def close(self, d, t):
         self.picture("stiff_logo.png", 88, 105, 112, 112)
         self.txt("STIFF", 220, 193, 90, 2)
@@ -375,7 +489,7 @@ class Frame:
     def draw(self, d, t, streams):
         self.c.clear(WHITE)
         self.media = [stream.frame() for stream in streams]
-        style = {"torque":"results", "tilt":"results", "banana":"examples", "trials":"examples"}
+        style = {"banana":"examples", "trials":"examples"}
         getattr(self, style.get(d["id"], d["id"]))(d, t)
 
 
