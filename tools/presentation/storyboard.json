@@ -122,6 +122,18 @@
       "caption": "Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states."
     },
     {
+      "id": "network", "seconds": 12, "chapter": "Robot learning",
+      "heading": "Force guides training, not deployment",
+      "images": ["@act_photos", "@act_arm", "@act_object"],
+      "inputs": ["Images", "Joint states", "Force"],
+      "note": "training only",
+      "blocks": ["State-force encoder", "Action decoder", "Auxiliary objective"],
+      "outputs": ["Predicted action", "Predicted force"],
+      "phases": ["Training", "Deployment"],
+      "switch": 8,
+      "caption": "During training, the encoder receives images, joint states and force. An auxiliary objective makes it predict the force. In deployment, only images and joint states remain and the decoder predicts the next actions."
+    },
+    {
       "id": "banana", "seconds": 10.5, "chapter": "Robot learning",
       "heading": "Two autonomous attempts with the banana",
       "videos": [["learning/edited/Rigid_banana_fail_1.mp4", 1.7, 1], ["learning/edited/Sectional_banana_1.mp4", 1.4, 1]],
