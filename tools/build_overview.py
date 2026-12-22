@@ -2,7 +2,8 @@
 
 Run python tools/build_overview.py with ReportLab, NumPy and PyMuPDF on
 Windows with Segoe UI. The three original illustrations (q1.png, m2.png
-and object.png) come from twin/results/figure1/.
+and object.png) come from twin/results/figure1/, the learning renders from
+twin/results/learning_fig/.
 Like the paper figures, the source datasets live outside Git, under twin/.
 """
 
@@ -16,6 +17,8 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
+
+from build_learning_diagram import Diagram
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "twin/results"
@@ -173,29 +176,55 @@ class Overview:
         ])
 
     def learning(self, compact):
-        steps = [("Demonstrations", "Images, joint states and forces"),
-                 ("ACT training", "Predict actions and forces"),
-                 ("Deployment", "Images and joint states only")]
+        """Short form of the ACT diagram (build_learning_diagram.py) with the same renders."""
+        art = Diagram(self.page)
+
+        def label(x, y, title, detail=None):
+            self.text(x, y, title, 23, "semibold", align="center")
+            if detail:
+                self.text(x, y+27, detail, 21, "regular", SUB, "center")
+
+        def scaled(draw, x, y, factor):
+            self.page.saveState()
+            self.page.translate(x, -y)
+            self.page.scale(factor, factor)
+            draw(0, 0)
+            self.page.restoreState()
+
+        def inputs(xs, y, base):
+            scaled(art.photos, xs[0], y, .70)
+            art.render("arm", xs[1], y, 122)
+            art.render("object", xs[2], y, 126)
+            label(xs[0], base, "Images")
+            label(xs[1], base, "Joint states")
+            label(xs[2], base, "Force", "training only")
+
         if compact:
             self.text(240, 38, "Learning", 30, "bold", align="center")
-            x, y, size = 18, 78, 220
-            for i, (title, detail) in enumerate(steps):
-                baseline = 352 + 139*i
-                self.text(240, baseline, title, 26, "semibold", align="center")
-                self.text(240, baseline+35, detail, 23, "regular", SUB, "center")
-                if i < 2:
-                    self.arrow(240, baseline+59, 0, 27, 4)
+            inputs((88, 240, 398), 122, 208)
+            art.flow((88, 222, 88, 262, 200, 236, 200, 272), color=BLUE, width=4.5, size=.78)
+            art.flow((240, 222, 240, 240, 240, 254, 240, 264), color=BLUE, width=4.5, size=.78)
+            art.flow((398, 250, 398, 274, 280, 246, 280, 272), color=ORANGE, width=4.5, dash=[.1, 9], size=.78)
+            art.render("encoder", 240, 372, 146)
+            self.text(330, 382, "ACT policy", 23, "semibold")
+            art.flow((190, 446, 190, 478, 112, 462, 112, 494), color=BLUE, width=4.5, size=.78)
+            art.flow((290, 446, 290, 478, 368, 462, 368, 494), color=ORANGE, width=4.5, size=.78)
+            scaled(lambda x, y: art.action(x, y, arrow=False), 114, 571, .86)
+            scaled(art.force, 368, 582, .86)
+            label(112, 677, "Predicted action")
+            label(368, 677, "Predicted force")
         else:
             self.line([(17, 0), (1423, 0)])
-            self.text(17, 85, "Learning", 30, "bold")
-            x, y, size = 171, 18, 112
-            for center, (title, detail) in zip((566, 928, 1282), steps):
-                self.text(center, 68, title, 26, "semibold", align="center")
-                self.text(center, 102, detail, 21, "regular", SUB, "center")
-            for start in (740, 1084):
-                self.arrow(start, 78, 36, 0, 4)
-        for i, fruit in enumerate(("pear", "orange")):
-            self.page.drawImage(str(TEASER / (fruit + ".jpg")), x+i*(size+4), -y-size, size, size)
+            self.text(17, 100, "Learning", 30, "bold")
+            inputs((258, 432, 606), 86, 172)
+            for start in (706, 906):
+                self.arrow(start, 90, 36, 0, 4)
+            art.render("encoder", 826, 86, 114)
+            label(826, 172, "ACT policy")
+            scaled(art.action, 1060, 76, .77)
+            scaled(art.force, 1318, 86, .82)
+            label(1056, 172, "Predicted action")
+            label(1318, 172, "Predicted force")
 
     def render(self, columns, curves, filename, pixels):
         drawings = (self.grasp, lambda: self.twin(*curves), self.objects,
@@ -221,6 +250,6 @@ if __name__ == "__main__":
     for name, font in [("regular", "segoeui"), ("semibold", "seguisb"), ("bold", "segoeuib")]:
         pdfmetrics.registerFont(TTFont(name, f"C:/Windows/Fonts/{font}.ttf"))
     curves = load_curves()
-    Overview(1440, 856).render(3, curves, "figure1.png", 2880)
+    Overview(1440, 926).render(3, curves, "figure1.png", 2880)
     Overview(960, 1400).render(2, curves, "figure1-tablet.jpg", 1920)
     Overview(480, 2820).render(1, curves, "figure1-mobile.jpg", 864)
