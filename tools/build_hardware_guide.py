@@ -232,8 +232,8 @@ def assembly_page(number, title, intro, steps, bottom):
 
 
 def dataset_objects():
-    header(5, "Dataset objects", "Instrumented YCB objects")
-    text(L, 73, "Instrumented YCB objects", 23, True)
+    header(5, "Dataset objects", "Sensorized YCB objects")
+    text(L, 73, "Sensorized YCB objects", 23, True)
     paragraph(L, 112, R-L, "The STIFF dataset uses five modified Yale-CMU-Berkeley (YCB) objects. "
               "Each holds a 6-DoF force/torque sensor between two halves using a replaceable adapter.", 10.5, 15)
     pdf.drawImage(str(IMAGES / "hri/objects.jpg"), L, H-322, R-L, 173, preserveAspectRatio=True)
@@ -268,7 +268,7 @@ def build():
     GUIDE.parent.mkdir(exist_ok=True, parents=True)
     pdf = Canvas(str(GUIDE), pagesize=A4, pageCompression=1)
     pdf.setCreator("STIFF hardware documentation")
-    pdf.setTitle("STIFF hardware guide | ALOHA gripper and instrumented YCB objects")
+    pdf.setTitle("STIFF hardware guide | ALOHA gripper and sensorized YCB objects")
     pdf.setAuthor("STIFF authors")
     pdf.setSubject("Build two six-section STIFF fingers and fit a force/torque sensor inside modified YCB objects")
     overview()
