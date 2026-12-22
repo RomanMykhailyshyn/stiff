@@ -9,7 +9,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
-const DATA_V = 5;                                              // raise together with ?v= in hardware.html when asm.json/.bin change
+const DATA_V = 6;                                              // raise together with ?v= in hardware.html when asm.json/.bin change
 const Q = new URLSearchParams(location.search);
 const BATCH = Q.get('batch');                                  // "k,p,mode[,az,el,dist,x,y,z];..." -> POST /frame?i=n
 const SHOT = Q.has('shot') || !!BATCH, RECORD = Q.has('record');
@@ -52,8 +52,8 @@ const STEPS = [
     parts: [['NAUO15', [-45, 0, 0]], ['NAUO9', [45, 0, 0]]],
     view: { az: 22, el: 16, dist: 330, target: [8, 86, 34] } },
   { title: 'Holder bolts',
-    text: 'Tighten one M3 bolt through the recess in each back-wall holder into the finger mount.',
-    parts: [], lift: 34,                                        // bolts only
+    text: 'Slide one M2.5 T-nut from the ALOHA gripper into the slot at each end of the finger mount. Tighten an M2.5 bolt through the recess in each back-wall holder into its T-nut.',
+    parts: [], lift: 34,                                        // bolts and T-nuts only
     bolts: b => b.parts.includes('hold') || b.parts.includes('hold_1'),
     view: { az: 180, el: 42, dist: 212, target: [8.563, 82, 28] } },
   { title: 'Section fasteners',
@@ -89,7 +89,7 @@ function materialFor(product, i, M) {
 }
 
 // ---------------------------------------------------------------- bolts
-const ISO = { 2: { k: 2, dk: 3.8, s: 1.5, nut: 4, m: 1.6 }, 3: { k: 3, dk: 5.5, s: 2.5, nut: 5.5, m: 2.4 },
+const ISO = { 2: { k: 2, dk: 3.8, s: 1.5, nut: 4, m: 1.6 }, 2.5: { k: 2.5, dk: 4.5, s: 2, nut: 5, m: 2 }, 3: { k: 3, dk: 5.5, s: 2.5, nut: 5.5, m: 2.4 },
               4: { k: 4, dk: 7, s: 3, nut: 7, m: 3.2 } };
 function boltMeshes(b, M) {
   const iso = ISO[b.d], r = b.d / 2, c = 0.12 * b.d;
@@ -129,6 +129,15 @@ function insertMesh(M) {
   const ins = new THREE.Group();
   ins.add(ring(0, 1.8, 22, 2.55, 2.25), ring(1.8, 2.5, 22, 2.1, 2.1), ring(2.5, 4.2, 22, 2.55, 2.25), ring(4.2, INSERT_L, 22, 2.1, 2.1));
   return ins;
+}
+
+// M2.5 T-nut for the 1010 slot: 6 mm long along x, axis +y, top face at y = 0
+function tnutMesh(M) {
+  const sh = new THREE.Shape();
+  [[-2.75, 0], [2.75, 0], [2.75, 0.5], [1.3, 2], [-1.3, 2], [-2.75, 0.5]].forEach(([z, y], i) => i ? sh.lineTo(z, y) : sh.moveTo(z, y));
+  const body = new THREE.ExtrudeGeometry(sh, { depth: 6, bevelEnabled: false }); body.translate(0, 0, -3); body.rotateY(Math.PI / 2);
+  const hole = new THREE.CircleGeometry(1.25, 24); hole.rotateX(Math.PI / 2); hole.translate(0, -0.02, 0);
+  const g = new THREE.Group(); g.add(new THREE.Mesh(body, M.steelDark), new THREE.Mesh(hole, M.socket)); return g;
 }
 
 // ---------------------------------------------------------------- helpers
@@ -203,7 +212,15 @@ async function init(root) {
     if (nut) { nut.quaternion.copy(q); nut.castShadow = true; scene.add(nut); }
     const ins = b.insert && b.parts.includes('base_con') ? insertMesh(M) : null;
     if (ins) { ins.quaternion.copy(q); ins.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(ins); }
-    return { ...b, bolt, nut, ins, dirV: dir, p0V: p0, q, step: -1 };
+    let tn = null;
+    if (b.tnut) {                                          // slides in along x from the nearer end of the mount
+      const ex = new THREE.Vector3(1, 0, 0), mount = Object.values(parts).find(p => p.product.startsWith('finger_adapt'));
+      tn = { mesh: tnutMesh(M), home: new THREE.Vector3(...b.tnut), mount };
+      tn.q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(ex, dir, ex.clone().cross(dir)));
+      tn.out = ex.clone().multiplyScalar(p0.x > (mount.bbox[0] + mount.bbox[3]) / 2 ? 1 : -1);
+      tn.mesh.quaternion.copy(tn.q); tn.mesh.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(tn.mesh);
+    }
+    return { ...b, bolt, nut, ins, tn, dirV: dir, p0V: p0, q, step: -1 };
   });
   STEPS.forEach((s, k) => { if (s.bolts) bolts.forEach(b => { if (b.step < 0 && s.bolts(b)) b.step = k; }); });
 
@@ -225,6 +242,7 @@ async function init(root) {
   bolts.forEach(b => {
     if (b.parts.includes('base_con')) return;
     const c = b.bolt.clone(); c.position.copy(b.p0V); c.quaternion.copy(b.q); c.visible = true; twin.add(c);
+    if (b.tn) { const n = b.tn.mesh.clone(); n.position.copy(b.tn.home); n.visible = true; twin.add(n); }
     if (b.nut) { const n = b.nut.clone(); n.position.copy(b.p0V).addScaledVector(b.dirV, b.span); n.quaternion.copy(b.q); n.visible = true; twin.add(n); }
   });
   const twinPivot = new THREE.Group(); twinPivot.add(twin); scene.add(twinPivot);
@@ -239,6 +257,7 @@ async function init(root) {
   // ---- illustration pose: parts pulled out just far enough for a clear gap, an arrow in the gap,
   //      bolts hovering on a dashed line through their holes (step images and the exploded view)
   const ARROW = new THREE.MeshStandardMaterial({ color: 0x2f6fd6, roughness: 0.45, metalness: 0.0 });
+  const TNUT_OUT = 24;
   const DASH = new THREE.LineDashedMaterial({ color: 0x5b6470, dashSize: 2.2, gapSize: 1.6 });
   function arrowMesh(a, b) {
     const d = b.clone().sub(a), L = d.length(), head = Math.min(7, L * 0.45);
@@ -271,9 +290,20 @@ async function init(root) {
         b.shift = home ? home.ill : null;
         b.arrow = arrowMesh(b.p0V.clone().addScaledVector(b.dirV, b.L + 3 - b.liftIll), b.p0V.clone().addScaledVector(b.dirV, -8));
         b.arrow0 = b.arrow.position.clone();
+        if (b.tn) {
+          const mount = STEPS.flatMap(o => o.items).find(it => it.part === b.tn.mount);
+          b.tn.shift = mount ? mount.ill : null;
+          b.tn.arrow = arrowMesh(b.tn.home.clone().addScaledVector(b.tn.out, TNUT_OUT - 4), b.tn.home.clone().addScaledVector(b.tn.out, 6.5));
+          b.tn.arrow0 = b.tn.arrow.position.clone();
+        }
       }
     });
   });
+  function poseTnut(b, ill, exploded, t) {               // t: 0 = outside the slot, 1 = under the bolt
+    const n = b.tn, sh = exploded && n.shift ? n.shift : ZERO;
+    n.mesh.visible = t >= 0; n.arrow.visible = ill; n.arrow.position.copy(n.arrow0).add(sh);
+    n.mesh.position.copy(n.home).addScaledVector(n.out, TNUT_OUT * (1 - easeIO(Math.max(0, t)))).add(sh);
+  }
   const spin = (q, axisAngle) => q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), axisAngle));
 
   // ---- pose: step k at progress p (0 = exploded, 1 = assembled); steps after k hidden
@@ -304,10 +334,11 @@ async function init(root) {
           b.ins.visible = ti >= 0;
           b.ins.position.copy(b.p0V).addScaledVector(b.dirV, b.span - (ill ? INSERT_L + 7 : 14 * (1 - easeIO(ti))));
         }
+        if (b.tn) poseTnut(b, ill, mode === 'exploded', ill ? 0 : i < k ? 1 : i > k ? -1 : clamp01(p / 0.3));
         let t;
         if (ill) t = 0; else if (i < k) t = 1; else if (i > k) t = -1;
         else {
-          const u = nb > 1 ? j / (nb - 1) : 0, t0 = n ? 0.52 + 0.2 * u : 0.22 + 0.2 * u, t1 = t0 + (n ? 0.27 : 0.5);
+          const u = nb > 1 ? j / (nb - 1) : 0, t0 = n ? 0.52 + 0.2 * u : 0.34 + 0.12 * u, t1 = t0 + (n ? 0.27 : 0.5);
           t = clamp01((p - t0) / (t1 - t0)); if (p < t0) t = -1;
         }
         b.bolt.visible = t >= 0; if (b.nut) b.nut.visible = b.bolt.visible;
