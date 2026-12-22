@@ -54,7 +54,7 @@
       for (const take of takes) {
         const result = typeof take === 'number' ? 'Success ' + take :
           take.startsWith('fail_') ? 'Failure ' + take.split('_')[1] : 'Release issue';
-        const src = './static/videos/learning/edited/' + design + '_' + key + '_' + take + '.mp4';
+        const src = './static/videos/learning/edited/' + design + '_' + key + '_' + take + '.mp4?v=silent';
         const description = [designs[design], object, result].join(' · ');
         group.append(button(result, b => play(b, src, description)));
       }
