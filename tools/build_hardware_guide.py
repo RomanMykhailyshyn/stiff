@@ -125,7 +125,7 @@ def overview():
     paragraph(L, 155, 282, "Retrofit one ALOHA gripper with two six-section Fin-Ray fingers on a shared steel rail.", 11, 16)
     text(L, 200, "Gripper CAD (ZIP)", 10, True, RED, url=WEB+"static/cad/STIFF_CAD.zip")
     text(L+122, 200, "Object models (ZIP)", 10, True, RED, url=WEB+"static/cad/STIFF_Objects.zip")
-    photo("assembly/step_8.jpg", R-234, 76, 234)
+    photo("assembly/step_9.jpg", R-234, 76, 234)
     text(L, 249, "Materials for one gripper", 16, True)
     supplies = [
         ("Rail and carriages", "One 9 × 150 mm MGN9 rail and two MGN9C carriages.", "https://www.amazon.com/dp/B08JTWT7FD"),
@@ -148,9 +148,9 @@ def overview():
         ("Adapters to carriages", "8 × M3 × 12", "Carriage threads", "3"),
         ("Drive links", "2 × M3 × 10", "2 M3 nuts", "3"),
         ("Finger mounts", "4 × M3 × 20", "Mount threads", "4"),
-        ("Back-wall holders", "4 × M3 × 6", "4 M3 nuts", "6"),
-        ("Lower fasteners", "4 × M2 × 10", "4 M2 nuts", "7"),
-        ("Middle and upper fasteners", "8 × M2 × 8", "8 M2 nuts", "7"),
+        ("Back-wall holders", "4 × M3 × 6", "Finger mounts", "7"),
+        ("Lower fasteners", "4 × M2 × 10", "4 M2 nuts", "8"),
+        ("Middle and upper fasteners", "8 × M2 × 8", "8 M2 nuts", "8"),
     ]
     for i, row in enumerate([("Joint", "Qty × size (mm)", "Mating hardware", "Step")] + fasteners):
         y = 490 + i*26
@@ -201,14 +201,14 @@ def printing():
     pdf.showPage()
 
 
-def assembly_page(number, title, intro, steps, bottom):
+def assembly_page(number, title, intro, steps, bottom, first=1, pitch=143, width=200):
     header(number, "Assembly", title)
     text(R, 81, "Interactive guide", 9, True, RED, right=True, url=PAGE+"#assembly")
     text(L, 73, title, 23, True)
     text(L, 112, intro, 10, color=SUB)
     for i, (name, instructions, hardware) in enumerate(steps):
-        step = (number-3)*4 + i + 1
-        top = 145 + i*143
+        step = first + i
+        top = 145 + i*pitch
         if step == 1:
             pdf.saveState()
             pdf.translate(L, H-top-125)
@@ -216,17 +216,18 @@ def assembly_page(number, title, intro, steps, bottom):
             renderPDF.draw(rail_diagram(), pdf, 0, 0)
             pdf.restoreState()
         else:
-            photo(f"assembly/step_{step}.jpg", L, top, 200)
-        x = L+217
+            photo(f"assembly/step_{step}.jpg", L, top, width)
+        x = L+width+17
         pdf.setFillColor(ORANGE)
         pdf.circle(x+10, H-top-12, 10, stroke=0, fill=1)
         text(x+6.4, top+5, str(step), 10.5, True, INK)
         text(x+27, top+3, name, 12.5, True)
-        end = paragraph(x, top+31, R-x, instructions, 10, 14)
-        assert end <= top+105, name
-        text(x, top+108, hardware, 9, True, RED)
-        if i < 3:
-            fill(L, top+134, R-L, .55, RULE)
+        base = top + pitch - 35
+        end = paragraph(x, top+29, R-x, instructions, 10, 14)
+        assert end <= base-1, name
+        text(x, base, hardware, 9, True, RED)
+        if i < len(steps)-1:
+            fill(L, top+pitch-9, R-L, .55, RULE)
     note(718, *bottom)
     pdf.showPage()
 
@@ -274,7 +275,7 @@ def build():
     overview()
     printing()
     assembly_page(3, "Fit the rail and first mount",
-        "Install the shared rail once. Steps 2 to 7 describe one finger and its carriage.", [
+        "Install the shared rail once. Steps 2 to 8 describe one finger and its carriage.", [
         ("Secure the rail from above",
          "Remove the original guide supports and keep the M2.5 T-nuts. Fit one M3 heat-set insert into each printed end block. Align the rail holes with the inserts and tighten both bolts from above.",
          "2 M3 bolts and 2 inserts for the rail"),
@@ -295,16 +296,20 @@ def build():
          "Slide the T-shaped bases into the mount from the side, one at a time. Face all six taped walls in the same direction. Check for a 1 mm gap between adjacent flexible walls.",
          "6 TPU sections per finger"),
         ("Fit the back-wall holders",
-         "Slide holder A onto one end of the mount and holder B onto the other. Secure each with an M3 bolt and nut. Both holders should close the slots and support the back wall.",
-         "2 M3 bolts and 2 M3 nuts"),
+         "Slide holder A onto one end of the mount and holder B onto the other. Both holders should close the slots and support the back wall.",
+         "1 holder A and 1 holder B per finger"),
+        ("Tighten the holder bolts",
+         "Tighten one M3 bolt through the recess in each back-wall holder into the finger mount.",
+         "2 M3 bolts"),
         ("Connect the back walls",
          "Seat the lower pair in the holders. Fit the other two pairs in the middle and upper notches, clear of the ribs (101010). Only the lower pair attaches to the holders. Use two bolts and nuts per pair.",
          "6 M2 bolts and 6 M2 nuts"),
         ("Build the second finger",
-         "Repeat steps 2 to 7 from the other end of the rail. Turn the second assembly 180° relative to the first so the taped surfaces face each other.",
+         "Repeat steps 2 to 8 from the other end of the rail. Turn the second assembly 180° relative to the first so the taped surfaces face each other.",
          "1 shared rail and 2 opposing fingers"),
         ], ("Final fit check",
-            "Each finger should span 23 mm across its six 3 mm sections and five 1 mm gaps. Check that the sections can flex individually and the tape stays clear of the gaps."))
+            "Each finger should span 23 mm across its six 3 mm sections and five 1 mm gaps. Check that the sections can flex individually and the tape stays clear of the gaps."),
+        first=5, pitch=114, width=154)
     dataset_objects()
     pdf.save()
     svg = renderSVG.drawToString(rail_diagram())
