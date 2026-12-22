@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=overview3">
+  <link rel="stylesheet" href="static/css/stiff.css?v=learning1">
 </head>
 
 <body>
@@ -80,7 +80,7 @@
                 </span>
                 <span class="link-block">
                   <a href="#video" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span>
+                    <span class="icon"><i class="fas fa-play"></i></span><span>Videos</span>
                   </a>
                 </span>
                 <span class="link-block">
@@ -145,23 +145,6 @@
             <p style="font-size: 1.1rem;">
               When a robot grasps an object at an angle, the gripper can lose holding force and rotate the object. Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF) adapt to the surface as interconnected sections bend by different amounts. We varied finger geometry and back-wall support, measured force and displacement, and modeled the forces and torques at contact. A quasi-static model predicted contact forces across object orientations. We also developed a digital twin at three levels of fidelity for deformation analysis, real-time simulation, and reinforcement learning. At small angular errors, the six-section finger with a back-wall holder maintained nearly the same mean holding force as the solid finger while reducing mean torque by 13.9%. At larger angles, it produced the highest holding force and lowest torque among the compliant fingers tested. In teleoperated pick-and-place trials, STIFF reduced mean peak force by 37.7% relative to rigid fingers across the four YCB objects both designs could grasp.
             </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Video ===================== -->
-  <section class="hero is-small is-light" id="video">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <!-- TODO: replace with <div class="publication-video"><iframe src="https://youtube.com/embed/VIDEO_ID" ...></iframe></div> -->
-            <div class="placeholder video">
-              <span class="icon"><i class="fab fa-youtube"></i></span>
-              <strong>Project video coming soon</strong>
-            </div>
           </div>
         </div>
       </div>
@@ -690,13 +673,18 @@
         <div class="column is-four-fifths">
           <h3 class="title is-3">Robot Learning with STIFF</h3>
           <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on camera observations and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
-          <!-- TODO: learning results (success rates, force analysis, rollout videos) -->
-          <div class="columns">
-            <div class="column is-6">
-              <div class="placeholder video"><span class="icon"><i class="fas fa-robot"></i></span><strong>Autonomous pick-and-place rollouts (coming soon)</strong></div>
-            </div>
-            <div class="column is-6">
-              <div class="placeholder video"><span class="icon"><i class="fas fa-chart-bar"></i></span><strong>Success rate and applied-force results (coming soon)</strong></div>
+          <div id="video">
+            <h4 class="title is-4">Autonomous pick-and-place</h4>
+            <div class="trial-objects" role="group" aria-label="Choose an object"></div>
+            <div class="trial-browser">
+              <div>
+                <video id="trial-player" controls playsinline preload="none" width="1920" height="1080"
+                       poster="./static/images/stiff/learning-banana.jpg"
+                       src="./static/videos/learning/edited/Sectional_banana_1.mp4" aria-labelledby="trial-label"></video>
+                <p id="trial-label" aria-live="polite">STIFF &middot; Banana &middot; Success 1</p>
+                <p id="trial-error" hidden>Video unavailable. <a href="./static/videos/learning/edited/Sectional_banana_1.mp4">Open the MP4 directly</a></p>
+              </div>
+              <div class="trial-list"></div>
             </div>
           </div>
         </div>
@@ -824,6 +812,7 @@
     </div>
   </footer>
 
+  <script src="static/js/learning.js"></script>
   <script src="static/js/stiff.js"></script>
   <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="static/js/twin3d.js?v=frame2"></script>

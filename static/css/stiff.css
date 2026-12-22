@@ -88,6 +88,33 @@ img.fig { cursor: zoom-in; }
 /* ---------- Interactive viewers ---------- */
 .tabs.is-toggle li.is-active a { background-color: #363636; border-color: #363636; }
 .tabs.is-toggle a { transition: background-color .15s; }
+
+/* Autonomous pick-and-place videos */
+#video { margin-top: 2rem; }
+#video .title { margin-bottom: 1rem; }
+.trial-objects { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-bottom: 1.25rem; }
+.trial-browser {
+  display: grid; grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1.5rem; align-items: start;
+}
+#trial-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #181818; border-radius: 6px; }
+#trial-label { margin-top: .5rem; font-size: .95rem; color: var(--muted); }
+.trial-list { text-align: left; }
+.trial-list fieldset { min-width: 0; padding: 0; border: 0; margin: 0 0 .85rem; }
+.trial-list legend { font-size: 1rem; font-weight: 600; margin-bottom: .35rem; color: var(--ink); }
+#video button {
+  background: #fff; color: #363636; border: 1px solid #ccc; border-radius: 5px;
+  padding: .5rem .85rem; cursor: pointer; font: inherit; line-height: 1.35;
+}
+#video .trial-list button { margin: 0 .32rem .32rem 0; font-size: .88rem; padding: .5rem .57rem; }
+#video button:hover { border-color: var(--accent); }
+#video .trial-objects [aria-pressed="true"] { color: #fff; background: #363636; border-color: #363636; }
+#video .trial-list [aria-pressed="true"] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 900px) {
+  .trial-browser { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .trial-list { text-align: center; }
+  .trial-list legend { margin-inline: auto; }
+}
 .viewer-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 1rem; }
 .angle-row { display: flex; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.6rem 0 1rem; }
 .angle-row input[type=range] { width: min(380px, 60vw); accent-color: var(--accent); }
