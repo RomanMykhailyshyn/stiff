@@ -310,7 +310,10 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
 .asm-hw { font-size: 0.9rem; color: var(--muted); margin: 0.35rem 0 0.2rem; }
 .asm-hw .icon { color: var(--accent-ink); margin-right: 0.25rem; }
 .step-body img.fig { margin-top: 0.5rem; }
-@media (max-width: 768px) { .asm3d-steps { flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 768px) {
+  .asm3d-steps { flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+  .asm3d-step { width: 1.95rem; min-width: 0; height: 1.95rem; padding: 0; }
+}
 
 /* Project overview */
 #figure-1 .hero-body { padding-bottom: 0; }
