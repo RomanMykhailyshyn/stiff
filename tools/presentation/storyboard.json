@@ -72,21 +72,24 @@
       "caption": "The robot pulls a cylinder out of the grasp. Sensors measure gripping force, holding force and torque about the object’s z-axis."
     },
     {
-      "id": "torque", "seconds": 7, "chapter": "Grasping performance",
-      "heading": "Similar holding force, 13.9% less torque",
-      "note": "Mean values at 10°–30°",
-      "labels": ["Solid · 18 mm", "STIFF"],
-      "images": ["grasp/step_2.jpg", "grasp/step_3.jpg"],
-      "charts": [["Holding force", "N", [59.24, 59.23]], ["Torque", "N·mm", [295.65, 254.50]]],
-      "caption": "At 10° to 30°, the six-section finger maintained nearly the same mean holding force as the 18 mm solid finger and reduced mean torque by 13.9%."
+      "id": "forces", "seconds": 10, "chapter": "Grasping performance",
+      "heading": "Holding force falls as the tilt angle grows",
+      "data": "forces.json",
+      "phases": [["Grasping", 0, 0.5], ["Pulling", 1.22, 2.27]],
+      "images": [[20, "@grasp_20.jpg"], [30, "@grasp_30.jpg"], [40, "@grasp_40.jpg"]],
+      "note": "Six-section finger, mean of ten trials",
+      "caption": "The fingers close and the robot pulls. Holding force rises until the object slips. The six-section finger still holds the object at 40° and 50°."
     },
     {
-      "id": "tilt", "seconds": 7, "chapter": "Grasping performance",
-      "heading": "Highest holding force and lowest torque at 40°–50°",
-      "note": "Mean values for five compliant designs",
+      "id": "results", "seconds": 11, "chapter": "Grasping performance",
+      "heading": "High holding force with the lowest torque",
       "labels": ["Classic · 18 mm", "Classic · 23 mm", "Solid · 18 mm", "Solid · 23 mm", "STIFF"],
-      "charts": [["Holding force", "N", [15.47, 18.65, 24.98, 23.99, 26.55]], ["Torque", "N·mm", [606.18, 767.46, 539.56, 652.96, 492.99]]],
-      "caption": "At 40° and 50°, STIFF had the highest holding force and the lowest torque among the compliant fingers tested."
+      "charts": ["Mean holding force (N)", "Mean torque (N·mm)"],
+      "ranges": [
+        {"angles": "10°–30°", "photo": "@grasp_20.jpg", "text": "Similar holding force to Solid 18 mm, 13.9% less torque", "values": [[38.38, 40.48, 59.24, 58.52, 59.23], [304.08, 369.42, 295.65, 405.64, 254.50]]},
+        {"angles": "40°–50°", "photo": "@grasp_40.jpg", "text": "Highest holding force, lowest torque", "values": [[15.47, 18.65, 24.98, 23.99, 26.55], [606.18, 767.46, 539.56, 652.96, 492.99]]}
+      ],
+      "caption": "At 10° to 30°, STIFF nearly matched the holding force of the 18 mm solid finger with 13.9% less torque. At 40° and 50°, it had the highest holding force and the lowest torque."
     },
     {
       "id": "teleoperation", "seconds": 7, "chapter": "Human–robot interaction",
@@ -132,6 +135,21 @@
       "videos": [["learning/edited/Sectional_box_1.mp4", 2, 1], ["learning/edited/Sectional_can_1.mp4", 2.8, 1], ["learning/edited/Sectional_orange_1.mp4", 2, 1]],
       "labels": ["Box", "Can", "Orange"],
       "caption": "Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces."
+    },
+    {
+      "id": "rates", "seconds": 9, "chapter": "Robot learning",
+      "heading": "Highest average success rate with STIFF",
+      "labels": ["Rigid", "Classic", "STIFF"],
+      "objects": [
+        ["Banana", "@policy_banana.jpg", [80, 90, 90]],
+        ["Box", "@policy_box.jpg", [50, 100, 100]],
+        ["Can", "@policy_can.jpg", [100, 100, 100]],
+        ["Pear", "@policy_pear.jpg", [70, 100, 100]],
+        ["Orange", "@policy_orange.jpg", [null, 70, 100]],
+        ["Average", null, [75, 92, 98]]
+      ],
+      "note": "10 autonomous rollouts per object and finger, one training seed   /   Rigid average without the orange",
+      "caption": "With STIFF, the learned policies succeeded in 98% of the rollouts, compared with 92% for the classic finger. The rigid fingers averaged 75% over four objects because they could not grasp the orange."
     },
     {
       "id": "close", "seconds": 7, "heading": "Sectional fingers adapt\nto tilted surfaces",
