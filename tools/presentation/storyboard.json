@@ -24,10 +24,10 @@
       "caption": "The connectors couple neighboring sections. A holder supports the back wall while the front surface conforms to the object."
     },
     {
-      "id": "assembly", "seconds": 12, "chapter": "Finger design",
+      "id": "assembly", "seconds": 14.6, "chapter": "Finger design",
       "heading": "Assembling the\nALOHA gripper",
       "video": ["assembly/stiff_assembly.mp4", 19.5, 2],
-      "steps": [[0, "Insert the sections"], [2.7, "Support the back wall"], [5.1, "Connect the sections"], [7.45, "Mirror the second finger"]],
+      "steps": [[0, "Insert the sections"], [2.7, "Support the back wall"], [5.1, "Tighten the holder bolts"], [7.9, "Connect the sections"], [10.3, "Mirror the second finger"]],
       "caption": "Two opposing fingers share a mounting rail on the modified ALOHA gripper. Assembly animation at twice normal speed."
     },
     {
@@ -85,7 +85,7 @@
       "heading": "Highest holding force and lowest torque at 40°–50°",
       "note": "Mean values for five compliant designs",
       "labels": ["Classic · 18 mm", "Classic · 23 mm", "Solid · 18 mm", "Solid · 23 mm", "STIFF"],
-      "charts": [["Holding force", "N", [15.47, 16.48, 24.98, 23.99, 26.55]], ["Torque", "N·mm", [606.18, 767.46, 539.56, 652.96, 492.99]]],
+      "charts": [["Holding force", "N", [15.47, 18.65, 24.98, 23.99, 26.55]], ["Torque", "N·mm", [606.18, 767.46, 539.56, 652.96, 492.99]]],
       "caption": "At 40° and 50°, STIFF had the highest holding force and the lowest torque among the compliant fingers tested."
     },
     {
