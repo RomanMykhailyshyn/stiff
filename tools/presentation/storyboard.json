@@ -1,0 +1,143 @@
+{
+  "title": "STIFF: Sectional Three-Dimensional Interactive Fin-Ray Fingers: Design, Grasping, and Robot Learning",
+  "authors": ["Roman Mykhailyshyn", "Refaldi Intri Dwi Putra", "Floris Erich", "Kensuke Harada", "Yukiyasu Domae"],
+  "logos": [["AIST.png", 64], ["UTokyo_logo.svg", 84], ["logo-uosaka.png", 86], ["Frontia_logo.svg", 54], ["NEDO_logo.png", 104]],
+  "url": "romanmykhailyshyn.github.io/stiff",
+  "scenes": [
+    {
+      "id": "title", "seconds": 8,
+      "figure": "teaser/figure1.png",
+      "caption": "STIFF combines sectional Fin-Ray fingers, a digital twin and sensorized objects for robot learning."
+    },
+    {
+      "id": "question", "seconds": 6, "chapter": "Grasping under misalignment",
+      "heading": "What happens when\nthe gripper meets\na tilted surface?",
+      "photo": "teaser/pear.jpg",
+      "note": "Holding force can fall as torque rises.",
+      "caption": "When one edge of the finger touches first, further closure can turn the object and weaken the grasp."
+    },
+    {
+      "id": "sections", "seconds": 7, "chapter": "Finger design",
+      "heading": "Six linked sections bend by different amounts",
+      "images": ["@spread", "@section", "@q1"],
+      "labels": ["3 mm TPU sections", "Connectors and back-wall holder", "Contact around a curved object"],
+      "caption": "The connectors couple neighboring sections. A holder supports the back wall while the front surface conforms to the object."
+    },
+    {
+      "id": "assembly", "seconds": 12, "chapter": "Finger design",
+      "heading": "Assembling the\nALOHA gripper",
+      "video": ["assembly/stiff_assembly.mp4", 19.5, 2],
+      "steps": [[0, "Insert the sections"], [2.7, "Support the back wall"], [5.1, "Connect the sections"], [7.45, "Mirror the second finger"]],
+      "caption": "Two opposing fingers share a mounting rail on the modified ALOHA gripper. Assembly animation at twice normal speed."
+    },
+    {
+      "id": "probe", "seconds": 8, "chapter": "Force and deformation",
+      "heading": "How does the finger adapt to tilt?",
+      "images": "deform/sectional_{angle}.jpg",
+      "angles": [0, 10, 20, 30, 40, 50],
+      "note": "20 mm probe displacement",
+      "caption": "At the same probe displacement, the end view shows how the sections deflect unevenly as the contact angle increases."
+    },
+    {
+      "id": "comparison", "seconds": 7, "chapter": "Force and deformation",
+      "heading": "Sectioning reduces lateral force and torque",
+      "images": ["compare/wide_classic23.jpg", "compare/wide_solid23.jpg", "compare/wide_six.jpg"],
+      "labels": ["Classic Fin-Ray", "Solid Fin-Ray", "STIFF"],
+      "note": "23 mm fingers shown at 50°   /   Mean changes across 0°–50°",
+      "metrics": [["Lateral force change", "N", [4.932, 2.490, 0.764]], ["Torque change", "N·mm", [740.86, 467.23, 243.66]]],
+      "caption": "Across the tested angles, STIFF reduced the change in lateral force by 84.5% and torque by 67.1% compared with the classic 23 mm finger."
+    },
+    {
+      "id": "model", "seconds": 8, "chapter": "Quasi-static contact model",
+      "heading": "Predicting normal force during loading",
+      "curves": [[0, -0.0112, 0.0548], [30, -0.0243, 0.0254], [50, 0.0511, 0.0046]],
+      "score": "0.987",
+      "note": "Mean R² at held-out angles",
+      "caption": "The curves show quadratic fits at three tested angles. When an intermediate angle was withheld, mean loading R² was 0.987."
+    },
+    {
+      "id": "twin", "seconds": 9.6, "chapter": "Digital Twin",
+      "heading": "Simulating the press and release cycle",
+      "video": ["twin/twin_theta50.mp4", 0, 0.5],
+      "labels": ["Finite elements", "Beam frame", "48 contact pads"],
+      "uses": ["Deformation analysis", "Real-time simulation", "Reinforcement learning"],
+      "caption": "The finite-element simulation shows the finger from two views at 50° and half speed. The beam and pad models reduce computational cost."
+    },
+    {
+      "id": "pull", "seconds": 6, "chapter": "Grasping performance",
+      "heading": "How much force can the grasp resist?",
+      "images": ["grasp/step_1.jpg", "grasp/step_2.jpg", "grasp/step_3.jpg", "grasp/step_4.jpg"],
+      "labels": ["Approach", "Contact", "Grip", "Pull out"],
+      "note": "Holding force and torque about the object’s z-axis",
+      "caption": "The robot pulls a cylinder out of the grasp. Sensors measure gripping force, holding force and torque about the object’s z-axis."
+    },
+    {
+      "id": "torque", "seconds": 7, "chapter": "Grasping performance",
+      "heading": "Similar holding force, 13.9% less torque",
+      "note": "Mean values at 10°–30°",
+      "labels": ["Solid · 18 mm", "STIFF"],
+      "images": ["grasp/step_2.jpg", "grasp/step_3.jpg"],
+      "charts": [["Holding force", "N", [59.24, 59.23]], ["Torque", "N·mm", [295.65, 254.50]]],
+      "caption": "At 10° to 30°, the six-section finger maintained nearly the same mean holding force as the 18 mm solid finger and reduced mean torque by 13.9%."
+    },
+    {
+      "id": "tilt", "seconds": 7, "chapter": "Grasping performance",
+      "heading": "Highest holding force and lowest torque at 40°–50°",
+      "note": "Mean values for five compliant designs",
+      "labels": ["Classic · 18 mm", "Classic · 23 mm", "Solid · 18 mm", "Solid · 23 mm", "STIFF"],
+      "charts": [["Holding force", "N", [15.47, 16.48, 24.98, 23.99, 26.55]], ["Torque", "N·mm", [606.18, 767.46, 539.56, 652.96, 492.99]]],
+      "caption": "At 40° and 50°, STIFF had the highest holding force and the lowest torque among the compliant fingers tested."
+    },
+    {
+      "id": "teleoperation", "seconds": 7, "chapter": "Human–robot interaction",
+      "heading": "Teleoperated\npick-and-place",
+      "image": "hri/sequence.jpg",
+      "labels": [["24", "participants"], ["3", "finger designs"], ["3,360", "trials"]],
+      "caption": "Each participant controlled the robot through a second arm. The rigid fingers could not grasp the orange, so that pairing was excluded."
+    },
+    {
+      "id": "sensing", "seconds": 7, "chapter": "Human–robot interaction",
+      "heading": "Measuring force inside the object",
+      "images": ["@object", "hri/objects.jpg"],
+      "labels": ["Six-axis force/torque sensor", "Sensorized YCB Objects"],
+      "caption": "An adapter mounts a force and torque sensor between the two halves of each object. Twenty-four participants teleoperated pick-and-place tasks."
+    },
+    {
+      "id": "operators", "seconds": 9, "chapter": "Human–robot interaction",
+      "heading": "37.7% lower mean peak force than rigid fingers",
+      "note": "Teleoperation   /   Banana, box, can and pear",
+      "image": "hri/pear_force.jpg",
+      "labels": ["Rigid", "Classic", "STIFF"],
+      "charts": [["Peak force", "N", [15.97, 11.93, 9.96]], ["Task time", "s", [19.68, 12.99, 12.32]]],
+      "caption": "The comparison includes the banana, box, can and pear. Operators applied the lowest mean peak force with STIFF."
+    },
+    {
+      "id": "policy", "seconds": 11, "chapter": "Robot learning",
+      "heading": "Learning from\ndemonstrations",
+      "video": ["learning/edited/Sectional_pear_2.mp4", 1.6, 1],
+      "labels": [["ACT training", "Images, joint states and force"], ["Deployment", "Images and joint states only"]],
+      "caption": "Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states."
+    },
+    {
+      "id": "banana", "seconds": 10.5, "chapter": "Robot learning",
+      "heading": "Two autonomous attempts with the banana",
+      "videos": [["learning/edited/Rigid_banana_fail_1.mp4", 1.7, 1], ["learning/edited/Sectional_banana_1.mp4", 1.4, 1]],
+      "labels": ["Rigid", "STIFF"],
+      "outcomes": ["Banana catches on the rim", "Banana lands in the basket"],
+      "caption": "In the rigid-finger example, one end of the banana catches on the basket rim. The STIFF example shows a completed placement. These are individual trials."
+    },
+    {
+      "id": "trials", "seconds": 10.5, "chapter": "Robot learning",
+      "heading": "Autonomous pick-and-place with STIFF",
+      "videos": [["learning/edited/Sectional_box_1.mp4", 2, 1], ["learning/edited/Sectional_can_1.mp4", 2.8, 1], ["learning/edited/Sectional_orange_1.mp4", 2, 1]],
+      "labels": ["Box", "Can", "Orange"],
+      "caption": "Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces."
+    },
+    {
+      "id": "close", "seconds": 7, "heading": "Sectional fingers adapt\nto tilted surfaces",
+      "image": "@q1",
+      "note": "Supported by the AIST Policy Budget Project and NEDO project JPNP26013",
+      "caption": "STIFF preserved holding force under angular error and reduced peak loads in teleoperation. The project page includes the design, data plots and trial videos."
+    }
+  ]
+}
