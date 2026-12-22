@@ -138,23 +138,25 @@ class Overview:
         self.text(288, 421, "Low", 21, "regular", SUB)
         self.text(447, 421, "High", 21, "regular", SUB, "right")
         self.text(240, 501, "Probe force during loading", 25, "semibold", SUB, "center")
-        self.line([(29, 523), (29, 637), (450, 637)], "#c4cfd9")
-        self.line([(29, 592), (450, 592)], "#e1e7eb")
-        self.line([(239, 547), (450, 547)], "#e1e7eb")
+        # The plot is centered and as wide as its title, so the curve does not look stretched.
+        left, right, top, base, newton = 88, 392, 521, 645, 23.5
+        self.line([(left, top), (left, base), (right, base)], "#c4cfd9")
+        self.line([(left, base - 2*newton), (right, base - 2*newton)], "#e1e7eb")
+        self.line([(left + 164, base - 4*newton), (right, base - 4*newton)], "#e1e7eb")
 
         def project(data):
-            return [(29 + d*21, 637 - f*22.5) for d, f in data]
+            return [(left + d*(right-left)/20.05, base - f*newton) for d, f in data]
 
         self.line(project(measured[::5]), BLUE, 4.5)
         self.line(project(model), ORANGE, 3.3, [7, 5])
         for x, y in project(model[2:]):
             self.dot(x, y, ORANGE)
-        for y, label, color in [(535, "Measured", BLUE), (566, "Simulated", ORANGE)]:
-            self.line([(47, y), (81, y)], color, 3.8)
+        for y, label, color in [(533, "Measured", BLUE), (563, "Simulated", ORANGE)]:
+            self.line([(left + 14, y), (left + 46, y)], color, 3.8)
             if color == ORANGE:
-                self.dot(64, y, color)
-            self.text(94, y+7, label, 21, "semibold")
-        self.text(240, 670, "Probe travel", 22, "regular", SUB, "center")
+                self.dot(left + 30, y, color)
+            self.text(left + 58, y+7, label, 21, "semibold")
+        self.text(240, 677, "Probe travel", 22, "regular", SUB, "center")
 
     def objects(self):
         self.scene("object", "Sensorized YCB Objects", 239, 65, 474)
