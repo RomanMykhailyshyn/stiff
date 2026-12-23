@@ -17,7 +17,7 @@
       "caption": "When one edge of the finger touches first, further closure can turn the object and weaken the grasp."
     },
     {
-      "id": "sections", "seconds": 7, "chapter": "Finger design",
+      "id": "sections", "seconds": 7, "reveal": [0, 0.85, 1.7], "chapter": "Finger design",
       "heading": "Six linked sections bend by different amounts",
       "images": ["@spread", "@section", "@q1"],
       "labels": ["3 mm TPU sections", "Connectors and back-wall holder", "Contact around a curved object"],
@@ -39,7 +39,7 @@
       "caption": "At the same probe displacement, the end view shows how the sections deflect unevenly as the contact angle increases."
     },
     {
-      "id": "comparison", "seconds": 7, "chapter": "Force and deformation",
+      "id": "comparison", "seconds": 7, "reveal": [0.5, 1.3], "chapter": "Force and deformation",
       "heading": "Sectioning reduces lateral force and torque",
       "images": ["compare/wide_classic23.jpg", "compare/wide_solid23.jpg", "compare/wide_six.jpg"],
       "labels": ["Classic Fin-Ray", "Solid Fin-Ray", "STIFF"],
@@ -64,7 +64,7 @@
       "caption": "The finite-element simulation shows the finger from two views at 50° and half speed. The beam and pad models reduce computational cost."
     },
     {
-      "id": "pull", "seconds": 6, "chapter": "Grasping performance",
+      "id": "pull", "seconds": 6, "reveal": [0, 0.9, 1.8, 2.7], "chapter": "Grasping performance",
       "heading": "How much force can the grasp resist?",
       "images": ["grasp/step_1.jpg", "grasp/step_2.jpg", "grasp/step_3.jpg", "grasp/step_4.jpg"],
       "labels": ["Approach", "Contact", "Grip", "Pull out"],
@@ -72,7 +72,7 @@
       "caption": "The robot pulls a cylinder out of the grasp. Sensors measure gripping force, holding force and torque about the object’s z-axis."
     },
     {
-      "id": "forces", "seconds": 10, "chapter": "Grasping performance",
+      "id": "forces", "seconds": 10, "sweep": 6.2, "chapter": "Grasping performance",
       "heading": "Holding force falls as the tilt angle grows",
       "data": "forces.json",
       "phases": [["Grasping", 0, 0.5], ["Pulling", 1.22, 2.27]],
@@ -81,7 +81,7 @@
       "caption": "The fingers close and the robot pulls. Holding force rises until the object slips. The six-section finger still holds the object at 40° and 50°."
     },
     {
-      "id": "results", "seconds": 11, "chapter": "Grasping performance",
+      "id": "results", "seconds": 11, "gap": 3.4, "chapter": "Grasping performance",
       "heading": "High holding force with the lowest torque",
       "labels": ["Classic · 18 mm", "Classic · 23 mm", "Solid · 18 mm", "Solid · 23 mm", "STIFF"],
       "charts": ["Mean holding force (N)", "Mean torque (N·mm)"],
@@ -106,7 +106,7 @@
       "caption": "An adapter mounts a force and torque sensor between the two halves of each object. Twenty-four participants teleoperated pick-and-place tasks."
     },
     {
-      "id": "operators", "seconds": 9, "chapter": "Human–robot interaction",
+      "id": "operators", "seconds": 9, "reveal": [0, 0.55], "chapter": "Human–robot interaction",
       "heading": "37.7% lower mean peak force than rigid fingers",
       "note": "Teleoperation   /   Banana, box, can and pear",
       "image": "hri/pear_force.jpg",
@@ -122,7 +122,7 @@
       "caption": "Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states."
     },
     {
-      "id": "network", "seconds": 12, "chapter": "Robot learning",
+      "id": "network", "seconds": 12, "reveal": [0.2, 1.0, 1.8, 3.3, 3.65], "chapter": "Robot learning",
       "heading": "Force guides training, not deployment",
       "images": ["@act_photos", "@act_arm", "@act_object"],
       "inputs": ["Images", "Joint states", "Force"],
