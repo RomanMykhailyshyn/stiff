@@ -1,0 +1,95 @@
+{
+  "title": {
+    "narration": ["We introduce Sectional Three-Dimensional Interactive Fin-Ray Fingers, STIFF, for grasping objects under angular misalignment."]
+  },
+  "question": {
+    "reveal": ["holding"],
+    "narration": ["Errors in end-effector orientation can reduce the holding force and increase the torque applied to the object."]
+  },
+  "sections": {
+    "reveal": [0, "interconnected", "enables"],
+    "narration": ["The combined deformation of six sections, interconnected by rigid bridges, enables continuous 3D adaptation to the object's surface."]
+  },
+  "assembly": {
+    "narration": [
+      "The sections are printed in thermoplastic polyurethane.",
+      [4, "A back-wall holder secures the finger to the base."],
+      [7.8, "Rigid connectors couple the adjacent sections."],
+      [10.9, "Both fingers are mounted on the ALOHA gripper."]
+    ]
+  },
+  "probe": {
+    "narration": ["Controlled displacement tests at orientations from 0° to 50° characterize the loading response of the finger."]
+  },
+  "comparison": {
+    "reveal": ["lateral", "torque"],
+    "narration": ["Compared with the classic finger, STIFF reduced the parasitic lateral force by 84.5%, and the torque by 67.1%."]
+  },
+  "model": {
+    "reveal": ["intermediate"],
+    "narration": ["A quasi-static contact-wrench model predicts the normal force at intermediate angles excluded from model fitting."]
+  },
+  "twin": {
+    "reveal": ["deformation", "real", "reinforcement"],
+    "narration": ["A digital twin at three levels of fidelity supports deformation analysis, real-time simulation, and reinforcement learning."]
+  },
+  "pull": {
+    "reveal": [0, "tests", "grasping", "accompanying"],
+    "narration": ["Gripping and holding tests quantify the grasping force and the accompanying torque about the object's z-axis."]
+  },
+  "forces": {
+    "sweep": 4.65,
+    "narration": ["The pulling motion increases the holding force until it reaches a maximum. The sharp reduction that follows corresponds to object slip."]
+  },
+  "results": {
+    "gap": "at",
+    "narration": [
+      "Between 10° and 30°, the sectional finger achieved nearly the same mean holding force as the 18 mm solid finger, with 13.9% lower torque.",
+      "At 40° and 50°, it provided the highest holding force and the lowest torque."
+    ]
+  },
+  "teleoperation": {
+    "narration": ["A human-subject study with 24 participants evaluated the influence of finger design on teleoperated pick-and-place."]
+  },
+  "sensing": {
+    "seconds": 5.2,
+    "narration": ["Sensors embedded in the objects recorded the transmitted loads."]
+  },
+  "operators": {
+    "reveal": [0.6, "relative"],
+    "narration": ["The sectional fingers reduced the mean peak force by 37.7% relative to the rigid fingers."]
+  },
+  "policy": {
+    "seconds": 6.4,
+    "video": ["learning/edited/Sectional_pear_2.mp4", 5, 1],
+    "narration": ["The collected demonstrations guide imitation learning based on the Action Chunking Transformer."]
+  },
+  "network": {
+    "reveal": ["images", "joint", "measured", "predicts", "auxiliary"],
+    "switch": "deployed",
+    "narration": [
+      "During training, the encoder receives images, joint states, and the measured force.",
+      "The decoder predicts the next actions, while an auxiliary objective estimates the contact force.",
+      "The deployed policy relies only on camera images and robot joint states."
+    ]
+  },
+  "banana": {
+    "videos": [["learning/edited/Rigid_banana_fail_1.mp4", 4.5, 1], ["learning/edited/Sectional_banana_1.mp4", 2.2, 1]],
+    "narration": [
+      "In autonomous deployment with rigid fingers, the banana caught on the basket rim and fell outside.",
+      [6.6, "The sectional fingers completed the placement."]
+    ]
+  },
+  "trials": {
+    "seconds": 6.8,
+    "videos": [["learning/edited/Sectional_box_1.mp4", 6.6, 1], ["learning/edited/Sectional_can_1.mp4", 7, 1], ["learning/edited/Sectional_orange_1.mp4", 6.2, 1]],
+    "narration": ["Further deployments cover objects with flat, cylindrical, and spherical surfaces."]
+  },
+  "rates": {
+    "narration": ["With the sectional fingers, the policies achieved an average success rate of 98%, compared with 92% for the classic fingers."]
+  },
+  "close": {
+    "credit": "Narration: computer voice created with Breeze TTS 2",
+    "narration": ["The sectional design preserves holding capacity under angular error, and enables operators to handle objects with lower peak loads."]
+  }
+}
