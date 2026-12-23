@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:07.993
+We introduce Sectional Three-Dimensional Interactive Fin-Ray Fingers, STIFF, for grasping objects under angular misalignment.
+
+00:00:08.533 --> 00:00:14.743
+Errors in end-effector orientation can reduce the holding force and increase the torque applied to the object.
+
+00:00:15.300 --> 00:00:23.656
+The combined deformation of six sections, interconnected by rigid bridges, enables continuous 3D adaptation to the object's surface.
+
+00:00:24.200 --> 00:00:27.678
+The sections are printed in thermoplastic polyurethane.
+
+00:00:27.900 --> 00:00:30.949
+A back-wall holder secures the finger to the base.
+
+00:00:31.700 --> 00:00:34.632
+Rigid connectors couple the adjacent sections.
+
+00:00:34.832 --> 00:00:37.530
+Both fingers are mounted on the ALOHA gripper.
+
+00:00:38.067 --> 00:00:45.057
+Controlled displacement tests at orientations from 0° to 50° characterize the loading response of the finger.
+
+00:00:45.600 --> 00:00:55.088
+Compared with the classic finger, STIFF reduced the parasitic lateral force by 84.5%, and the torque by 67.1%.
+
+00:00:55.633 --> 00:01:02.233
+A quasi-static contact-wrench model predicts the normal force at intermediate angles excluded from model fitting.
+
+00:01:02.767 --> 00:01:10.382
+A digital twin at three levels of fidelity supports deformation analysis, real-time simulation, and reinforcement learning.
+
+00:01:10.933 --> 00:01:17.377
+Gripping and holding tests quantify the grasping force and the accompanying torque about the object's z-axis.
+
+00:01:17.933 --> 00:01:25.626
+The pulling motion increases the holding force until it reaches a maximum. The sharp reduction that follows corresponds to object slip.
+
+00:01:26.167 --> 00:01:36.669
+Between 10° and 30°, the sectional finger achieved nearly the same mean holding force as the 18 mm solid finger, with 13.9% lower torque.
+
+00:01:36.869 --> 00:01:41.381
+At 40° and 50°, it provided the highest holding force and the lowest torque.
+
+00:01:41.933 --> 00:01:49.040
+A human-subject study with 24 participants evaluated the influence of finger design on teleoperated pick-and-place.
+
+00:01:49.600 --> 00:01:53.390
+Sensors embedded in the objects recorded the transmitted loads.
+
+00:01:54.800 --> 00:02:01.624
+The sectional fingers reduced the mean peak force by 37.7% relative to the rigid fingers.
+
+00:02:02.167 --> 00:02:07.440
+The collected demonstrations guide imitation learning based on the Action Chunking Transformer.
+
+00:02:08.567 --> 00:02:13.684
+During training, the encoder receives images, joint states, and the measured force.
+
+00:02:13.884 --> 00:02:19.782
+The decoder predicts the next actions, while an auxiliary objective estimates the contact force.
+
+00:02:19.982 --> 00:02:24.943
+The deployed policy relies only on camera images and robot joint states.
+
+00:02:25.500 --> 00:02:31.398
+In autonomous deployment with rigid fingers, the banana caught on the basket rim and fell outside.
+
+00:02:31.800 --> 00:02:34.341
+The sectional fingers completed the placement.
+
+00:02:34.900 --> 00:02:39.968
+Further deployments cover objects with flat, cylindrical, and spherical surfaces.
+
+00:02:41.700 --> 00:02:49.939
+With the sectional fingers, the policies achieved an average success rate of 98%, compared with 92% for the classic fingers.
+
+00:02:50.500 --> 00:02:58.739
+The sectional design preserves holding capacity under angular error, and enables operators to handle objects with lower peak loads.
