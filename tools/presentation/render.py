@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 import subprocess
 import time
+import wave
 
 import imageio_ffmpeg
 import resvg_py
@@ -20,6 +21,8 @@ ART = ROOT / "static/images"
 MEDIA = ROOT / "static/videos"
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 BOOK = json.loads((HERE / "storyboard.json").read_text(encoding="utf8"))
+RATE = 48000  # audio samples per second
+ROOM = f"anoisesrc=color=pink:amplitude=0.0016:sample_rate={RATE}:seed=7"  # faint room tone, no dead silence
 FPS, W, H = 30, 1920, 1080
 INK, GREY, BLUE = 0xff14293C, 0xff40566A, 0xff146389
 ORANGE, RUST, TEAL = 0xffEE6217, 0xffBC480D, 0xff087D7C
@@ -190,14 +193,14 @@ class Frame:
         self.chapter(d, True, False)
         self.txt(d["heading"], 88, 402, 76, 2, WHITE, limit=710)
         self.rect(94, 678, 550*ease(t, .4), 3, ORANGE)
-        if t > 1.25:
-            self.txt(d["note"], 92, 758, 40, 1, PALE, limit=686)
+        a = ease(t, d["reveal"][0], .4) if "reveal" in d else t > 1.25
+        self.txt(d["note"], 92, 758, 40, 1, faded(PALE, a), limit=686)
 
     def sections(self, d, t):
         self.chapter(d)
         for i, (name, label) in enumerate(zip(d["images"], d["labels"])):
             x = 62 + i*606
-            a = ease(t, .85*i, .8)
+            a = ease(t, d["reveal"][i], .8)
             self.picture(name, x, 258+36*(1-a), 582, 580, alpha=a, zoom=[1.22, 1.22, 1][i])
             if a > .4:
                 self.rect(x+12, 859, 558*a, 4, ORANGE if i == 2 else LINE)
@@ -243,7 +246,7 @@ class Frame:
                 number = f"{val:.3f}" if j == 0 else f"{val:.2f}"
                 self.txt(f"{number} {unit}", x+560, y+35, 31, 2, INK, 1)
                 self.rect(x, y+63, 560, 22, SNOW)
-                self.rect(x, y+63, 560*val/max(values)*ease(t, .5+j*.8, 1.2), 22,
+                self.rect(x, y+63, 560*val/max(values)*ease(t, d["reveal"][j], 1.2), 22,
                           ORANGE if i == 2 else BLUE)
 
     def model(self, d, t):
@@ -271,25 +274,26 @@ class Frame:
             if t > 2.5 + .28*j:
                 self.txt(str(angle)+"°", u+24, v+12, 32, 2, col)
         self.picture("@m2", 1263, 253, 575, 423)
-        self.txt(d["score"], 1554, 817, 106, 2, RUST, .5)
-        self.txt(d["note"], 1554, 886, 34, 1, INK, .5)
-        self.txt("10° to 40°", 1554, 937, 30, 1, GREY, .5)
+        a = ease(t, d["reveal"][0], .5) if "reveal" in d else 1
+        self.txt(d["score"], 1554, 817, 106, 2, faded(RUST, a), .5)
+        self.txt(d["note"], 1554, 886, 34, 1, faded(INK, a), .5)
+        self.txt("10° to 40°", 1554, 937, 30, 1, faded(GREY, a), .5)
 
     def twin(self, d, t):
         self.chapter(d)
         self.picture(self.media[0], 254, 219, 1412, 618)
         for i, (label, use) in enumerate(zip(d["labels"], d["uses"])):
-            x = 378+582*i
+            x, a = 378+582*i, ease(t, d["reveal"][i], .5) if "reveal" in d else 1
             self.rect(x-262, 880, 524, 4, ORANGE if i == 0 else LINE)
-            self.txt(label, x, 945, 38, 2, INK, .5)
-            self.txt(use, x, 998, 32, 1, GREY, .5)
+            self.txt(label, x, 945, 38, 2, faded(INK, a), .5)
+            self.txt(use, x, 998, 32, 1, faded(GREY, a), .5)
         self.txt("0.5×", 1710, 825, 31, 1, GREY)
 
     def pull(self, d, t):
         self.chapter(d)
         for i, (name, label) in enumerate(zip(d["images"], d["labels"])):
             x = 88+440*i
-            a = ease(t, .9*i, .5)
+            a = ease(t, d["reveal"][i], .5)
             self.picture(name, x, 315, 422, 422, alpha=.22+.78*a)
             self.rect(x, 737, 422*a, 7, ORANGE)
             self.txt(label, x+211, 812, 39, 2, INK if a > .5 else GREY, .5)
@@ -298,7 +302,7 @@ class Frame:
     def forces(self, d, t):
         self.chapter(d)
         x, y, w, h = 181, 868, 960, 560
-        now = 2.45*clamp((t-.5)/6.2)  # seconds on the time axis
+        now = 2.45*clamp((t-.5)/d["sweep"])  # seconds on the time axis
         across, up = lambda s: x+w*s/2.5, lambda f: y-h*f/80
         self.txt("Force (N)", x, 274, 33, 1, GREY)
         for tick in range(0, 81, 20):
@@ -381,7 +385,7 @@ class Frame:
         for y, name, stiff in rows:
             self.txt(name, 92, y+11, 30, 2 if stiff else 1, WHITE if stiff else PALE)
         for n, part in enumerate(d["ranges"]):
-            x, s = 330+777*n, t-.3-3.4*n
+            x, s = 330+777*n, t-.3-d["gap"]*n
             a = ease(s, 0, .6)
             self.picture(part["photo"], x, 230, 721, 250, cover=True, alpha=.2+.8*a)
             self.txt(part["angles"], x, 539, 42, 2, faded(WARM, .35+.65*a))
@@ -422,8 +426,11 @@ class Frame:
         self.txt(d["note"], 94, 262, 36, 1, RUST)
         self.picture(d["image"], 93, 330, 921, 612)
         self.txt("STIFF (top) and classic Fin-Ray (bottom)", 554, 998, 30, 1, GREY, .5)
-        for i, chart in enumerate(d["charts"]):
-            self.bars(chart, d["labels"], 1091, 386+i*353, 739, 77, t-.55*i)
+        for i, (chart, start) in enumerate(zip(d["charts"], d["reveal"])):
+            shown = ease(t, start-.4, .4) if start > 1 else 1  # a chart that comes later fades in
+            self.c.saveLayerAlpha(None, round(255*shown))
+            self.bars(chart, d["labels"], 1091, 386+i*353, 739, 77, t-start)
+            self.c.restore()
 
     def policy(self, d, t):
         self.c.clear(NIGHT)
@@ -466,7 +473,7 @@ class Frame:
 
     def network(self, d, t):
         self.chapter(d)
-        switch = d["switch"]
+        shown, switch = d["reveal"], d["switch"]  # three inputs, two predictions; start of deployment
         on = 1-.86*ease(t, switch, .8)  # the force path is only used in training
         rows, cx = (330, 580, 826), 250
 
@@ -475,11 +482,11 @@ class Frame:
 
         # inputs, one after the other
         for i, (art, name) in enumerate(zip(d["images"], d["inputs"])):
-            a, k = ease(t, .2+.8*i, .6), on if i == 2 else 1
+            a, k = ease(t, shown[i], .6), on if i == 2 else 1
             w, h = ((276, 222), (240, 176), (240, 176))[i]
             self.picture(art, cx-w/2, rows[i]-h/2+24*(1-a)-(10 if i == 0 else 6), w, h, alpha=a*k)
             label(name, cx, rows[i]+(126 if i == 0 else 120), a*k)
-        self.txt(d["note"], cx, rows[2]+157, 28, 1, faded(GREY, ease(t, 1.8, .6)*on), .5)
+        self.txt(d["note"], cx, rows[2]+157, 28, 1, faded(GREY, ease(t, shown[2], .6)*on), .5)
 
         # encoder: its cubes take the color of each input that has arrived
         x, y, w = 790, 560, 306
@@ -488,15 +495,15 @@ class Frame:
         self.picture("@act_encoder_0", x-w/2, y-h/2, w, h, alpha=a)
         for i in range(3):
             self.picture(f"@act_encoder_{i+1}", x-w/2, y-h/2, w, h,
-                         alpha=ease(t, 1.3+.8*i, .5)*(on if i == 2 else 1))
+                         alpha=ease(t, shown[i]+1.1, .5)*(on if i == 2 else 1))
         label(d["blocks"][0], x, y+h/2+58, a)
         for i, col in enumerate((BLUE, BLUE, ORANGE)):
-            self.path((410, rows[i], x-w/2-12, y-56+56*i), col, .6+.8*i, t,
+            self.path((410, rows[i], x-w/2-12, y-56+56*i), col, shown[i]+.4, t,
                       [.1, 17] if i == 2 else None, on if i == 2 else 1)
 
         # the decoder and the auxiliary objective, each with its prediction
         for i, (v, art, col) in enumerate(((392, "@act_decoder", BLUE), (770, "@act_auxiliary", ORANGE))):
-            start, k = 3.3+.35*i, on if i else 1
+            start, k = shown[3+i], on if i else 1
             a = ease(t, start, .6)*k
             self.picture(art, 1108, v-112, 244, 224, alpha=a)
             label(d["blocks"][i+1], 1230, v+162, a)
@@ -505,19 +512,19 @@ class Frame:
             label(d["outputs"][i], 1654, v+162, ease(t, start+.9, .6)*k)
 
         # predicted action: the gripper moves and leaves earlier poses behind
-        first, cycle = 4.3, 3.1
+        first, cycle = shown[3]+1, 3.1
         if t > first:
             now = (t-first) % cycle
             pose = smooth(now/1.7)
             a = ease(now, 0, .25)*(1-ease(now, cycle-.25, .25))
             for q, alpha in ((0, .26), (.5, .46), (pose, 1)):
                 if q < pose or alpha == 1:
-                    shown = clamp((pose-q)*5) if alpha < 1 else 1
-                    self.picture("@act_gripper", 1490+144*q, 346-84*q, 188, 174, alpha=a*alpha*shown)
+                    trail = clamp((pose-q)*5) if alpha < 1 else 1
+                    self.picture("@act_gripper", 1490+144*q, 346-84*q, 188, 174, alpha=a*alpha*trail)
 
         # predicted force over time (schematic)
         gx, gy, gw, gh = 1534, 868, 250, 172
-        a, seen = ease(t, 4.6, .5)*on, clamp((t-4.9)/1.8)
+        a, seen = ease(t, shown[4]+.95, .5)*on, clamp((t-shown[4]-1.25)/1.8)
         curve = sk.Path().moveTo(gx, gy-.03*gh)
         for c in ((.12, .03, .16, .04, .22, .10), (.32, .22, .30, .86, .46, .88),
                   (.60, .90, .64, .72, .72, .70), (.84, .67, .80, .04, 1, .03)):
@@ -549,8 +556,9 @@ class Frame:
         w = (1740-24*(n-1))/n
         for i, (frame, name) in enumerate(zip(self.media, d["labels"])):
             x = 90+i*(w+24)
-            self.picture(frame, x, 235, w, 624, cover=True, focus=.16 if n == 3 else .23)
-            self.rect(x, 859, w, 6, ORANGE if name != "Rigid" else BLUE)
+            a = ease(t, d["reveal"][i], .5) if "reveal" in d else 1
+            self.picture(frame, x, 235, w, 624, cover=True, focus=.16 if n == 3 else .23, alpha=.22+.78*a)
+            self.rect(x, 859, w*a, 6, ORANGE if name != "Rigid" else BLUE)
             self.txt(name, x+w/2, 932, 42, 2, INK, .5)
             if "outcomes" in d and t > d["seconds"]*.76:
                 self.txt(d["outcomes"][i], x+w/2, 994, 37, 1, GREY, .5)
@@ -592,6 +600,8 @@ class Frame:
         self.picture(d["image"], 1052, 34, 850, 785)
         self.txt(d["note"], 92, 831, 32, 1, GREY)
         self.logos()
+        if "credit" in d:
+            self.txt(d["credit"], W/2, 1058, 22, 0, GREY, .5)
 
     def draw(self, d, t, streams):
         self.c.clear(WHITE)
@@ -600,23 +610,84 @@ class Frame:
         getattr(self, style.get(d["id"], d["id"]))(d, t)
 
 
+def narration(d, clips):
+    """Spoken sentences of a scene as (start, end, text, file), in seconds of the scene.
+
+    An item of "narration" is a text that follows the previous one, or [start, text]. The scene lasts
+    until shortly after the last word, or longer if "seconds" asks for it. A word in place of a time
+    in "reveal", "gap" or "switch" stands for the moment when it is spoken.
+    """
+    end, spoken, said = -.1, [], []
+    for n, item in enumerate(d["narration"], 1):
+        wanted, text = item if isinstance(item, list) else (0, item)
+        name = f"{d['id']}_{n}"
+        if clips.get(name, {}).get("text") != text:
+            raise ValueError(f"The recording {name} does not match narration.json. Run narrate.py.")
+        start = max(wanted, end+.4)
+        end = start+clips[name]["seconds"]
+        spoken.append((start, end, text, HERE / "voice" / (name + ".flac")))
+        said += [(word.lower(), start+at) for word, at in clips[name]["words"]]
+    d["seconds"] = max(d["seconds"], end+.45)
+    for key in ("reveal", "gap", "switch"):
+        if key in d:
+            left, times = iter(said), []  # each word is searched after the previous one
+            for item in d[key] if isinstance(d[key], list) else [d[key]]:
+                at = next((s for word, s in left if word == item), None) if isinstance(item, str) else item
+                if at is None:
+                    raise ValueError(f"The word {item} is not spoken in {d['id']}")
+                times.append(max(0, at-.15) if isinstance(item, str) else at)
+            d[key] = times if isinstance(d[key], list) else times[0]
+    return spoken
+
+
+def soundtrack(shots, path):
+    """Place the recorded sentences on a silent track with the length of the film."""
+    track, offset = bytearray(2*sum(round(d["seconds"]*FPS) for d in shots)*RATE//FPS), 0
+    for d in shots:
+        for start, _, _, clip in d["spoken"]:
+            args = [FF, "-v", "error", "-i", str(clip), "-ac", "1", "-ar", str(RATE),
+                    "-f", "s16le", "pipe:1"]
+            sound = subprocess.run(args, capture_output=True, check=True).stdout
+            at = 2*(offset+round(start*RATE))
+            track[at:at+len(sound)] = sound
+        offset += round(d["seconds"]*FPS)*RATE//FPS
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(RATE)
+        f.writeframes(track)
+
+
 def timestamp(seconds):
     ms = round(seconds*1000)
     return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}"
 
 
-def render(preview, selected):
+def render(preview, selected, narrated):
     folder = ROOT / "tmp/film" if preview or selected else MEDIA
     folder.mkdir(parents=True, exist_ok=True)
-    output = folder / "stiff-presentation.mp4"
+    output = folder / ("stiff-presentation-narrated.mp4" if narrated else "stiff-presentation.mp4")
+    if narrated:  # other timings and the sentences, in a file of their own
+        changes = json.loads((HERE / "narration.json").read_text(encoding="utf8"))
+        clips = json.loads((HERE / "voice/clips.json").read_text(encoding="utf8"))
+        for d in BOOK["scenes"]:
+            d.update({"seconds": 0, **changes[d["id"]]})
+            d["spoken"] = narration(d, clips)
     shots = [d for d in BOOK["scenes"] if not selected or d["id"] in selected]
     if not shots:
         raise ValueError("Check scene IDs in storyboard.json")
     total = sum(round(d["seconds"]*FPS) for d in shots)
     frame, elapsed, cues = Frame(), 0, ["WEBVTT", ""]
+    sound = folder / "narration.wav"
     if not preview:
+        audio = ["-an"]
+        if narrated:
+            soundtrack(shots, sound)
+            audio = ["-i", str(sound), "-f", "lavfi", "-i", ROOM, "-filter_complex",
+                     "[1:a][2:a]amix=duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]",
+                     "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-metadata", "comment="+BOOK["scenes"][-1]["credit"]]
         args = [FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra",
-                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-an",
+                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", *audio,
                 "-vf", "scale=out_color_matrix=bt709:out_range=limited,format=yuv420p",
                 "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "60",
@@ -628,8 +699,8 @@ def render(preview, selected):
         for n, d in enumerate(shots):
             count = round(d["seconds"]*FPS)
             print(timestamp(elapsed/FPS), d["id"], round(time.monotonic()-start, 1), flush=True)
-            cues.extend([f"{timestamp(elapsed/FPS)} --> {timestamp((elapsed+count)/FPS)}",
-                         d["caption"], ""])
+            for begin, end, text, *_ in d.get("spoken", [(0, count/FPS-.2, d["caption"])]):
+                cues.extend([f"{timestamp(elapsed/FPS+begin)} --> {timestamp(elapsed/FPS+end+.2)}", text, ""])
             sources = d.get("videos", [d["video"]] if "video" in d else [])
             sample = int(count*.8)
             streams = [Footage(x, preview, sample/FPS) for x in sources]
@@ -645,7 +716,7 @@ def render(preview, selected):
                         path = folder / (d["id"]+".png")
                         frame.surface.makeImageSnapshot().save(str(path))
                     else:
-                        if d["id"] == "title" and i == 0:
+                        if d["id"] == "title" and i == 0 and not narrated:
                             frame.surface.makeImageSnapshot().save(
                                 str(folder/"stiff-presentation.jpg"), sk.kJPEG, 95)
                         encoder.stdin.write(frame.pixels)
@@ -656,7 +727,9 @@ def render(preview, selected):
     finally:
         if not preview:
             encoder.stdin.close()
-            if encoder.wait():
+            code = encoder.wait()
+            sound.unlink(missing_ok=True)
+            if code:
                 raise RuntimeError("FFmpeg failed")
     if not preview:
         output.with_suffix(".part.mp4").replace(output)
@@ -668,5 +741,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preview", action="store_true", help="Render one PNG per scene")
     parser.add_argument("--only", nargs="+", help="Render a subset to tmp/film")
+    parser.add_argument("--narrated", action="store_true", help="Render the version with sound (narration.json)")
     args = parser.parse_args()
-    render(args.preview, args.only)
+    render(args.preview, args.only, args.narrated)
