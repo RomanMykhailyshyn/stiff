@@ -1,0 +1,5 @@
+{
+ "description": "A middle-aged man with a rich, low baritone voice and a neutral American accent explains scientific research in a documentary. Clear, confident, thoughtful, with natural conversational rhythm.",
+ "text": "Soft robotic fingers adapt their shape to the objects they touch. This compliance distributes the contact forces, and it allows a robot to handle delicate items without precise knowledge of their geometry.",
+ "model": "BreezeBlue/Breeze-TTS-2"
+}
