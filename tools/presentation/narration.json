@@ -65,11 +65,11 @@
     "narration": ["The collected demonstrations guide imitation learning based on the Action Chunking Transformer."]
   },
   "network": {
-    "reveal": ["images", "joint", "measured", "predicts", "auxiliary"],
+    "reveal": ["actions", "joint", "measured", "observation", "camera", "decoder"],
     "switch": "deployed",
     "narration": [
-      "During training, the encoder receives images, joint states, and the measured force.",
-      "The decoder predicts the next actions, while an auxiliary objective estimates the contact force.",
+      "During training, a style encoder receives the actions, joint states, and measured forces.",
+      "The observation encoder receives three camera views, and the decoder predicts the next actions.",
       "The deployed policy relies only on camera images and robot joint states."
     ]
   },

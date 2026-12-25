@@ -107,10 +107,10 @@
       <div class="hero-body">
         <figure>
           <picture>
-            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg?v=3" width="864" height="5076">
-            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg?v=3" width="1920" height="2800">
-            <img src="./static/images/stiff/teaser/figure1.png?v=3" width="2880" height="1852" fetchpriority="high"
-                 alt="STIFF fingers on ALOHA grasp a pear. At large tilt angles, STIFF provides more holding force and less torque than classic and solid fingers. The Digital Twin closely tracks measured probe force. Tests with Sensorized YCB Objects show lower peak force and shorter task times during teleoperation. The learned ACT policy takes images and joint states, plus force in training only, and predicts the action and the force.">
+            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg?v=4" width="864" height="5120">
+            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg?v=4" width="1920" height="2848">
+            <img src="./static/images/stiff/teaser/figure1.png?v=4" width="2880" height="1940" fetchpriority="high"
+                 alt="STIFF fingers on ALOHA grasp a pear. At large tilt angles, STIFF provides more holding force and less torque than classic and solid fingers. The Digital Twin closely tracks measured probe force. Tests with Sensorized YCB Objects show lower peak force and shorter task times during teleoperation. In learning, a z-style encoder receives actions, joint states and forces during training only. The observation encoder receives the latent variable z, camera views and joint states, and the action decoder predicts the actions.">
           </picture>
         </figure>
       </div>
@@ -152,10 +152,10 @@
       <div class="presentation-player">
         <video id="presentation-film" controls playsinline preload="none" width="1920" height="1080"
                aria-label="Narrated STIFF research presentation on finger design, grasping and robot learning"
-               poster="./static/videos/stiff-presentation.jpg?v=a1">
-          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n1" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n1">
-          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n1">Watch the STIFF presentation</a>
+               poster="./static/videos/stiff-presentation.jpg?v=a2">
+          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n2" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n2">
+          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n2">Watch the STIFF presentation</a>
         </video>
         <button type="button" hidden aria-controls="presentation-film">Play presentation</button>
       </div>
@@ -683,9 +683,9 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Robot Learning with STIFF</h3>
-          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on camera observations and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
-          <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=2" width="1008" height="645" alt="Images, joint states and force enter the state-force encoder. The action decoder predicts the action. An auxiliary objective predicts the force. The force input is used only in training.">
-          <p class="caption">ACT with an auxiliary objective that trains the encoder to estimate the contact force.</p>
+          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
+          <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=3" width="1008" height="681" alt="During training only, a z-style encoder receives actions, joint states and forces. The observation encoder receives z, which follows a standard normal distribution, together with a top view, a side view, a wrist view and the joint states. The action decoder predicts the actions.">
+          <p class="caption">ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution. The top and wrist views are rendered with the digital twin.</p>
           <h4 class="title is-4">Success rate</h4>
           <div class="table-wrap">
             <table class="data-table" aria-label="Pick-and-place success rate by object and finger">

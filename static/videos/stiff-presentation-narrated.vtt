@@ -57,26 +57,26 @@ The sectional fingers reduced the mean peak force by 37.7% relative to the rigid
 00:02:02.167 --> 00:02:07.440
 The collected demonstrations guide imitation learning based on the Action Chunking Transformer.
 
-00:02:08.567 --> 00:02:13.684
-During training, the encoder receives images, joint states, and the measured force.
+00:02:08.567 --> 00:02:14.230
+During training, a style encoder receives the actions, joint states, and measured forces.
 
-00:02:13.884 --> 00:02:19.782
-The decoder predicts the next actions, while an auxiliary objective estimates the contact force.
+00:02:14.430 --> 00:02:20.347
+The observation encoder receives three camera views, and the decoder predicts the next actions.
 
-00:02:19.982 --> 00:02:24.943
+00:02:20.547 --> 00:02:25.508
 The deployed policy relies only on camera images and robot joint states.
 
-00:02:25.500 --> 00:02:31.398
+00:02:26.067 --> 00:02:31.965
 In autonomous deployment with rigid fingers, the banana caught on the basket rim and fell outside.
 
-00:02:31.800 --> 00:02:34.341
+00:02:32.367 --> 00:02:34.908
 The sectional fingers completed the placement.
 
-00:02:34.900 --> 00:02:39.968
+00:02:35.467 --> 00:02:40.535
 Further deployments cover objects with flat, cylindrical, and spherical surfaces.
 
-00:02:41.700 --> 00:02:49.939
+00:02:42.267 --> 00:02:50.506
 With the sectional fingers, the policies achieved an average success rate of 98%, compared with 92% for the classic fingers.
 
-00:02:50.500 --> 00:02:58.739
+00:02:51.067 --> 00:02:59.306
 The sectional design preserves holding capacity under angular error, and enables operators to handle objects with lower peak loads.

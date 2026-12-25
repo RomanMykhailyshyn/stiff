@@ -443,24 +443,24 @@ class Frame:
             self.txt(title, 92, y+8, 45, 2, WHITE)
             self.txt(detail, 92, y+70, 37, 1, PALE)
 
-    def path(self, points, color, start, t, dash=None, alpha=1):
-        """Curved arrow that grows from `start`; then dots travel along it."""
-        x, y, u, v = points
-        m, tip = (x+u)/2, u-24
-        whole = sk.PathMeasure(sk.Path().moveTo(x, y).cubicTo(m, y, m, v, tip-8, v).lineTo(tip, v), False)
+    def path(self, points, color, start, t, alpha=1):
+        """Arrow along a cubic curve that grows from `start`; then dots travel along it."""
+        x, y, a, b, m, n, u, v = points
+        size = math.hypot(u-m, v-n)
+        dx, dy = (u-m)/size, (v-n)/size
+        tip = (u-24*dx, v-24*dy)
+        whole = sk.PathMeasure(sk.Path().moveTo(x, y).cubicTo(a, b, m-24*dx, n-24*dy, *tip), False)
         grown, size = ease(t, start, .7), whole.getLength()
-        if grown <= 0:
+        if grown <= 0 or alpha <= 0:
             return
         part = sk.Path()
         whole.getSegment(0, size*grown, part, True)
-        paint = sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=8,
-                         StrokeCap=sk.Paint.kRound_Cap, Color=faded(color, alpha))
-        if dash:
-            paint.setPathEffect(sk.DashPathEffect.Make(dash, 0))
-        self.c.drawPath(part, paint)
+        self.c.drawPath(part, sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=8,
+                                       StrokeCap=sk.Paint.kRound_Cap, Color=faded(color, alpha)))
         if grown < 1:
             return
-        head = sk.Path().moveTo(tip-2, v-15).lineTo(tip+25, v).lineTo(tip-2, v+15).close()
+        head = sk.Path().moveTo(tip[0]-2*dx-15*dy, tip[1]-2*dy+15*dx).lineTo(u, v)
+        head.lineTo(tip[0]-2*dx+15*dy, tip[1]-2*dy-15*dx).close()
         self.c.drawPath(head, sk.Paint(AntiAlias=True, Color=faded(color, alpha)))
         n, period = max(1, round(size/110)), size/190
         for i in range(n):
@@ -471,48 +471,97 @@ class Frame:
                 self.dot(at.x(), at.y(), 11, faded(WHITE, show))
                 self.dot(at.x(), at.y(), 7.5, faded(color, show))
 
+    def straight(self, x, y, u, v, color, start, t, alpha=1):
+        self.path((x, y, x+(u-x)/3, y+(v-y)/3, x+(u-x)*2/3, y+(v-y)*2/3, u, v), color, start, t, alpha)
+
+    def view(self, name, label, x, y, alpha):
+        """Camera picture on a white card with its name below."""
+        if alpha <= 0:
+            return
+        w, h = 200, 186
+        self.c.saveLayerAlpha(None, round(255*alpha))
+        frame = sk.RRect.MakeRectXY(XY(x-w/2, y-h/2, w, h), 14, 14)
+        self.c.drawRRect(frame, sk.Paint(AntiAlias=True, Color=0x6615273A,
+                                         MaskFilter=sk.MaskFilter.MakeBlur(sk.kNormal_BlurStyle, 8)))
+        self.c.drawRRect(frame, sk.Paint(AntiAlias=True, Color=WHITE))
+        self.c.save()
+        self.c.clipRRect(sk.RRect.MakeRectXY(XY(x-w/2+5, y-h/2+5, w-10, 142), 10, 10), True)
+        self.picture(name, x-w/2+5, y-h/2+5, w-10, 142, cover=True)
+        self.c.restore()
+        self.txt(label, x, y+h/2-10, 28, 2, faded(INK, alpha), .5)
+        self.c.restore()
+
     def network(self, d, t):
         self.chapter(d)
-        shown, switch = d["reveal"], d["switch"]  # three inputs, two predictions; start of deployment
-        on = 1-.86*ease(t, switch, .8)  # the force path is only used in training
-        rows, cx = (330, 580, 826), 250
+        shown, switch = d["reveal"], d["switch"]  # inputs of training, observations, decoder; start of deployment
+        on = 1-.88*ease(t, switch, .8)  # the z-style encoder is only used in training
+        mid, rows, left = 600, (322, 590, 860), 180
+        style, prior, look, act, out = 500, 752, 1020, 1368, 1704  # centers from left to right
 
         def label(value, x, y, alpha):
-            self.txt(value, x, y, 34, 2, faded(INK, alpha), .5)
+            for i, line in enumerate(value.splitlines()):
+                self.txt(line, x, y+40*i, 34, 2, faded(INK, alpha), .5)
 
-        # inputs, one after the other
-        for i, (art, name) in enumerate(zip(d["images"], d["inputs"])):
-            a, k = ease(t, shown[i], .6), on if i == 2 else 1
-            w, h = ((276, 222), (240, 176), (240, 176))[i]
-            self.picture(art, cx-w/2, rows[i]-h/2+24*(1-a)-(10 if i == 0 else 6), w, h, alpha=a*k)
-            label(name, cx, rows[i]+(126 if i == 0 else 120), a*k)
-        self.txt(d["note"], cx, rows[2]+157, 28, 1, faded(GREY, ease(t, shown[2], .6)*on), .5)
+        def gripper(x, y, w, poses):
+            for dx, dy, alpha in poses:
+                self.picture("@act_gripper", x+dx-w/2, y+dy-w*.46, w, w*.92, alpha=alpha)
 
-        # encoder: its cubes take the color of each input that has arrived
-        x, y, w = 790, 560, 306
-        h = w*973/838
-        a = ease(t, .3, .7)
-        self.picture("@act_encoder_0", x-w/2, y-h/2, w, h, alpha=a)
+        # training: three inputs of the z-style encoder, one after the other
+        for i, name in enumerate(d["inputs"]):
+            a = ease(t, shown[i], .6)
+            y = rows[i]+24*(1-a)
+            if i:
+                self.picture(("@act_arm", "@act_object")[i-1], left-106, y-86, 212, 160, alpha=a*on)
+            else:
+                gripper(left, y-8, 148, ((-52, 36, .26*a*on), (-6, 10, .46*a*on), (42, -18, a*on)))
+            label(name, left, rows[i]+118, a*on)
+        w, h = 238, 238*990/1052
+        a = ease(t, .1, .6)*on
+        self.picture("@act_style_0", style-w/2, mid-h/2, w, h, alpha=a)
         for i in range(3):
-            self.picture(f"@act_encoder_{i+1}", x-w/2, y-h/2, w, h,
-                         alpha=ease(t, shown[i]+1.1, .5)*(on if i == 2 else 1))
-        label(d["blocks"][0], x, y+h/2+58, a)
-        for i, col in enumerate((BLUE, BLUE, ORANGE)):
-            self.path((410, rows[i], x-w/2-12, y-56+56*i), col, shown[i]+.4, t,
-                      [.1, 17] if i == 2 else None, on if i == 2 else 1)
+            self.picture(f"@act_style_{i+1}", style-w/2, mid-h/2, w, h, alpha=ease(t, shown[i]+1, .5)*on)
+        label(d["blocks"][0], style+14, mid+h/2+46, a)
+        self.path((306, 318, 390, 318, 446, 360, 452, 474), ORANGE, shown[0]+.3, t, on)
+        self.straight(304, mid, style-w/2-10, mid, ORANGE, shown[1]+.3, t, on)
+        self.path((306, 862, 372, 862, 404, 800, 414, 700), ORANGE, shown[2]+.3, t, on)
 
-        # the decoder and the auxiliary objective, each with its prediction
-        for i, (v, art, col) in enumerate(((392, "@act_decoder", BLUE), (770, "@act_auxiliary", ORANGE))):
-            start, k = shown[3+i], on if i else 1
-            a = ease(t, start, .6)*k
-            self.picture(art, 1108, v-112, 244, 224, alpha=a)
-            label(d["blocks"][i+1], 1230, v+162, a)
-            self.path((x+w/2+14, y-26+52*i, 1092, v), col, start-.4, t, None, k)
-            self.path((1370, v, 1464, v), col, start+.5, t, None, k)
-            label(d["outputs"][i], 1654, v+162, ease(t, start+.9, .6)*k)
+        # latent variable: from the encoder in training, sampled from the normal distribution in deployment
+        z = shown[3]
+        a = ease(t, z-.1, .6)
+        self.picture("@act_normal", prior-94, mid-196, 188, 150, alpha=a)
+        self.picture("@act_prior.png", prior-92, mid+34, 184, 46, alpha=a)
+        self.straight(style+w/2+14, mid, look-132, mid, INK, z, t, 1-ease(t, switch, .8))
+        self.straight(prior-60, mid, look-132, mid, INK, z, t, ease(t, switch, .8))
 
-        # predicted action: the gripper moves and leaves earlier poses behind
-        first, cycle = shown[3]+1, 3.1
+        # observation encoder: z, three camera views and the joint states
+        w, h = 232, 232*989/854
+        self.picture("@act_observation_0", look-w/2, mid-h/2, w, h, alpha=ease(t, z-.3, .6))
+        self.picture("@act_observation_1", look-w/2, mid-h/2, w, h, alpha=ease(t, z+.8, .5))
+        self.picture("@act_observation_2", look-w/2, mid-h/2, w, h, alpha=ease(t, shown[4]+1, .5))
+        label(d["blocks"][1], look, mid+h/2+37, ease(t, z-.3, .6))
+        places = ((look-112, 312), (look+112, 312), (look-160, 910))
+        for i, ((name, title), (x, y)) in enumerate(zip(d["views"], places)):
+            a = ease(t, shown[4]-.1+.18*i, .6)
+            self.view(name, title, x, y+20*(1-a), a)
+        a = ease(t, shown[4]+.44, .6)
+        self.picture("@act_arm", look+48, 818+20*(1-a), 180, 136, alpha=a)
+        label(d["inputs"][1], look+138, 988, a)
+        s = shown[4]+.5
+        self.straight(look-64, 416, look-64, 470, BLUE, s, t)
+        self.straight(look+86, 416, look+86, 482, BLUE, s, t)
+        self.path((look-146, 808, look-146, 760, look-132, 726, look-100, 696), BLUE, s+.2, t)
+        self.path((look+140, 808, look+140, 760, look+132, 726, look+100, 696), BLUE, s+.2, t)
+
+        # decoder and predicted actions: the gripper moves and leaves earlier poses behind
+        s = shown[5]
+        w, h = 212, 212*990/1052
+        self.straight(look+130, mid, act-w/2-10, mid, INK, s-.4, t)
+        a = ease(t, s-.1, .6)
+        self.picture("@act_decoder", act-w/2, mid-h/2, w, h, alpha=a)
+        label(d["blocks"][2], act, mid+h/2+52, a)
+        self.straight(act+w/2+12, mid, out-158, mid, INK, s+.4, t)
+        label(d["output"], out, mid+h/2+52, ease(t, s+.7, .6))
+        first, cycle = s+.8, 3.1
         if t > first:
             now = (t-first) % cycle
             pose = smooth(now/1.7)
@@ -520,35 +569,15 @@ class Frame:
             for q, alpha in ((0, .26), (.5, .46), (pose, 1)):
                 if q < pose or alpha == 1:
                     trail = clamp((pose-q)*5) if alpha < 1 else 1
-                    self.picture("@act_gripper", 1490+144*q, 346-84*q, 188, 174, alpha=a*alpha*trail)
-
-        # predicted force over time (schematic)
-        gx, gy, gw, gh = 1534, 868, 250, 172
-        a, seen = ease(t, shown[4]+.95, .5)*on, clamp((t-shown[4]-1.25)/1.8)
-        curve = sk.Path().moveTo(gx, gy-.03*gh)
-        for c in ((.12, .03, .16, .04, .22, .10), (.32, .22, .30, .86, .46, .88),
-                  (.60, .90, .64, .72, .72, .70), (.84, .67, .80, .04, 1, .03)):
-            curve.cubicTo(*[gx+gw*c[n] if n % 2 == 0 else gy-gh*c[n] for n in range(6)])
-        area = sk.Path(curve).lineTo(gx+gw, gy).lineTo(gx, gy).close()
-        self.line(gx, gy+2, gx+gw+14, gy+2, faded(0xff8FA2B1, a), 4)
-        self.line(gx, gy+2, gx, gy-gh-16, faded(0xff8FA2B1, a), 4)
-        if seen:
-            self.c.save()
-            self.c.clipRect(XY(gx-6, gy-gh-20, 6+(gw+8)*seen, gh+40))
-            shade = sk.GradientShader.MakeLinear([sk.Point(0, gy-gh), sk.Point(0, gy)],
-                                                 [faded(0xffF7A877, a), faded(0xffFEF3EC, a)])
-            self.c.drawPath(area, sk.Paint(AntiAlias=True, Shader=shade))
-            self.c.drawPath(curve, sk.Paint(AntiAlias=True, Style=sk.Paint.kStroke_Style, StrokeWidth=9,
-                                            StrokeCap=sk.Paint.kRound_Cap, Color=faded(ORANGE, a)))
-            self.c.restore()
+                    gripper(out-62+136*q, mid+34-82*q, 176, ((0, 0, a*alpha*trail),))
 
         # training, then deployment
         later = ease(t, switch, .8)
-        for name, left, k in zip(d["phases"], (1170, 1500), (1-later, later)):
-            self.rect(left, 1018, 300, 5, LINE)
-            self.rect(left, 1018, 300, 5, faded(ORANGE, k))
-            self.txt(name, left+150, 1002, 34, 2, 0xff8494A2, .5)
-            self.txt(name, left+150, 1002, 34, 2, faded(INK, k), .5)
+        for name, x, k in zip(d["phases"], (1330, 1600), (1-later, later)):
+            self.rect(x, 1018, 250, 5, LINE)
+            self.rect(x, 1018, 250, 5, faded(ORANGE, k))
+            self.txt(name, x+125, 1002, 34, 2, 0xff8494A2, .5)
+            self.txt(name, x+125, 1002, 34, 2, faded(INK, k), .5)
 
     def examples(self, d, t):
         self.chapter(d)
@@ -728,7 +757,8 @@ def render(preview, selected, narrated):
         if not preview:
             encoder.stdin.close()
             code = encoder.wait()
-            sound.unlink(missing_ok=True)
+            if narrated:
+                sound.unlink(missing_ok=True)
             if code:
                 raise RuntimeError("FFmpeg failed")
     if not preview:

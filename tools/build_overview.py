@@ -179,52 +179,91 @@ class Overview:
         """Short form of the ACT diagram (build_learning_diagram.py) with the same renders."""
         art = Diagram(self.page)
 
-        def label(x, y, title, detail=None):
-            self.text(x, y, title, 23, "semibold", align="center")
-            if detail:
-                self.text(x, y+27, detail, 21, "regular", SUB, "center")
+        def label(x, y, *lines):
+            for i, line in enumerate(lines):
+                self.text(x, y+25*i, line, 23, "semibold", align="center")
 
-        def scaled(draw, x, y, factor):
+        def style(x, y):
+            art.mixed(x, y, [("italic", "z"), ("semibold", "-style")], 23)
+            self.text(x, y+25, "encoder", 23, "semibold", align="center")
+
+        def latent(x, y):
+            art.mixed(x, y, [("semibold", "Latent "), ("italic", "z")], 23)
+
+        def views(x, y, factor):
             self.page.saveState()
             self.page.translate(x, -y)
             self.page.scale(factor, factor)
-            draw(0, 0)
+            art.photos(0, 0)
             self.page.restoreState()
 
-        def inputs(xs, y, base):
-            scaled(art.photos, xs[0], y, .70)
-            art.render("arm", xs[1], y, 122)
-            art.render("object", xs[2], y, 126)
-            label(xs[0], base, "Images")
-            label(xs[1], base, "Joint states")
-            label(xs[2], base, "Force", "training only")
-
+        warm, cold = ("#fef5ef", "#f0a67c"), ("#f1f7fb", "#8fb9d2")
         if compact:
             self.text(240, 38, "Learning", 30, "bold", align="center")
-            inputs((88, 240, 398), 122, 208)
-            art.flow((88, 222, 88, 262, 200, 236, 200, 272), color=BLUE, width=4.5, size=.78)
-            art.flow((240, 222, 240, 240, 240, 254, 240, 264), color=BLUE, width=4.5, size=.78)
-            art.flow((398, 250, 398, 274, 280, 246, 280, 272), color=ORANGE, width=4.5, dash=[.1, 9], size=.78)
-            art.render("encoder", 240, 372, 146)
-            self.text(330, 382, "ACT policy", 23, "semibold")
-            art.flow((190, 446, 190, 478, 112, 462, 112, 494), color=BLUE, width=4.5, size=.78)
-            art.flow((290, 446, 290, 478, 368, 462, 368, 494), color=ORANGE, width=4.5, size=.78)
-            scaled(lambda x, y: art.action(x, y, arrow=False), 114, 571, .86)
-            scaled(art.force, 368, 582, .86)
-            label(112, 677, "Predicted action")
-            label(368, 677, "Predicted force")
+            thin = {"width": 4.5, "size": .78}
+            art.panel(8, 54, 472, 330, *warm)
+            self.text(24, 84, "Training only", 23, "bold", "#c04a06")
+            art.chunk(88, 137, .56, False)
+            art.render("arm", 240, 142, 92)
+            art.render("object", 390, 142, 100)
+            label(88, 208, "Actions")
+            label(240, 208, "Joint states")
+            label(390, 208, "Forces")
+            art.render("z_encoder", 240, 280, 90)
+            art.flow((88, 218, 88, 262, 130, 272, 172, 272), color=ORANGE, **thin)
+            art.flow((240, 215, 240, 218, 240, 221, 240, 224), color=ORANGE, **thin)
+            art.flow((390, 218, 390, 248, 350, 258, 308, 262), color=ORANGE, **thin)
+            style(390, 290)
+            art.panel(8, 340, 472, 704, *cold)
+            self.text(456, 370, "Inference", 23, "bold", BLUE, "right")
+            art.render("normal_z", 80, 420, 96)
+            art.flow((206, 312, 180, 344, 120, 336, 96, 362), color=INK, **thin)
+            views(236, 432, .54)
+            art.render("arm", 390, 428, 88)
+            latent(80, 490)
+            label(236, 502, "Camera views")
+            label(390, 502, "Joint states")
+            art.render("observation_encoder", 88, 588, 98)
+            art.flow((80, 498, 80, 502, 80, 506, 80, 512), color=BLUE, **thin)
+            art.flow((210, 512, 200, 534, 176, 546, 152, 552), color=BLUE, **thin)
+            art.flow((390, 512, 390, 552, 250, 520, 154, 580), color=BLUE, **thin)
+            art.render("decoder", 254, 602, 88)
+            art.chunk(398, 593, .56, False)
+            art.straight(150, 604, 194, 604, INK, 4.5, .78)
+            art.straight(304, 604, 334, 604, INK, 4.5, .78)
+            label(88, 670, "Observation", "encoder")
+            label(254, 670, "Action", "decoder")
+            label(398, 670, "Predicted", "actions")
         else:
             self.line([(17, 0), (1423, 0)])
-            self.text(17, 100, "Learning", 30, "bold")
-            inputs((258, 432, 606), 86, 172)
-            for start in (706, 906):
-                self.arrow(start, 90, 36, 0, 4)
-            art.render("encoder", 826, 86, 114)
-            label(826, 172, "ACT policy")
-            scaled(art.action, 1060, 76, .77)
-            scaled(art.force, 1318, 86, .82)
-            label(1056, 172, "Predicted action")
-            label(1318, 172, "Predicted force")
+            y = 138
+            art.panel(17, 18, 556, 250, *warm)
+            art.panel(570, 18, 1423, 250, *cold)
+            self.text(34, 50, "Learning", 30, "bold")
+            self.text(540, 50, "Training only", 24, "bold", "#c04a06", "right")
+            self.text(1406, 50, "Inference", 24, "bold", BLUE, "right")
+            art.chunk(84, y, .56, False)
+            art.render("arm", 202, y, 96)
+            art.render("object", 320, y, 104)
+            art.render("z_encoder", 474, y, 104)
+            label(84, 212, "Actions")
+            label(202, 212, "Joint states")
+            label(320, 212, "Forces")
+            style(474, 212)
+            art.render("normal_z", 658, y, 104)
+            views(796, y, .62)
+            art.render("arm", 930, y, 96)
+            art.render("observation_encoder", 1076, y, 98)
+            art.render("decoder", 1224, y, 96)
+            art.chunk(1364, y, .54, False)
+            latent(658, 212)
+            label(796, 212, "Camera", "views")
+            label(930, 212, "Joint", "states")
+            label(1076, 212, "Observation", "encoder")
+            label(1224, 212, "Action", "decoder")
+            label(1364, 212, "Predicted", "actions")
+            for x, u, color in ((380, 416, ORANGE), (532, 602, INK), (986, 1022, BLUE), (1130, 1170, INK), (1274, 1304, INK)):
+                art.straight(x, y, u, y, color, 5, .8)
 
     def render(self, columns, curves, filename, pixels):
         drawings = (self.grasp, lambda: self.twin(*curves), self.objects,
@@ -247,9 +286,10 @@ class Overview:
 
 
 if __name__ == "__main__":
-    for name, font in [("regular", "segoeui"), ("semibold", "seguisb"), ("bold", "segoeuib")]:
+    for name, font in [("regular", "segoeui"), ("semibold", "seguisb"), ("bold", "segoeuib"),
+                       ("italic", "seguisbi")]:
         pdfmetrics.registerFont(TTFont(name, f"C:/Windows/Fonts/{font}.ttf"))
     curves = load_curves()
-    Overview(1440, 926).render(3, curves, "figure1.png", 2880)
-    Overview(960, 1400).render(2, curves, "figure1-tablet.jpg", 1920)
-    Overview(480, 2820).render(1, curves, "figure1-mobile.jpg", 864)
+    Overview(1440, 970).render(3, curves, "figure1.png", 2880)
+    Overview(960, 1424).render(2, curves, "figure1-tablet.jpg", 1920)
+    Overview(480, 2844).render(1, curves, "figure1-mobile.jpg", 864)

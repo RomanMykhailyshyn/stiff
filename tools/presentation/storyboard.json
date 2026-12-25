@@ -122,16 +122,15 @@
       "caption": "Force measurements guide training of the Action Chunking Transformer. At deployment the policy receives only camera images and robot joint states."
     },
     {
-      "id": "network", "seconds": 12, "reveal": [0.2, 1.0, 1.8, 3.3, 3.65], "chapter": "Robot learning",
+      "id": "network", "seconds": 13, "reveal": [0.2, 0.9, 1.6, 3.2, 4.0, 5.2], "chapter": "Robot learning",
       "heading": "Force guides training, not deployment",
-      "images": ["@act_photos", "@act_arm", "@act_object"],
-      "inputs": ["Images", "Joint states", "Force"],
-      "note": "training only",
-      "blocks": ["State-force encoder", "Action decoder", "Auxiliary objective"],
-      "outputs": ["Predicted action", "Predicted force"],
+      "inputs": ["Actions", "Joint states", "Forces"],
+      "views": [["@act_top.jpg", "Top view"], ["@act_side.jpg", "Side view"], ["@act_wrist.jpg", "Wrist view"]],
+      "blocks": ["z-style\nencoder", "Observation\nencoder", "Action decoder"],
+      "output": "Predicted actions",
       "phases": ["Training", "Deployment"],
-      "switch": 8,
-      "caption": "During training, the encoder receives images, joint states and force. An auxiliary objective makes it predict the force. In deployment, only images and joint states remain and the decoder predicts the next actions."
+      "switch": 8.6,
+      "caption": "During training, a z-style encoder receives actions, joint states and forces. The observation encoder combines its output z with three camera views and the joint states, and the decoder predicts the next actions. In deployment, z is sampled from a normal distribution."
     },
     {
       "id": "banana", "seconds": 10.5, "chapter": "Robot learning",
