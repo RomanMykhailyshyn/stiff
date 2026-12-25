@@ -686,7 +686,7 @@
           <h3 class="title is-3">Robot Learning with STIFF</h3>
           <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
           <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=3" width="1008" height="681" alt="During training only, a z-style encoder receives actions, joint states and forces. The observation encoder receives z, which follows a standard normal distribution, together with a top view, a side view, a wrist view and the joint states. The action decoder predicts the actions.">
-          <p class="caption">ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution. The top and wrist views are rendered with the digital twin.</p>
+          <p class="caption">ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution.</p>
           <h4 class="title is-4">Success rate</h4>
           <div class="table-wrap">
             <table class="data-table" aria-label="Pick-and-place success rate by object and finger">
