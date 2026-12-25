@@ -70,6 +70,7 @@ img.fig { cursor: zoom-in; }
 .data-table thead th { font-weight: 600; color: var(--ink); border-bottom: 1px solid #9a9a9a; white-space: nowrap; }
 .data-table thead tr:last-child th { border-bottom: 1.5px solid var(--ink); }
 .data-table th:first-child, .data-table td:first-child { font-weight: 600; text-align: left; border-right: 1px solid var(--line); }
+.data-table thead tr + tr th:first-child { text-align: center; border-right: none; }   /* second header row: its first cell is not in the first column */
 .data-table tbody tr:hover td { background: #fafafa; }
 .data-table tr.ours td { background: var(--accent-soft); }
 .data-table tr.ours td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
