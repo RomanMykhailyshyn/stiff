@@ -541,8 +541,8 @@
             </span>
           </div>
           <h5 class="title is-5 subhead">One finger, three simulators</h5>
-          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/rl_twin_vs_rig.png?v=3" alt="Force-displacement curves at six orientations, loading and unloading: rig, finite-element twin, and the reduced twin in MuJoCo, Gazebo and Isaac Lab">
-          <p class="caption" id="twin-rl-caption">Push force against displacement during loading (top, solid lines, filled markers) and unloading (bottom, dashed lines, hollow markers): rig mean &plusmn; SD over 10 trials (blue), finite-element twin (orange), and the reduced twin in MuJoCo (red), Gazebo (purple) and Isaac Lab (brown). The finite-element twin is elastic, so its loading curve is repeated in the bottom row.</p>
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/twin/rl_twin_vs_rig.png?v=4" alt="Force-displacement curves at six orientations, loading and unloading: rig, finite-element twin, and the reduced twin in MuJoCo, Gazebo and Isaac Lab">
+          <p class="caption" id="twin-rl-caption">Push force against displacement during loading (top, solid lines, filled markers) and unloading (bottom, dashed lines, hollow markers): rig mean &plusmn; SD over 10 trials (blue), finite-element twin (orange), and the reduced twin in MuJoCo (red), Gazebo (purple) and Isaac Lab (brown).</p>
           <div class="table-wrap">
             <table class="data-table" aria-label="Force error of the finite-element twin and of the reduced twin in three simulators">
               <thead>
@@ -550,17 +550,17 @@
                 <tr><th>FEM</th><th>MuJoCo</th><th>Gazebo</th><th>Isaac Lab</th><th>FEM</th><th>MuJoCo</th><th>Gazebo</th><th>Isaac Lab</th></tr>
               </thead>
               <tbody>
-                <tr><td>0&deg;</td><td>0.54&nbsp;(2.5)</td><td>0.64&nbsp;(3.0)</td><td>0.62&nbsp;(2.9)</td><td>0.57&nbsp;(2.7)</td><td>2.10&nbsp;(9.8)</td><td>0.80&nbsp;(3.7)</td><td>0.79&nbsp;(3.7)</td><td>0.76&nbsp;(3.6)</td></tr>
-                <tr><td>10&deg;</td><td>0.64&nbsp;(3.7)</td><td>0.70&nbsp;(4.0)</td><td>0.68&nbsp;(3.9)</td><td>0.63&nbsp;(3.6)</td><td>1.64&nbsp;(9.4)</td><td>0.78&nbsp;(4.5)</td><td>0.77&nbsp;(4.4)</td><td>0.76&nbsp;(4.4)</td></tr>
-                <tr><td>20&deg;</td><td>0.42&nbsp;(3.2)</td><td>0.49&nbsp;(3.7)</td><td>0.47&nbsp;(3.6)</td><td>0.44&nbsp;(3.4)</td><td>1.38&nbsp;(10.5)</td><td>0.51&nbsp;(3.9)</td><td>0.51&nbsp;(3.9)</td><td>0.50&nbsp;(3.8)</td></tr>
-                <tr><td>30&deg;</td><td>0.37&nbsp;(3.8)</td><td>0.30&nbsp;(3.2)</td><td>0.30&nbsp;(3.1)</td><td>0.32&nbsp;(3.3)</td><td>1.33&nbsp;(14.0)</td><td>0.21&nbsp;(2.2)</td><td>0.21&nbsp;(2.2)</td><td>0.20&nbsp;(2.1)</td></tr>
-                <tr><td>40&deg;</td><td>0.37&nbsp;(5.7)</td><td>0.28&nbsp;(4.3)</td><td>0.28&nbsp;(4.3)</td><td>0.31&nbsp;(4.8)</td><td>1.20&nbsp;(18.5)</td><td>0.13&nbsp;(2.0)</td><td>0.16&nbsp;(2.5)</td><td>0.19&nbsp;(2.9)</td></tr>
-                <tr><td>50&deg;</td><td>0.32&nbsp;(6.8)</td><td>0.31&nbsp;(6.5)</td><td>0.31&nbsp;(6.5)</td><td>0.34&nbsp;(7.1)</td><td>1.06&nbsp;(22.4)</td><td>0.35&nbsp;(7.4)</td><td>0.35&nbsp;(7.5)</td><td>0.39&nbsp;(8.3)</td></tr>
-                <tr><td>Mean</td><td>0.44&nbsp;(4.3)</td><td>0.45&nbsp;(4.1)</td><td>0.44&nbsp;(4.1)</td><td>0.43&nbsp;(4.2)</td><td>1.45&nbsp;(14.1)</td><td>0.46&nbsp;(4.0)</td><td>0.47&nbsp;(4.0)</td><td>0.47&nbsp;(4.2)</td></tr>
+                <tr><td>0&deg;</td><td>0.54&nbsp;(2.5)</td><td>0.64&nbsp;(3.0)</td><td>0.62&nbsp;(2.9)</td><td>0.57&nbsp;(2.7)</td><td>1.19&nbsp;(5.6)</td><td>0.80&nbsp;(3.7)</td><td>0.79&nbsp;(3.7)</td><td>0.76&nbsp;(3.6)</td></tr>
+                <tr><td>10&deg;</td><td>0.64&nbsp;(3.7)</td><td>0.70&nbsp;(4.0)</td><td>0.68&nbsp;(3.9)</td><td>0.63&nbsp;(3.6)</td><td>1.16&nbsp;(6.7)</td><td>0.78&nbsp;(4.5)</td><td>0.77&nbsp;(4.4)</td><td>0.76&nbsp;(4.4)</td></tr>
+                <tr><td>20&deg;</td><td>0.42&nbsp;(3.2)</td><td>0.49&nbsp;(3.7)</td><td>0.47&nbsp;(3.6)</td><td>0.44&nbsp;(3.4)</td><td>0.88&nbsp;(6.7)</td><td>0.51&nbsp;(3.9)</td><td>0.51&nbsp;(3.9)</td><td>0.50&nbsp;(3.8)</td></tr>
+                <tr><td>30&deg;</td><td>0.37&nbsp;(3.8)</td><td>0.30&nbsp;(3.2)</td><td>0.30&nbsp;(3.1)</td><td>0.32&nbsp;(3.3)</td><td>0.83&nbsp;(8.7)</td><td>0.21&nbsp;(2.2)</td><td>0.21&nbsp;(2.2)</td><td>0.20&nbsp;(2.1)</td></tr>
+                <tr><td>40&deg;</td><td>0.37&nbsp;(5.7)</td><td>0.28&nbsp;(4.3)</td><td>0.28&nbsp;(4.3)</td><td>0.31&nbsp;(4.8)</td><td>0.75&nbsp;(11.6)</td><td>0.13&nbsp;(2.0)</td><td>0.16&nbsp;(2.5)</td><td>0.19&nbsp;(2.9)</td></tr>
+                <tr><td>50&deg;</td><td>0.32&nbsp;(6.8)</td><td>0.31&nbsp;(6.5)</td><td>0.31&nbsp;(6.5)</td><td>0.34&nbsp;(7.1)</td><td>0.62&nbsp;(13.1)</td><td>0.35&nbsp;(7.4)</td><td>0.35&nbsp;(7.5)</td><td>0.39&nbsp;(8.3)</td></tr>
+                <tr><td>Mean</td><td>0.44&nbsp;(4.3)</td><td>0.45&nbsp;(4.1)</td><td>0.44&nbsp;(4.1)</td><td>0.43&nbsp;(4.2)</td><td>0.90&nbsp;(8.7)</td><td>0.46&nbsp;(4.0)</td><td>0.47&nbsp;(4.0)</td><td>0.47&nbsp;(4.2)</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="caption">Force error against the rig mean: RMSE in N and, in brackets, as a percentage of the largest force measured at that angle (from 21.4 N at 0&deg; to 4.7 N at 50&deg;). For unloading, the FEM column uses its elastic loading curve.</p>
+          <p class="caption">Force error against the rig mean: RMSE in N and, in brackets, as a percentage of the largest force measured at that angle (from 21.4 N at 0&deg; to 4.7 N at 50&deg;). The finite-element twin models contact friction but not the energy lost in the material, so its error is larger during unloading.</p>
 
           <h5 class="title is-5 subhead">All six sections adapt to an orange</h5>
           <div class="columns is-mobile is-multiline">
