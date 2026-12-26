@@ -52,6 +52,10 @@ section.band { background: var(--band); }
 .section h3.title { margin-top: 0.5rem; }
 .subhead { margin-top: 2.5rem !important; }
 
+/* one formula in two parts: the second part moves to a new line on narrow screens */
+.formula { font-size: min(1.15rem, 4.4vw); text-align: center; margin: 1em 0; }
+.formula mjx-container { margin: 0 0.6em; }
+
 .desc { text-align: justify; hyphens: auto; font-size: 1.05rem; line-height: 1.65; margin-bottom: 1rem; }
 .caption { text-align: center; font-size: 0.93rem; color: var(--muted); margin: 0.5rem auto 1.4rem; max-width: 52rem; }
 figure img, .fig { width: 100%; border-radius: 6px; }
