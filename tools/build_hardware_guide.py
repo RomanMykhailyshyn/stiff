@@ -168,7 +168,7 @@ def overview():
 def printing():
     header(2, "Printing", "Print and prepare 34 pieces")
     text(L, 73, "Print and prepare 34 pieces", 23, True)
-    paragraph(L, 112, R-L, "Open the parts folder in the CAD archive. Import the STL files in millimetres at 100% scale. Use the matching STEP files if you need to edit a part.", 10.5, 15)
+    paragraph(L, 112, R-L, "Open the parts folder in the CAD archive. Import the STL files in millimeters at 100% scale. Use the matching STEP files if you need to edit a part.", 10.5, 15)
     rows = [
         ("finger-section", "Finger sections", ["finger-section"], 12),
         ("fastener-lower", "Lower fasteners", ["fastener-lower-a", "fastener-lower-b"], 2),
@@ -240,7 +240,7 @@ def dataset_objects():
     pdf.drawImage(str(IMAGES / "hri/objects.jpg"), L, H-322, R-L, 173, preserveAspectRatio=True)
     text(L, 340, "Choose an object and the adapter", 14, True)
     text(R, 344, "Download all 12 STLs (ZIP)", 9, True, RED, right=True, url=WEB+"static/cad/STIFF_Objects.zip")
-    paragraph(L, 366, R-L, "Import both halves of your chosen object and both adapter pieces in millimetres at 100% scale.")
+    paragraph(L, 366, R-L, "Import both halves of your chosen object and both adapter pieces in millimeters at 100% scale.")
     fill(L, 391, R-L, 23, PALE)
     for x, label in [(8, "Model"), (138, "Part 1"), (333, "Part 2")]:
         text(L+x, 396, label, 9.5, True)
