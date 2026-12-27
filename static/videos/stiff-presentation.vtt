@@ -54,8 +54,8 @@ In the rigid-finger example, one end of the banana catches on the basket rim. Th
 00:02:32.700 --> 00:02:43.200
 Selected deployments with sectional fingers show the robot picking up objects with flat, cylindrical and spherical surfaces.
 
-00:02:43.200 --> 00:02:52.200
-With STIFF, the learned policies succeeded in 98% of the rollouts, compared with 92% for the classic finger. The rigid fingers averaged 75% over four objects because they could not grasp the orange.
+00:02:43.200 --> 00:02:52.900
+With STIFF, the learned policies succeeded in 98% of the rollouts, compared with 88% for the classic finger, and applied the lowest median peak force. The rigid fingers averaged 75% over four objects because they could not grasp the orange.
 
-00:02:52.200 --> 00:02:59.200
+00:02:52.900 --> 00:02:59.900
 STIFF preserved holding force under angular error and reduced peak loads in teleoperation. The project page includes the design, data plots and trial videos.
