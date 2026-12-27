@@ -59,12 +59,14 @@ section.band { background: var(--band); }
 .desc { text-align: justify; hyphens: auto; font-size: 1.05rem; line-height: 1.65; margin-bottom: 1rem; }
 .caption { text-align: center; font-size: 0.93rem; color: var(--muted); margin: 0.5rem auto 1.4rem; max-width: 52rem; }
 figure img, .fig { width: 100%; border-radius: 6px; }
+/* gray sections: the white background of plots and drawings takes on the color of the section */
+section.band .fig, section.band figure img, section.is-light .fig { mix-blend-mode: multiply; }
 img.fig { cursor: zoom-in; }
 
 /* ---------- Data tables (booktabs style) ---------- */
 .table-wrap { overflow-x: auto; margin: 0.5rem 0; }
 .data-table {
-  width: 100%; border-collapse: collapse; background: #fff;
+  width: 100%; border-collapse: collapse;   /* no background: tables look the same on white and gray sections */
   font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
 }
 .data-table th, .data-table td {
@@ -75,10 +77,10 @@ img.fig { cursor: zoom-in; }
 .data-table thead tr:last-child th { border-bottom: 1.5px solid var(--ink); }
 .data-table th:first-child, .data-table td:first-child { font-weight: 600; text-align: left; border-right: 1px solid var(--line); }
 .data-table thead tr + tr th:first-child { text-align: center; border-right: none; }   /* second header row: its first cell is not in the first column */
-.data-table tbody tr:hover td { background: #fafafa; }
+.data-table tbody tr:hover td { background: rgba(0, 0, 0, 0.025); }
 .data-table tr.ours td { background: var(--accent-soft); }
 .data-table tr.ours td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
-.data-table .note-row td { font-weight: normal; font-style: italic; background: #fafafa; }
+.data-table .note-row td { font-weight: normal; font-style: italic; background: rgba(0, 0, 0, 0.025); }
 
 /* ---------- "Coming soon" blocks for material that does not exist yet ---------- */
 .placeholder {
@@ -163,10 +165,11 @@ img.fig { cursor: zoom-in; }
 @media (max-width: 768px) { .force-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* ---------- Key results, quotes, lists ---------- */
-.stat-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1rem 0 1.5rem; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+@media (max-width: 768px) { .stat-row { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; } }
 .stat {
   background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); padding: 1.1rem 0.9rem 1rem; flex: 1 1 160px; max-width: 200px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); padding: 1.1rem 0.9rem 1rem;
 }
 .stat .num { font-size: 2rem; font-weight: bold; font-family: 'Google Sans', sans-serif; color: var(--accent-ink); line-height: 1.2; }
 .stat .lbl { font-size: 0.9rem; color: var(--muted); margin-top: 0.3rem; }
