@@ -595,30 +595,36 @@ class Frame:
     def rates(self, d, t):
         self.c.clear(NIGHT)
         self.chapter(d, dark=True)
-        rows = [(686+94*i, name, name == "STIFF") for i, name in enumerate(d["labels"])]
-        self.rect(68, rows[-1][0]-45, 1784, 90, 0xff1A3245)
-        for y, name, stiff in rows:
-            self.txt(name, 92, y+12, 35, 2 if stiff else 1, WHITE if stiff else PALE)
-        for n, (name, photo, values) in enumerate(d["objects"]):
-            x, s = 262+257*n + (30 if photo is None else 0), t-.3-.5*n
-            a = ease(s, 0, .6)
-            if photo:
-                self.picture(photo, x, 240, 234, 270, cover=True, alpha=.2+.8*a)
+        blocks = [(top, [(top+54+56*i, name, name == "STIFF") for i, name in enumerate(d["labels"])]) for top in (516, 758)]
+        for (top, rows), chart, start in zip(blocks, d["charts"], d["reveal"]):
+            shown = .35+.65*ease(t, start, .5)
+            self.rect(68, rows[-1][0]-27, 1784, 54, 0xff1A3245)
+            self.txt(chart, 92, top, 30, 2, faded(WARM, shown))
+            for y, name, stiff in rows:
+                self.txt(name, 92, y+11, 31, 2 if stiff else 1, WHITE if stiff else PALE)
+        for n, (name, photo, *values) in enumerate(d["objects"]):
+            x, late = 262+257*n + (30 if photo is None else 0), t-.3-.35*n
+            a = ease(late, 0, .6)
+            if photo:  # the lower part of the photo shows the object
+                self.picture(photo, x, 228, 234, 186, crop=(0, 98, 468, 322), cover=True, alpha=.2+.8*a)
             else:
-                self.line(x-28, 240, x-28, 925, 0xff39536A)
-                self.txt(f"{values[-1]}%", x-4, 418, 122, 2, faded(WARM, a))
-                self.txt("STIFF", x, 480, 36, 2, faded(WHITE, a))
-            self.txt(name, x, 573, 36, 2, faded(WHITE, .35+.65*a))
-            for i, (y, _, stiff) in enumerate(rows):
-                start = .35+.12*i
-                if values[i] is None:
-                    self.txt("N/A", x, y+12, 33, 1, faded(PALE, ease(s, start, .5)))
-                    continue
-                length = 126*values[i]/100*ease(s, start, 1)
-                self.rect(x, y-22, length, 44, ORANGE if stiff else 0xff88A8BC)
-                if s >= start+.97:
-                    self.txt(f"{values[i]}%", x+12+length, y+12, 33, 2, WHITE)
-        self.txt(d["note"], 92, 1000, 32, 1, PALE)
+                self.line(x-28, 228, x-28, 951, 0xff39536A)
+                self.txt(f"{values[0][-1]}%", x-4, 338, 104, 2, faded(WARM, a))
+                self.txt("success with STIFF", x, 388, 28, 2, faded(WHITE, a))
+            self.txt(name, x, 457, 34, 2, faded(WHITE, .35+.65*a))
+            for k, (_, rows) in enumerate(blocks):
+                s = late if k == 0 else t-d["reveal"][1]-.07*n
+                top = max(v for o in d["objects"] for v in o[2+k] if v is not None)
+                for i, (y, _, stiff) in enumerate(rows):
+                    value, start = values[k][i], .3+.1*i
+                    if value is None:
+                        self.txt("N/A", x, y+11, 30, 1, faded(PALE, ease(s, start, .5)))
+                        continue
+                    length = 126*value/top*ease(s, start, .9)
+                    self.rect(x, y-18, length, 36, ORANGE if stiff else 0xff88A8BC)
+                    if s >= start+.87:
+                        self.txt(f"{value:.1f}" if k else f"{value}%", x+12+length, y+11, 30, 2, WHITE)
+        self.txt(d["note"], 92, 1013, 30, 1, PALE)
 
     def close(self, d, t):
         self.picture("stiff_logo.png", 88, 105, 112, 112)
