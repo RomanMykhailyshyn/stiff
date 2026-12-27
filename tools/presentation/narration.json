@@ -81,12 +81,13 @@
     ]
   },
   "trials": {
-    "seconds": 6.8,
-    "videos": [["learning/edited/Sectional_box_1.mp4", 6.6, 1], ["learning/edited/Sectional_can_1.mp4", 7, 1], ["learning/edited/Sectional_orange_1.mp4", 6.2, 1]],
+    "seconds": 6.4,
+    "videos": [["learning/edited/Sectional_box_1.mp4", 7, 1], ["learning/edited/Sectional_can_1.mp4", 7.4, 1], ["learning/edited/Sectional_orange_1.mp4", 6.6, 1]],
     "narration": ["Further deployments cover objects with flat, cylindrical, and spherical surfaces."]
   },
   "rates": {
-    "narration": ["With the sectional fingers, the policies achieved an average success rate of 98%, compared with 92% for the classic fingers."]
+    "reveal": [0, "and"],
+    "narration": ["With the sectional fingers, the policies achieved the highest average success rate of 98%, and applied the lowest median peak force to the objects."]
   },
   "close": {
     "credit": "Narration: computer voice created with Breeze TTS 2",
