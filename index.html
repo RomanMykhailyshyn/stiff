@@ -27,7 +27,7 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
-  <link rel="stylesheet" href="static/css/stiff.css?v=t3">
+  <link rel="stylesheet" href="static/css/stiff.css?v=t4">
 </head>
 
 <body>
@@ -126,7 +126,7 @@
         <div class="stat"><div class="num">26.6 N</div><div class="lbl">mean holding force at 40&ndash;50&deg; misalignment, the highest among tested compliant fingers, with the lowest torque</div></div>
         <div class="stat"><div class="num">&minus;37.7%</div><div class="lbl">mean peak force on objects vs. rigid fingers across four shared objects (24 operators)</div></div>
         <div class="stat"><div class="num">96%</div><div class="lbl">teleoperated trials with no drop or re-grasp (rigid: 79%, classic Fin-Ray: 92%)</div></div>
-        <div class="stat"><div class="num">98%</div><div class="lbl">mean success rate of the learned policies in autonomous pick-and-place (classic Fin-Ray: 92%, rigid: 75% without the orange)</div></div>
+        <div class="stat"><div class="num">98%</div><div class="lbl">mean success rate of the learned policies in autonomous pick-and-place (classic Fin-Ray: 88%, rigid: 75% without the orange)</div></div>
       </div>
     </div>
   </section>
@@ -154,9 +154,9 @@
         <video id="presentation-film" controls playsinline preload="none" width="1920" height="1080"
                aria-label="Narrated STIFF research presentation on finger design, grasping and robot learning"
                poster="./static/videos/stiff-presentation.jpg?v=a2">
-          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n2" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n2">
-          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n2">Watch the STIFF presentation</a>
+          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n3" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n3">
+          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n3">Watch the STIFF presentation</a>
         </video>
         <button type="button" hidden aria-controls="presentation-film">Play presentation</button>
       </div>
@@ -712,7 +712,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Robot Learning with STIFF</h3>
-          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success and on the peak force applied to the object.</p>
+          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success, on the peak force applied to the object and on the smoothness of the motion.</p>
           <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=3" width="1008" height="681" alt="During training only, a z-style encoder receives actions, joint states and forces. The observation encoder receives z, which follows a standard normal distribution, together with a top view, a side view, a wrist view and the joint states. The action decoder predicts the actions.">
           <p class="caption">ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution.</p>
           <h4 class="title is-4">Success rate</h4>
@@ -723,13 +723,33 @@
                 <tr><td>Banana</td><td>80%</td><td>90%</td><td>90%</td></tr>
                 <tr><td>Box</td><td>50%</td><td>100%</td><td>100%</td></tr>
                 <tr><td>Can</td><td>100%</td><td>100%</td><td>100%</td></tr>
-                <tr><td>Pear</td><td>70%</td><td>100%</td><td>100%</td></tr>
+                <tr><td>Pear</td><td>70%</td><td>80%</td><td><strong>100%</strong></td></tr>
                 <tr><td>Orange</td><td>N/A</td><td>70%</td><td><strong>100%</strong></td></tr>
-                <tr><td>Average &uarr;</td><td>75%</td><td>92%</td><td><strong>98%</strong></td></tr>
+                <tr><td>Average &uarr;</td><td>75%</td><td>88%</td><td><strong>98%</strong></td></tr>
               </tbody>
             </table>
           </div>
           <p class="caption">10 autonomous rollouts per object and finger, up to 15 s each, one training seed. The rigid fingers could not grasp the orange, so their average covers four objects.</p>
+          <h4 class="title is-4">Peak force</h4>
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/force_box.png?v=1" width="1800" height="840" style="height: auto;" alt="Box plots of the peak resultant sensor force in autonomous rollouts by finger and object">
+          <p class="caption">Peak resultant force on the object during autonomous rollouts. Boxes show medians and interquartile ranges, and each dot is one rollout. &ldquo;Overall&rdquo; includes the orange only for the classic and STIFF fingers. The overall median was 8.6&nbsp;N with STIFF, 10.8&nbsp;N with the classic and 11.8&nbsp;N with the rigid fingers.</p>
+          <h4 class="title is-4">Motion smoothness</h4>
+          <div class="table-wrap">
+            <table class="data-table fits-phone" aria-label="Acceleration and jerk of the end-effector by object and finger">
+              <thead>
+                <tr><th rowspan="2">Object</th><th colspan="3">Acceleration (m/s&sup2;)</th><th colspan="3">Jerk (m/s&sup3;)</th></tr>
+                <tr><th>Rigid</th><th>Classic</th><th>STIFF</th><th>Rigid</th><th>Classic</th><th>STIFF</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Banana</td><td>0.96</td><td>1.19</td><td><strong>0.94</strong></td><td><strong>18.57</strong></td><td>25.24</td><td>19.63</td></tr>
+                <tr><td>Box</td><td>1.00</td><td>0.85</td><td><strong>0.77</strong></td><td>20.40</td><td>17.25</td><td><strong>15.81</strong></td></tr>
+                <tr><td>Can</td><td>0.79</td><td>0.85</td><td><strong>0.72</strong></td><td>15.11</td><td>17.68</td><td><strong>14.81</strong></td></tr>
+                <tr><td>Pear</td><td>0.88</td><td>0.91</td><td><strong>0.87</strong></td><td>17.77</td><td>18.94</td><td><strong>16.09</strong></td></tr>
+                <tr><td>Average&nbsp;&darr;</td><td>0.91</td><td>0.95</td><td><strong>0.82</strong></td><td>17.96</td><td>19.78</td><td><strong>16.58</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">Acceleration and jerk of the end-effector during the rollouts with the four objects that all fingers can grasp. Lower values mean smoother motion. On average, the motion was smoothest with STIFF.</p>
           <div id="video">
             <h4 class="title is-4">Autonomous pick-and-place</h4>
             <div class="trial-objects" role="group" aria-label="Choose an object"></div>
