@@ -252,6 +252,8 @@ ol.design-list li::marker { color: var(--accent-ink); font-weight: bold; }
   .title-logo { width: 56px; height: 56px; }
   .section { padding: 2.5rem 1rem; }
   .data-table th, .data-table td { font-size: 14px; padding: 6px 8px; }
+  .data-table.fits-phone th, .data-table.fits-phone td { font-size: min(13px, 3.3vw); padding: 6px 2px; }
+  .data-table.fits-phone td:first-child, .data-table.fits-phone th:first-child { padding-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
