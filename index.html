@@ -107,9 +107,9 @@
       <div class="hero-body">
         <figure>
           <picture>
-            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg?v=4" width="864" height="5120">
-            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg?v=4" width="1920" height="2848">
-            <img src="./static/images/stiff/teaser/figure1.png?v=4" width="2880" height="1940" fetchpriority="high"
+            <source media="(max-width: 639px)" srcset="./static/images/stiff/teaser/figure1-mobile.jpg?v=5" width="864" height="5120">
+            <source media="(max-width: 1023px)" srcset="./static/images/stiff/teaser/figure1-tablet.jpg?v=5" width="1920" height="2848">
+            <img src="./static/images/stiff/teaser/figure1.png?v=5" width="2880" height="1940" fetchpriority="high"
                  alt="STIFF fingers on ALOHA grasp a pear. At large tilt angles, STIFF provides more holding force and less torque than classic and solid fingers. The Digital Twin closely tracks measured probe force. Tests with Sensorized YCB Objects show lower peak force and shorter task times during teleoperation. In learning, a z-style encoder receives actions, joint states and forces during training only. The observation encoder receives the latent variable z, camera views and joint states, and the action decoder predicts the actions.">
           </picture>
         </figure>
@@ -126,8 +126,8 @@
         <div class="stat"><div class="num">26.6 N</div><div class="lbl">mean holding force at 40&ndash;50&deg; misalignment, the highest among tested compliant fingers, with the lowest torque</div></div>
         <div class="stat"><div class="num">&minus;37.7%</div><div class="lbl">mean peak force on objects vs. rigid fingers across four shared objects (24 operators)</div></div>
         <div class="stat"><div class="num">96%</div><div class="lbl">teleoperated trials with no drop or re-grasp (rigid: 79%, classic Fin-Ray: 92%)</div></div>
-        <div class="stat"><div class="num">98%</div><div class="lbl">mean success rate of the learned policies in autonomous pick-and-place (classic Fin-Ray: 88%, rigid: 75% without the orange)</div></div>
-        <div class="stat"><div class="num">8.6&nbsp;N</div><div class="lbl">median peak force on objects in autonomous pick-and-place (classic Fin-Ray: 10.8&nbsp;N, rigid: 11.8&nbsp;N without the orange)</div></div>
+        <div class="stat"><div class="num">98%</div><div class="lbl">mean success rate of our ForceACT policies in autonomous pick-and-place (classic Fin-Ray: 88%, rigid: 75% without the orange)</div></div>
+        <div class="stat"><div class="num">8.75&nbsp;N</div><div class="lbl">mean peak force on objects with the same policies (classic Fin-Ray: 11.68&nbsp;N, rigid: 11.85&nbsp;N without the orange)</div></div>
       </div>
     </div>
   </section>
@@ -140,7 +140,7 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p style="font-size: 1.1rem;">
-              When a robot grasps an object at an angle, the gripper can lose holding force and rotate the object. Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF) adapt to the surface as interconnected sections bend by different amounts. We varied finger geometry and back-wall support, measured force and displacement, and modeled the forces and torques at contact. A quasi-static model predicted contact forces across object orientations. We also developed a digital twin at three levels of fidelity for deformation analysis, real-time simulation, and reinforcement learning. At small angular errors, the six-section finger with a back-wall holder maintained nearly the same mean holding force as the solid finger while reducing mean torque by 13.9%. At larger angles, it produced the highest holding force and lowest torque among the compliant fingers tested. In teleoperated pick-and-place trials, STIFF reduced mean peak force by 37.7% relative to rigid fingers across the four YCB objects both designs could grasp.
+              When a robot grasps an object at an angle, the gripper can lose holding force and rotate the object. Sectional Three-Dimensional Interactive Fin-Ray Fingers (STIFF) adapt to the surface as interconnected sections bend by different amounts. We varied finger geometry and back-wall support, measured force and displacement, and modeled the forces and torques at contact. A quasi-static model predicted contact forces across object orientations. We also developed a digital twin at three levels of fidelity for deformation analysis, real-time simulation, and reinforcement learning. At small angular errors, the six-section finger with a back-wall holder maintained nearly the same mean holding force as the solid finger while reducing mean torque by 13.9%. At larger angles, it produced the highest holding force and lowest torque among the compliant fingers tested. In teleoperated pick-and-place trials, STIFF reduced mean peak force by 37.7% relative to rigid fingers across the four YCB objects both designs could grasp. We also trained ForceACT, a force-aware imitation-learning policy based on the Action Chunking Transformer. In autonomous pick-and-place, it reached its highest average success rate (98%) and its lowest mean peak force with STIFF.
             </p>
           </div>
         </div>
@@ -154,10 +154,10 @@
       <div class="presentation-player">
         <video id="presentation-film" controls playsinline preload="none" width="1920" height="1080"
                aria-label="Narrated STIFF research presentation on finger design, grasping and robot learning"
-               poster="./static/videos/stiff-presentation.jpg?v=a2">
-          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n3" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n3">
-          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n3">Watch the STIFF presentation</a>
+               poster="./static/videos/stiff-presentation.jpg?v=a3">
+          <source src="./static/videos/stiff-presentation-narrated.mp4?v=n4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="./static/videos/stiff-presentation-narrated.vtt?v=n4">
+          <a href="./static/videos/stiff-presentation-narrated.mp4?v=n4">Watch the STIFF presentation</a>
         </video>
         <button type="button" hidden aria-controls="presentation-film">Play presentation</button>
       </div>
@@ -713,12 +713,12 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h3 class="title is-3">Robot Learning with STIFF</h3>
-          <p class="desc">We investigate how object-side force measurements from human demonstrations can inform an imitation-learning policy based on the Action Chunking Transformer (ACT). Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success, on the peak force applied to the object and on the smoothness of the motion.</p>
-          <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=3" width="1008" height="681" alt="During training only, a z-style encoder receives actions, joint states and forces. The observation encoder receives z, which follows a standard normal distribution, together with a top view, a side view, a wrist view and the joint states. The action decoder predicts the actions.">
-          <p class="caption">ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution.</p>
-          <h4 class="title is-4">Success rate</h4>
+          <p class="desc">We introduce <strong>ForceACT</strong>, a force-aware imitation-learning policy based on the Action Chunking Transformer (ACT). It learns from human demonstrations together with the forces measured inside the objects. Force information is used only during training. The deployed policy runs on three camera views (top, side and wrist) and robot joint states alone. Policies are evaluated on placement success, on the peak force applied to the object and on the smoothness of the motion.</p>
+          <img loading="lazy" decoding="async" class="fig learning-diagram" src="./static/images/stiff/learning/act_force.svg?v=4" width="1008" height="740" alt="ForceACT, an Action Chunking Transformer with force input. During training only, a z-style encoder receives actions, joint states and forces. The observation encoder receives z, which follows a standard normal distribution, together with a top view, a side view, a wrist view and the joint states. The action decoder predicts the actions.">
+          <p class="caption">ForceACT extends ACT with measured forces as an additional input of the z-style encoder. This encoder is used only during training; at inference, <em>z</em> is sampled from a standard normal distribution.</p>
+          <h4 class="title is-4">Success rate and mean peak force</h4>
           <div class="table-wrap">
-            <table class="data-table" aria-label="Pick-and-place success rate by object and finger">
+            <table class="data-table" aria-label="ForceACT pick-and-place success rate by object and finger, with the mean peak force">
               <thead><tr><th>Object</th><th>Rigid</th><th>Classic</th><th>STIFF</th></tr></thead>
               <tbody>
                 <tr><td>Banana</td><td>80%</td><td>90%</td><td>90%</td></tr>
@@ -726,14 +726,15 @@
                 <tr><td>Can</td><td>100%</td><td>100%</td><td>100%</td></tr>
                 <tr><td>Pear</td><td>70%</td><td>80%</td><td><strong>100%</strong></td></tr>
                 <tr><td>Orange</td><td>N/A</td><td>70%</td><td><strong>100%</strong></td></tr>
-                <tr><td>Average &uarr;</td><td>75%</td><td>88%</td><td><strong>98%</strong></td></tr>
+                <tr><td>Average success &uarr;</td><td>75%</td><td>88%</td><td><strong>98%</strong></td></tr>
+                <tr><td>Mean peak force (N) &darr;</td><td>11.85 &plusmn; 3.40</td><td>11.68 &plusmn; 4.00</td><td><strong>8.75 &plusmn; 3.29</strong></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="caption">10 autonomous rollouts per object and finger, up to 15 s each, one training seed. The rigid fingers could not grasp the orange, so their average covers four objects.</p>
-          <h4 class="title is-4">Peak force</h4>
-          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/force_box.png?v=1" width="1800" height="840" style="height: auto;" alt="Box plots of the peak resultant sensor force in autonomous rollouts by finger and object">
-          <p class="caption">Peak resultant force on the object during autonomous rollouts. Boxes show medians and interquartile ranges, and each dot is one rollout. &ldquo;Overall&rdquo; includes the orange only for the classic and STIFF fingers. The overall median was 8.6&nbsp;N with STIFF, 10.8&nbsp;N with the classic and 11.8&nbsp;N with the rigid fingers.</p>
+          <p class="caption">One ForceACT policy per finger and object, trained on 50 demonstrations and tested in 10 autonomous rollouts of up to 15 s. The rigid fingers could not grasp the orange, so their averages cover four objects. Forces are means &plusmn; standard deviations over rollouts.</p>
+          <h4 class="title is-4">Peak force distribution</h4>
+          <img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/force_box.png?v=1" width="1800" height="840" style="height: auto;" alt="Box plots of the peak resultant sensor force in ForceACT rollouts by finger and object">
+          <p class="caption">Peak resultant force on the object during the ForceACT rollouts. Boxes show medians and interquartile ranges, and each dot is one rollout. &ldquo;Overall&rdquo; includes the orange only for the classic and STIFF fingers. The overall median was 8.6&nbsp;N with STIFF, 10.8&nbsp;N with the classic and 11.8&nbsp;N with the rigid fingers.</p>
           <h4 class="title is-4">Motion smoothness</h4>
           <div class="table-wrap">
             <table class="data-table fits-phone" aria-label="Acceleration and jerk of the end-effector by object and finger">
@@ -751,8 +752,19 @@
             </table>
           </div>
           <p class="caption">Acceleration and jerk of the end-effector during the rollouts with the four objects that all fingers can grasp. Lower values mean smoother motion. On average, the motion was smoothest with STIFF.</p>
+          <h4 class="title is-4">Case studies</h4>
+          <div class="columns is-mobile is-multiline is-centered">
+            <div class="column is-one-third-tablet is-half-mobile"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/cases/rigid_pear.jpg" width="840" height="803" style="height: auto;" alt="Rigid fingers closing on a pear that turns out of the grasp"><p class="caption">Rigid: the pear turns away</p></div>
+            <div class="column is-one-third-tablet is-half-mobile"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/cases/classic_pear.jpg" width="840" height="803" style="height: auto;" alt="Classic Fin-Ray fingers with a pear slipping out toward the table"><p class="caption">Classic: the pear slips out</p></div>
+            <div class="column is-one-third-tablet is-half-mobile"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/cases/stiff_pear.jpg" width="840" height="803" style="height: auto;" alt="STIFF fingers wrapped around the pear"><p class="caption"><strong>STIFF: the pear is held</strong></p></div>
+          </div>
+          <div class="columns is-mobile is-multiline is-centered">
+            <div class="column is-one-third-tablet is-half-mobile"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/cases/classic_orange.jpg" width="840" height="803" style="height: auto;" alt="Orange falling from the classic Fin-Ray fingers in mid-air"><p class="caption">Classic: the orange falls</p></div>
+            <div class="column is-one-third-tablet is-half-mobile"><img loading="lazy" decoding="async" class="fig" src="./static/images/stiff/learning/cases/stiff_orange.jpg" width="840" height="803" style="height: auto;" alt="STIFF fingers carrying the orange next to the basket"><p class="caption"><strong>STIFF: the orange is carried</strong></p></div>
+          </div>
+          <p class="caption">ForceACT rollouts with the pear and the orange. Red arrows show how the object moved when the grasp failed. The sectional fingers held the pear even when it was not aligned with the gripper at first.</p>
           <div id="video">
-            <h4 class="title is-4">Autonomous pick-and-place</h4>
+            <h4 class="title is-4">Autonomous pick-and-place with ForceACT</h4>
             <div class="trial-objects" role="group" aria-label="Choose an object"></div>
             <div class="trial-browser">
               <div>
