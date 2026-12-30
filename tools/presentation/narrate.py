@@ -84,7 +84,7 @@ def number(n):
 def aloud(text):
     """Caption text as it is spoken: numbers, units and names in words."""
     text = re.sub(r"(\d+)° (and|to) (\d+)°", r"\1 \2 \3 degrees", text)
-    for written, said in (("STIFF", "Stiff"), ("ALOHA", "Aloha"), ("3D", "three-D"), (" mm ", "-millimeter "),
+    for written, said in (("STIFF", "Stiff"), ("ALOHA", "Aloha"), ("ForceACT", "Force-Act"), ("3D", "three-D"), (" mm ", "-millimeter "),
                           ("%", " percent"), ("°", " degrees")):
         text = text.replace(written, said)
 
