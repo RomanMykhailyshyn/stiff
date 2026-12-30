@@ -199,7 +199,7 @@ class Overview:
 
         warm, cold = ("#fef5ef", "#f0a67c"), ("#f1f7fb", "#8fb9d2")
         if compact:
-            self.text(240, 38, "Learning", 30, "bold", align="center")
+            self.text(240, 38, "Learning: ForceACT", 30, "bold", align="center")
             thin = {"width": 4.5, "size": .78}
             art.panel(8, 54, 472, 330, *warm)
             self.text(24, 84, "Training only", 23, "bold", "#c04a06")
@@ -239,7 +239,7 @@ class Overview:
             y = 138
             art.panel(17, 18, 556, 250, *warm)
             art.panel(570, 18, 1423, 250, *cold)
-            self.text(34, 50, "Learning", 30, "bold")
+            self.text(34, 50, "Learning: ForceACT", 30, "bold")
             self.text(540, 50, "Training only", 24, "bold", "#c04a06", "right")
             self.text(1406, 50, "Inference", 24, "bold", BLUE, "right")
             art.chunk(84, y, .56, False)
