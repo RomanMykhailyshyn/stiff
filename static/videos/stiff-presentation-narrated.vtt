@@ -54,8 +54,8 @@ Sensors embedded in the objects recorded the transmitted loads.
 00:01:54.800 --> 00:02:01.624
 The sectional fingers reduced the mean peak force by 37.7% relative to the rigid fingers.
 
-00:02:02.167 --> 00:02:07.440
-The collected demonstrations guide imitation learning based on the Action Chunking Transformer.
+00:02:02.167 --> 00:02:07.752
+The collected demonstrations train ForceACT, a force-aware Action Chunking Transformer.
 
 00:02:08.567 --> 00:02:14.230
 During training, a style encoder receives the actions, joint states, and measured forces.
@@ -75,8 +75,8 @@ The sectional fingers completed the placement.
 00:02:35.467 --> 00:02:40.535
 Further deployments cover objects with flat, cylindrical, and spherical surfaces.
 
-00:02:41.867 --> 00:02:50.809
-With the sectional fingers, the policies achieved the highest average success rate of 98%, and applied the lowest median peak force to the objects.
+00:02:41.867 --> 00:02:50.652
+With the sectional fingers, the policies achieved the highest average success rate of 98%, and applied the lowest mean peak force to the objects.
 
-00:02:51.367 --> 00:02:59.606
+00:02:51.200 --> 00:02:59.439
 The sectional design preserves holding capacity under angular error, and enables operators to handle objects with lower peak loads.
