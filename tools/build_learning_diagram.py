@@ -1,4 +1,4 @@
-"""Draw the ACT learning diagram in the style of the overview figure.
+"""Draw the ForceACT learning diagram in the style of the overview figure.
 
 usage: twin/.venv/Scripts/python -B tools/build_learning_diagram.py [paper.pdf]
 Writes static/images/stiff/learning/act_force.svg and, if a path is given, a vector PDF for the paper
@@ -27,7 +27,7 @@ ART = ROOT / "twin/results/learning_fig"
 NEW = ART / "new"
 INK, SUB, WHITE = "#152738", "#415366", "#ffffff"
 ORANGE, BLUE = "#e45b0d", "#12608d"
-W, H = 1000, 676                     # drawing units; 1000 units = 3.5 in, one paper column
+W, H, HEAD = 1000, 676, 58                     # drawing units; 1000 units = 3.5 in, one paper column
 FONTS = (("semibold", "seguisb"), ("bold", "segoeuib"), ("italic", "seguisbi"))
 SHARP = 2.4                          # image pixels per drawing unit
 
@@ -41,8 +41,8 @@ class Diagram:
             return
         self.file = BytesIO()
         k = 252 / W
-        self.p = Canvas(self.file, pagesize=(W*k, H*k), invariant=1, initialFontName="semibold")
-        self.p.setTitle("ACT with force input for the z-style encoder")
+        self.p = Canvas(self.file, pagesize=(W*k, (H+HEAD)*k), invariant=1, initialFontName="semibold")
+        self.p.setTitle("ForceACT: Action Chunking Transformer with force input")
         self.p.scale(k, k)
 
     def text(self, x, y, value, size=31, font="semibold", color=INK):
@@ -205,6 +205,7 @@ class Diagram:
     def draw(self):
         """The whole diagram: training on the left, inference on the right."""
         mid = 306                                   # main path
+        self.mixed(W/2, 34-HEAD, [("bold", "ForceACT: "), ("semibold", "Action Chunking Transformer with force input")], 31)
         self.panel(5, 5, 352, H-5, "#fef5ef", "#f0a67c")
         self.panel(368, 5, W-5, H-5, "#f1f7fb", "#8fb9d2")
 
