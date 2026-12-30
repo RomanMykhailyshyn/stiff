@@ -62,7 +62,7 @@
   "policy": {
     "seconds": 6.4,
     "video": ["learning/edited/Sectional_pear_2.mp4", 5, 1],
-    "narration": ["The collected demonstrations guide imitation learning based on the Action Chunking Transformer."]
+    "narration": ["The collected demonstrations train ForceACT, a force-aware Action Chunking Transformer."]
   },
   "network": {
     "reveal": ["actions", "joint", "measured", "observation", "camera", "decoder"],
@@ -87,7 +87,7 @@
   },
   "rates": {
     "reveal": [0, "and"],
-    "narration": ["With the sectional fingers, the policies achieved the highest average success rate of 98%, and applied the lowest median peak force to the objects."]
+    "narration": ["With the sectional fingers, the policies achieved the highest average success rate of 98%, and applied the lowest mean peak force to the objects."]
   },
   "close": {
     "credit": "Narration: computer voice created with Breeze TTS 2",
