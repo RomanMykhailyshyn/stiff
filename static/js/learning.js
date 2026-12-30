@@ -5,12 +5,12 @@
     Box: { Sectional: [1, 2, 3], Classic: [1, 2, 3], Rigid: [1, 'fail_1', 'fail_2'] },
     Can: { Sectional: [1, 2, 3], Classic: [1, 2, 3, 4], Rigid: [1, 2, 'release_problem_1'] },
     Orange: { Sectional: [1, 2, 3], Classic: [1, 2, 3, 4, 5, 'fail_1', 'fail_2'] },
-    Pear: { Sectional: [1, 2, 3], Classic: [1, 2, 3], Rigid: [1, 2, 'fail_1'] },
+    Pear: { Sectional: [1, 2, 3], Classic: [1, 2, 3, 'fail_1'], Rigid: [1, 2, 'fail_1'] },
     'Real banana': { Rigid: [1] }
   };
   const designs = { Sectional: 'STIFF', Classic: 'Classic Fin-Ray', Rigid: 'Rigid' };
 
-  // Frame indices are zero-based in the edited clips, all recorded at 30000/1001 fps.
+  // Frame indices are zero-based in the edited clips, recorded at 30000/1001 fps unless fps is given.
   const sequences = {
     Rigid_banana_fail_1: {
       title: 'The banana catches on the basket rim',
@@ -48,6 +48,13 @@
                [204, 'Gripper tries again'], [252, 'Orange stays outside']],
       reason: 'The first grasp pushes the orange away from the white cross. The gripper descends again near the original position, but the orange has rolled toward the basket. The fingers close behind it and lift empty.'
     },
+    Classic_pear_fail_1: {
+      fps: 30,
+      title: 'Two grasps catch only the edge of the pear',
+      frames: [[72, 'Fingers close'], [90, 'Gripper lifts empty'],
+               [148, 'Second grasp slips'], [230, 'Basket is dragged']],
+      reason: 'The fingers close on the side of the pear and turn it, and the gripper rises without it. The second grasp again reaches only the edge and pushes the pear off the white cross. The arm continues to the basket without the pear, and the fingers drag the basket off its marks on the way back.'
+    },
     Rigid_can_release_problem_1: {
       title: 'The can tips during release',
       frames: [[300, 'Can enters basket'], [324, 'Gripper lowers can'],
@@ -57,6 +64,7 @@
   };
   const player = document.getElementById('trial-player');
   const label = document.getElementById('trial-label');
+  const speed = document.getElementById('trial-speed');
   const error = document.getElementById('trial-error');
   const chooser = document.querySelector('#video .trial-objects');
   const list = document.querySelector('#video .trial-list');
@@ -91,14 +99,14 @@
   function showSequence(trial) {
     analysis.hidden = !trial;
     if (!trial) return;
-    const {title, frames, reason} = sequences[trial.clip];
+    const {title, frames, reason, fps = 30000 / 1001} = sequences[trial.clip];
     analysis.querySelector('.analysis-trial').textContent = trial.description;
     analysis.querySelector('h5').textContent = title;
     analysis.querySelector('.trial-explanation').textContent = reason;
     const strip = analysis.querySelector('.trial-frames');
     strip.replaceChildren();
     for (const [index, caption] of frames) {
-      const seconds = index * 1001 / 30000;
+      const seconds = index / fps;
       const item = document.createElement('li');
       const frame = document.createElement('button');
       frame.type = 'button';
@@ -116,7 +124,7 @@
         player.preload = 'metadata';
         loadTrial(trial);
         // Seek inside the frame to avoid rounding to the preceding frame.
-        player.currentTime = seconds + 0.5 * 1001 / 30000;
+        player.currentTime = seconds + 0.5 / fps;
         player.scrollIntoView({block: 'nearest'});
       });
       item.append(frame);
@@ -159,6 +167,8 @@
     } else first.click();
   }
 
+  // The label is true only while the viewer keeps the normal playback speed.
+  player.addEventListener('ratechange', () => { speed.hidden = player.playbackRate !== 1; });
   player.addEventListener('error', () => { error.hidden = false; });
   for (const object of Object.keys(objects)) {
     chooser.append(button(object, btn => showObject(btn, object)));
