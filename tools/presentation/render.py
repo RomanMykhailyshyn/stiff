@@ -623,7 +623,7 @@ class Frame:
                     length = 126*value/top*ease(s, start, .9)
                     self.rect(x, y-18, length, 36, ORANGE if stiff else 0xff88A8BC)
                     if s >= start+.87:
-                        self.txt(f"{value:.1f}" if k else f"{value}%", x+12+length, y+11, 30, 2, WHITE)
+                        self.txt(f"{value:.2f}" if k else f"{value}%", x+12+length, y+11, 30, 2, WHITE)
         self.txt(d["note"], 92, 1013, 30, 1, PALE)
 
     def close(self, d, t):
