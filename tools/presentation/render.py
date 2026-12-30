@@ -157,6 +157,14 @@ class Frame:
         self.c.drawImageRect(im, XY(sx, sy, sw, sh), bounds, FILTER, sk.Paint(Alphaf=alpha))
         self.c.restore()
 
+    def speed(self, source, x, y):
+        """Playback speed of robot footage in the corner of its picture."""
+        rate = source[2]
+        label = "1× speed (real time)" if rate == 1 else f"{rate:g}× speed"
+        box = sk.RRect.MakeRectXY(XY(x+18, y+18, font(30, 1).measureText(label)+32, 50), 7, 7)
+        self.c.drawRRect(box, sk.Paint(AntiAlias=True, Color=faded(NIGHT, .82)))
+        self.txt(label, x+34, y+53, 30, 1, WHITE)
+
     def logos(self):
         logos = [(name, image(name).width()*h/image(name).height(), h)
                  for name, h in BOOK["logos"]]
@@ -437,6 +445,7 @@ class Frame:
         self.chapter(d, True, False)
         self.txt(d["heading"], 90, 290, 74, 2, WHITE, limit=719)
         self.picture(self.media[0], 845, 0, 1075, H, cover=True, focus=.19)
+        self.speed(d["video"], 845, 0)
         for i, (title, detail) in enumerate(d["labels"]):
             y = 568+210*i
             self.line(92, y-59, 92+624*ease(t, .5+i*2), y-59, ORANGE, 4)
@@ -587,6 +596,7 @@ class Frame:
             x = 90+i*(w+24)
             a = ease(t, d["reveal"][i], .5) if "reveal" in d else 1
             self.picture(frame, x, 235, w, 624, cover=True, focus=.16 if n == 3 else .23, alpha=.22+.78*a)
+            self.speed(d["videos"][i], x, 235)
             self.rect(x, 859, w*a, 6, ORANGE if name != "Rigid" else BLUE)
             self.txt(name, x+w/2, 932, 42, 2, INK, .5)
             if "outcomes" in d and t > d["seconds"]*.76:
