@@ -118,6 +118,13 @@ img.fig { cursor: zoom-in; }
   gap: 1.5rem; align-items: start;
 }
 #trial-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #181818; border-radius: 6px; }
+.trial-screen { position: relative; }
+#trial-speed {
+  position: absolute; top: .7rem; left: .7rem; padding: .2rem .6rem; border-radius: 4px;
+  background: rgba(20, 41, 60, .82); color: #fff; font-size: .9rem; font-weight: 600; line-height: 1.4;
+  pointer-events: none;
+}
+#trial-speed[hidden] { display: none; }
 #trial-label { margin-top: .5rem; font-size: .95rem; color: var(--muted); }
 .trial-list { text-align: left; }
 .trial-list fieldset { min-width: 0; padding: 0; border: 0; margin: 0 0 .85rem; }
