@@ -38,7 +38,7 @@ The narrator is a computer voice, not a recording or a copy of a real person. [B
 
 ## Sources and timing
 
-- Each video reference is an array of file path relative to `static/videos/`, source start time in seconds and playback speed. A 10-second scene at 2× consumes 20 seconds of footage. Check the source duration after changing a scene. The clips themselves are silent; the only sound is the narration.
+- Each video reference is an array of file path relative to `static/videos/`, source start time in seconds and playback speed. A 10-second scene at 2× consumes 20 seconds of footage. Robot footage shows its speed in the corner of the picture, “1× speed (real time)” in the present cut. Check the source duration after changing a scene. The clips themselves are silent; the only sound is the narration.
 - Image paths use `static/images/stiff/`. The presentation uses the original overview, logos and unaltered CAD renders from the Figure 1 project. References beginning with `@` use the files under `art/`, PNG unless the name has another extension.
 - `render.py` contains the shot layouts, typography, framing, motion, curve plotting and bar scaling. The renderer uses 1920 × 1080 frames at 30 fps. The crossfades occupy the first eleven frames of incoming scenes and do not change the total duration.
 - The force-deformation comparison reports the mean change relative to 0° across six angles. The model curves use the loading coefficients of the normal-force quadratic in the paper. The reported R² is for held-out intermediate angles.
